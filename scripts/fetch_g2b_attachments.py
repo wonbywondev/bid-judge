@@ -5,6 +5,7 @@
         [--out data/raw] [--sleep 1.0] [--max-seq 40] [--max-mb 200]
 
 - 키와 로그인 없이 GET으로 받는다(research/tech.md 1.3).
+- 순번이 1부터 이어지지 않는 공고가 있다. 목록 칸에서 순번을 알면 --seqs로 넘긴다(없어도 빈 순번 3개까지는 넘겨 본다).
 - 받은 파일은 열거나 실행하지 않고 크기와 sha256, 앞 바이트 형식만 적는다.
 - 결과는 <out>/<공고번호>-<차수>/ 아래 파일과 meta.json. meta.json에 이미 있는 칸은 지우지 않는다.
 """
@@ -30,8 +31,10 @@ URL = (
 )
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 BID_RE = re.compile(r"^(R\d{2}[A-Z]{2}\d{8})-(\d{2,3})$")
-# 첨부가 몇 개인지 미리 알 수 없어 422(없는 순번)가 나올 때까지 부른다.
-# 다만 422가 아닌 실패가 이어지면 서버 문제일 수 있어 그만 부른다.
+# 첨부가 몇 개인지 미리 알 수 없어 422(없는 순번)가 나올 때까지 부른다. 순번이 1부터 시작하지 않거나
+# 중간이 비는 공고가 있어(예: 2, 3, 6), 422가 GAP번 이어질 때 멈춘다.
+GAP = 3
+# 422가 아닌 실패가 이어지면 서버 문제일 수 있어 그만 부른다.
 MAX_CONSECUTIVE_ERRORS = 3
 
 
@@ -69,24 +72,40 @@ def sniff(head: bytes) -> str:
 
 
 def fetch_one(client: httpx.Client, no: str, ord_: str, out_root: Path, sleep: float,
-              max_seq: int, max_bytes: int) -> dict:
+              max_seq: int, max_bytes: int, known_seqs: set[int] | None = None, gap: int = GAP) -> dict:
+    """known_seqs: 공고 목록 칸(ntceSpecDocUrl, stdNtceDocUrl)에 보이는 순번. 그 순번까지는 빈 순번이 있어도 계속 본다."""
     d = out_root / f"{no}-{ord_}"
     d.mkdir(parents=True, exist_ok=True)
     meta_path = d / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     meta.update({"bid_no": no, "bid_ord": ord_, "attachment_url_template": URL})
-    files, failed, skipped = [], [], []
-    errors = 0
+    # 이미 받은 순번은 다시 받지 않는다(크기가 같을 때).
+    have = {f["seq"]: f for f in meta.get("files", [])
+            if (d / f["saved_as"]).exists() and (d / f["saved_as"]).stat().st_size == f["size"]}
+    last_known = max(known_seqs or {0})
+    files, failed, skipped, missing = [], [], [], []
+    errors = miss_run = 0
     stop_reason = f"max_seq {max_seq}"
+    called = False
     for seq in range(1, max_seq + 1):
-        if seq > 1:
+        if seq in have:
+            files.append(have[seq])
+            miss_run = 0
+            continue
+        if called:
             time.sleep(sleep)
+        called = True
         url = URL.format(no=no, ord=ord_, seq=seq)
         try:
             with client.stream("GET", url) as r:
                 if r.status_code == 422:
-                    stop_reason = f"422 at fileSeq {seq}"
-                    break
+                    missing.append(seq)
+                    miss_run += 1
+                    if seq >= last_known and miss_run >= gap:
+                        stop_reason = f"422 {gap} in a row after fileSeq {seq - gap}"
+                        break
+                    continue
+                miss_run = 0
                 if r.status_code != 200:
                     body = r.read()[:300].decode("utf-8", "replace")
                     failed.append({"seq": seq, "status": r.status_code, "body": body})
@@ -137,7 +156,8 @@ def fetch_one(client: httpx.Client, no: str, ord_: str, out_root: Path, sleep: f
                 break
     meta.update({
         "attachments_fetched_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
-        "files": files, "failed_seq": failed, "skipped_files": skipped, "stop_reason": stop_reason,
+        "files": files, "failed_seq": failed, "skipped_files": skipped, "missing_seq_422": missing,
+        "known_seqs_from_list": sorted(known_seqs or []), "stop_reason": stop_reason, "probe": f"gap{gap}",
     })
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     return meta
@@ -150,6 +170,7 @@ def main() -> int:
     ap.add_argument("--sleep", type=float, default=1.0)
     ap.add_argument("--max-seq", type=int, default=40)
     ap.add_argument("--max-mb", type=int, default=200)
+    ap.add_argument("--seqs", default="", help="목록 칸에 보이는 순번, 예: 2,3,6 (공고가 하나일 때만)")
     a = ap.parse_args()
     if a.sleep < 1.0:
         ap.error("--sleep은 1초 이상")
@@ -163,10 +184,11 @@ def main() -> int:
                 continue
             if i:
                 time.sleep(a.sleep)
-            meta = fetch_one(client, m.group(1), m.group(2), out_root, a.sleep, a.max_seq, a.max_mb * 2**20)
+            known = {int(x) for x in a.seqs.split(",") if x.strip()} if len(a.bids) == 1 else None
+            meta = fetch_one(client, m.group(1), m.group(2), out_root, a.sleep, a.max_seq, a.max_mb * 2**20, known)
             total = sum(f["size"] for f in meta["files"])
             print(f"{b}: 파일 {len(meta['files'])}개 {total / 2**20:.1f}MB, 실패 {len(meta['failed_seq'])}, "
-                  f"건너뜀 {len(meta['skipped_files'])}, 멈춘 이유 {meta['stop_reason']}")
+                  f"건너뜀 {len(meta['skipped_files'])}, 빈 순번 {meta['missing_seq_422']}, 멈춘 이유 {meta['stop_reason']}")
     return 0
 
 
