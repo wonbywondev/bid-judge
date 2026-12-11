@@ -27,7 +27,7 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_g2b_attachments import UA, parse_filename, safe_name, sniff  # noqa: E402
-from prespec_opinions import OUT, RAW, held_notices, ooxml_text  # noqa: E402
+from prespec_opinions import OUT, PROJECT, RAW, held_notices, ooxml_text  # noqa: E402
 from sample_bids import ext_of, extract  # noqa: E402
 
 PAIRS = RAW / "pairs"
@@ -224,6 +224,10 @@ def cmd_fetch(_a):
 
 
 JUDGED = OUT / "pairs"
+# 도구 평가가 읽는 외부 정답. 인용 검사를 통과한 줄만, 공개 문서에서 옮긴 칸만 둔다.
+EXTERNAL = PROJECT / "data/external/prespec_pairs.jsonl"
+EXTERNAL_KEYS = ("spec_no", "bids", "org", "name", "verdict", "complaint_type", "complaint_quote", "reply_quote",
+                 "before_quotes", "after_quotes", "after_status", "note")
 VERDICTS = ("수용(제조사·모델)", "수용(다른 지적)", "미수용", "판단 불가")
 AFTER_STATUS = ("삭제", "완화·수정", "그대로", "본공고 못 받음", "판단 불가")
 
@@ -280,6 +284,12 @@ def cmd_check(_a):
         n["통과" if not bad else "문제"] += 1
         n[r.get("verdict", "?")] += 1
     (OUT / "pairs.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    bids = {json.loads(l)["spec_no"]: json.loads(l)["bids"]
+            for l in (PAIRS / "candidates.jsonl").read_text(encoding="utf-8").splitlines()}
+    EXTERNAL.parent.mkdir(parents=True, exist_ok=True)
+    EXTERNAL.write_text("".join(json.dumps({k: ({**r, "bids": bids.get(r["spec_no"], [])}).get(k) for k in EXTERNAL_KEYS},
+                                           ensure_ascii=False) + "\n"
+                                for r in sorted(rows, key=lambda x: x["spec_no"]) if r["check"]["ok"]), encoding="utf-8")
     lines = ["# 사전규격 수용 짝 판단 결과", "",
              "`scripts/prespec_pairs.py check`가 만든다. 인용 검사를 통과하지 못한 줄은 '검사' 칸에 이유가 있다.", "",
              "| 사전규격 | 기관 | 품목 | 판단 | 지적 유형 | 본공고에서 | 고치기 전 인용 | 검사 |", "|---|---|---|---|---|---|---|---|"]
