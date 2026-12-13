@@ -4,6 +4,21 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.29.0",
+    "openpyxl>=3.1.5",
     "pymupdf>=2.2",
+    "python-dotenv>=1.2.4",
     "unhwp>=0.25.0",
+    "xlrd>=2.0.2",
+]
+
+[project.scripts]
+bid-judge = "bid_judge.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
 ]
