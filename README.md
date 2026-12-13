@@ -74,9 +74,11 @@
 
 ## 문서
 
+과제 문서 셋(보고서, 과제 2, 과제 3)은 같은 내용을 HTML(`docs/*.html`, 첫 화면 `docs/index.html`)과 A4 PDF(`docs/*.pdf`)로도 냅니다. PDF 쪽수가 제출 분량입니다. 다시 만들 때는 `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run --no-project --with weasyprint --with markdown python -I scripts/build_docs.py`를 씁니다.
+
 - [결과 보고서](docs/report.md) (과제 1)
 - [평가](docs/eval.md): 회차 표, 틀린 사례, 다시 재는 명령
 - [갈림길과 버린 안](docs/decisions.md)
 - [독소조항 실사례 모음](docs/toxic-cases.md): 감사기관, 법원, 공정위, 언론이 문제 삼은 사례 114건과 사전규격 의견 정리. 기관·업체 이름은 갈래 이름으로 바꿈
-- [자체 GPU 서버로 옮긴다면](docs/task2-gpu.md) (과제 2)
+- [사내 GPU를 이렇게 쓰자](docs/task2-gpu.md) (과제 2)
 - [첫 유료 고객 10곳](docs/task3-sales.md) (과제 3)
