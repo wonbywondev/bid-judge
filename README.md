@@ -77,5 +77,6 @@
 - [결과 보고서](docs/report.md) (과제 1)
 - [평가](docs/eval.md): 회차 표, 틀린 사례, 다시 재는 명령
 - [갈림길과 버린 안](docs/decisions.md)
+- [독소조항 실사례 모음](docs/toxic-cases.md): 감사기관, 법원, 공정위, 언론이 문제 삼은 사례 114건과 사전규격 의견 정리. 기관·업체 이름은 갈래 이름으로 바꿈
 - [자체 GPU 서버로 옮긴다면](docs/task2-gpu.md) (과제 2)
 - [첫 유료 고객 10곳](docs/task3-sales.md) (과제 3)
