@@ -14,6 +14,7 @@
 ## 돌리기
 
 준비물은 다음과 같습니다.
+
 - Python 3.12와 [uv](https://docs.astral.sh/uv/). `uv sync`로 `.venv`를 만듭니다.
 - `.env`에 `DATA_GO_KR_KEY`(공공데이터포털의 조달청 나라장터 입찰공고정보서비스 활용신청 키)와 `OPENAI_API_KEY`를 넣습니다.
 - ①③ 기본 백엔드는 Claude Code CLI(`claude -p`)입니다. 로그인된 `claude` 명령이 있어야 합니다.
