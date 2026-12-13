@@ -1,0 +1,436 @@
+{
+ "bidNtceNo": "R26BK01730719",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "서식·양식"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "확약서"
+   ],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 13건",
+   "findings": [
+    {
+     "id": "T1-1",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "품명에 특정 서버 모델과 부품번호가 지정되어 있고, 문서에서 동등 사양 대체를 불허한다. 기존 서버 증설·보증 유지라는 지정 사유가 있어 제한의 필요성과 대체 가능성은 사람 확인이 필요하다.",
+     "excerpt": "품 명 | 영 문 XE7740 GPU UP-Grade (490-BLDM)",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "품 명 | 영 문 XE7740 GPU UP-Grade (490-BLDM)",
+       "offset": 3690,
+       "length": 40,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-2",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "구매 품명에 특정 모델과 부품번호를 지정하고 동등 제품 대체를 허용하지 않는 구성이다. 기존 장비 증설에 필요한 지정인지 확인할 후보이다.",
+     "excerpt": "국 문 XE7740 GPU 증설 (490-BLDM) | 수 량 | 2 | 구분 | 국내물품(o)",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "국 문 XE7740 GPU 증설 (490-BLDM) | 수 량 | 2 | 구분 | 국내물품(o)",
+       "offset": 3734,
+       "length": 56,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-3",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 GPU 모델을 명시하고 있으며, 대체여부 항목에서 동등 사양 제품의 납품을 불허한다. 기존 GPU와의 혼용 및 보증 유지 사유가 제시되어 있어 필요성 확인이 필요하다.",
+     "excerpt": "모델명 | NVIDIA RTX PRO 6000 Blackwell 96GB | 금 액",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "모델명 | NVIDIA RTX PRO 6000 Blackwell 96GB | 금 액",
+       "offset": 3806,
+       "length": 49,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-4",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "같은 표에서 지정한 상표·모델에 대해 동등 사양 이상 제품의 대체 납품을 명시적으로 불허한다. 기존 장비 호환성과 보증 유지 사유가 이 제한을 필요로 하는지 확인할 후보이다.",
+     "excerpt": "대체여부 | 동등 사양 이상 제품으로 납품 가능( ) 불가능( V )",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "대체여부 | 동등 사양 이상 제품으로 납품 가능( ) 불가능( V )",
+       "offset": 3869,
+       "length": 38,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-5",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "원산지 항목에도 특정 제조사를 기재하고 동등 제품 대체를 불허하고 있다. 다만 이 칸이 독립적인 납품 제한인지, 지정 제품의 정보를 설명한 것인지는 확인이 필요하다.",
+     "excerpt": "원산지 | DELL, 미국",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "원산지 | DELL, 미국",
+       "offset": 3927,
+       "length": 14,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T1-6",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "납품 제품의 제조 회사를 DELL OEM으로 지정하고 다른 제조사 제품의 대체를 허용하지 않는다. 기존 서버 보증 유지에 반드시 필요한 조건인지 확인할 후보이다.",
+     "excerpt": "제조 회사 | DELL OEM",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "제조 회사 | DELL OEM",
+       "offset": 3961,
+       "length": 16,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-7",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "세부규격에 특정 제조사의 구체적인 GPU 모델을 지정하며 동등 제품 허용 문구가 없다. 기존 GPU와 동일 모델을 사용해야 한다는 사유가 있어 대체 가능성 확인이 필요하다.",
+     "excerpt": "Ⅱ. 세부규격 (성능 및 사양) NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB × 2EA",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "Ⅱ. 세부규격 (성능 및 사양) NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB × 2EA",
+       "offset": 4264,
+       "length": 75,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-8",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 정품과 부품번호를 필수 규격으로 지정하고 대체를 허용하지 않는다. 기존 서버와의 호환 및 보증 유지에 해당 부품번호가 필수인지 확인할 후보이다.",
+     "excerpt": "- Dell 정품 (Dell P/N: 490-BLDM)",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "- Dell 정품 (Dell P/N: 490-BLDM)",
+       "offset": 4345,
+       "length": 30,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-9",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "시중 유통 제품을 배제하고 동일 모델·동일 제조사 정품으로 명시적으로 한정한다. 혼용 구동과 기존 보증 유지라는 이유가 제시되어 있으므로 그 기술적 필요성과 대체 제품의 보증 가능성을 확인해야 한다.",
+     "excerpt": "- 기설치 서버(Dell PowerEdge XE7740)의 서비스태그에 연동하여 발주 및 보증 등록 (시중 유통 제품 불인정) ※ 규격 지정 사유: 기설치 GPU(동일 모델 4EA/서버)와 동일 서버 내 혼용 구동 및 서버 제조사 보증(ProSupport) 유지를 위해 동일 모델·제조사 정품으로 한정함",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "- 기설치 서버(Dell PowerEdge XE7740)의 서비스태그에 연동하여 발주 및 보증 등록 (시중 유통 제품 불인정) ※ 규격 지정 사유: 기설치 GPU(동일 모델 4EA/서버)와 동일 서버 내 혼용 구동 및 서버 제조사 보증(ProSupport) 유지를 위해 동일 모델·제조사 정품으로 한정함",
+       "offset": 4381,
+       "length": 171,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-10",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "제조사 고유 보증 서비스인 ProSupport 유지와 서비스태그 연동을 필수 조건으로 사용한다. 기존 시스템 보증 유지라는 사유가 명시된 경계 사례로, 동등한 보증·지원 방식의 허용 가능성은 사람 확인이 필요하다.",
+     "excerpt": "- 기설치 서버(Dell PowerEdge XE7740)의 서비스태그에 연동하여 발주 및 보증 등록 (시중 유통 제품 불인정) ※ 규격 지정 사유: 기설치 GPU(동일 모델 4EA/서버)와 동일 서버 내 혼용 구동 및 서버 제조사 보증(ProSupport) 유지를 위해 동일 모델·제조사 정품으로 한정함",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "- 기설치 서버(Dell PowerEdge XE7740)의 서비스태그에 연동하여 발주 및 보증 등록 (시중 유통 제품 불인정) ※ 규격 지정 사유: 기설치 GPU(동일 모델 4EA/서버)와 동일 서버 내 혼용 구동 및 서버 제조사 보증(ProSupport) 유지를 위해 동일 모델·제조사 정품으로 한정함",
+       "offset": 4381,
+       "length": 171,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-11",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 설치 서비스를 동등성 비교 대상으로 제시하지만, 공식 서비스와 동등하다고 인정할 인력 자격·지원 범위 등의 기준은 명확하지 않다. 다음 항목에 설치 작업과 정상 인식 확인 범위가 제시되어 있어 약한 후보이다.",
+     "excerpt": "1. 제조사 공식 설치 서비스 포함 (Dell ProDeploy Onsite Installation 또는 동등)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "1. 제조사 공식 설치 서비스 포함 (Dell ProDeploy Onsite Installation 또는 동등)",
+       "offset": 4574,
+       "length": 62,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-12",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 고유 지원 서비스명을 보증 조건으로 요구하며 일반적인 지원 성능 기준이나 타사 동등 서비스 허용을 명시하지 않는다. 기존 서버 보증과 같은 수준을 유지하려는 조건이므로 필요성과 대체 가능성 확인이 필요하다.",
+     "excerpt": "Ⅴ. 용도 설명 및 A/S기간 등 5Yr ProSupport: H/W 5년 Dell ProSupport Mission Critical (기설치 서버 보증 조건과 동일 수준)",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 구매서식_규격서(GPU).pdf",
+       "quote": "Ⅴ. 용도 설명 및 A/S기간 등 5Yr ProSupport: H/W 5년 Dell ProSupport Mission Critical (기설치 서버 보증 조건과 동일 수준)",
+       "offset": 4900,
+       "length": 98,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T5-13",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "참가자격 판정에서 제조사 확약서를 입찰 때 내게 한 문장을 찾았다(T5 규칙)",
+     "excerpt": "⑧ 제조사 또는 국내 공식 총판·지사의 정품공급 및 기술지원 확약서",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_1. [입찰공고] (기관) 기획처 성과분석팀 GPU.pdf",
+       "quote": "⑧ 제조사 또는 국내 공식 총판·지사의 정품공급 및 기술지원 확약서",
+       "offset": 1805,
+       "length": 37,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "조건부",
+  "llmConfidence": 0.8,
+  "ruleVerdict": "조건부",
+  "ruleWhy": [
+   "확약서"
+  ],
+  "conditions": [
+   {
+    "label": "제조사 또는 국내 공식 총판·지사의 정품공급 및 기술지원 확약서를 입찰(투찰) 때 제출. 제조사 확약을 마감 전에 받아야 함(T5)",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "01_1. [입찰공고] (기관) 기획처 성과분석팀 GPU.pdf",
+      "quote": "⑧ 제조사 또는 국내 공식 총판·지사의 정품공급 및 기술지원 확약서",
+      "offset": 1805,
+      "length": 37,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록과 세부품명 등록, 부정당업자 제재 등 결격 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_1. [입찰공고] (기관) 기획처 성과분석팀 GPU.pdf",
+      "quote": "같은 법 시행령 제76조에 의한 부정당업자의 입찰참가자격 제한을 받은 사실이 없고 아래 사항을 모두 충족한 업체",
+      "offset": 1365,
+      "length": 63,
+      "quoteExact": true,
+      "quoteCompat": false
+     }
+    ]
+   },
+   {
+    "label": "낙찰 뒤: 계약체결 시 계약이행증권(10%), 납품 후 하자이행증권(5%) 제출",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_1. [입찰공고] (기관) 기획처 성과분석팀 GPU.pdf",
+      "quote": "- 계약이행증권(10%) 1부",
+      "offset": 1922,
+      "length": 16,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_1. [입찰공고] (기관) 기획처 성과분석팀 GPU.pdf",
+      "quote": "② 납품 후: 하자이행증권(5%) 1부",
+      "offset": 1945,
+      "length": 21,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "입찰 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 18800,
+  "outputTokens": 3894,
+  "costUsdEstimate": 0.0536823,
+  "elapsedMs": 48526
+ }
+}
