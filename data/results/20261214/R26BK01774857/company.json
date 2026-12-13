@@ -1,0 +1,423 @@
+{
+ "bidNtceNo": "R26BK01774857",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 12건",
+   "findings": [
+    {
+     "id": "T3-1",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "NVIDIA의 고유 기술 명칭인 CUDA를 규격으로 명시하고, 해당 절에는 일반 병렬 연산 기술이나 다른 제조사의 대체 기술을 허용하는 문구가 없다. 뒤의 상세규격은 일반 명칭을 사용하므로 두 규격의 적용 관계를 확인할 필요가 있다.",
+     "excerpt": "• CUDA 병렬 처리 코어: 24,064",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• CUDA 병렬 처리 코어: 24,064",
+       "offset": 9324,
+       "length": 23,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-2",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 레이 트레이싱 전용 코어 명칭과 세대를 지정한 것으로 보인다. 뒤의 상세규격에는 일반적인 레이 트레이싱 가속 기능으로 기재되어 있어, 이 고유 코어 구성이 필수인지 확인이 필요하다.",
+     "excerpt": "• RT 코어: 188(4세대)",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• RT 코어: 188(4세대)",
+       "offset": 9351,
+       "length": 17,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-3",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "NVIDIA의 전용 연산 코어 명칭인 Tensor 코어를 요구하는 것으로 읽힌다. 일반적인 AI 연산 가속기로 대체할 수 있는지 해당 절에 명시되어 있지 않다.",
+     "excerpt": "• FP4 Tensor 코어: 4 PFLOPS",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• FP4 Tensor 코어: 4 PFLOPS",
+       "offset": 9372,
+       "length": 25,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-4",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "NVIDIA의 전용 연산 코어 명칭인 Tensor 코어를 요구하는 것으로 읽힌다. 뒤의 일반 성능 규격과 달리 특정 코어 기술 자체가 필수인지 확인이 필요하다.",
+     "excerpt": "• FP8 Tensor 코어: 2 PFLOPS",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• FP8 Tensor 코어: 2 PFLOPS",
+       "offset": 9401,
+       "length": 25,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-5",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "NVIDIA의 전용 연산 코어 명칭인 Tensor 코어가 규격에 포함되어 있다. 다른 제조사의 동등한 연산 가속 기술도 허용하는지 해당 절에서는 확인되지 않는다.",
+     "excerpt": "• FP16 | BF16 Tensor 코어: 1 PFLOP",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• FP16 | BF16 Tensor 코어: 1 PFLOP",
+       "offset": 9430,
+       "length": 33,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-6",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 Tensor 코어 및 TF32 연산 방식을 지정한 것으로 읽힌다. 다른 연산 방식으로 동등한 연구 성능을 제공하는 제품의 허용 여부를 확인할 필요가 있다.",
+     "excerpt": "• TF32 Tensor 코어: 234 TFLOPS",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• TF32 Tensor 코어: 234 TFLOPS",
+       "offset": 9467,
+       "length": 28,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-7",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "일반적인 레이 트레이싱 성능 대신 특정 제조사의 RT 코어 성능 지표를 요구하는 것으로 보인다. 대체 기술의 성능을 어떻게 인정하는지 해당 절에 없다.",
+     "excerpt": "• 최고 RT 코어 성능: 355 TFLOPS",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• 최고 RT 코어 성능: 355 TFLOPS",
+       "offset": 9528,
+       "length": 25,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T8-8",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "코어 수를 최소 성능 범위가 아닌 정확한 값으로 지정했다. 같은 절의 RT 코어 수·세대, 메모리 및 연산 성능과 결합하면 특정 GPU 구성에 맞춘 규격일 가능성이 있어 후보로 제시한다. 실제 충족 제품의 범위는 시장 확인이 필요하다.",
+     "excerpt": "• CUDA 병렬 처리 코어: 24,064",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• CUDA 병렬 처리 코어: 24,064",
+       "offset": 9324,
+       "length": 23,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-9",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "전용 코어 수와 세대를 정확히 지정하여 GPU 구성을 좁힐 수 있다. 다른 수치와의 조합으로 특정 제품만 남는지는 확인되지 않았으며, 뒤의 일반 성능 규격으로 대체 가능한지도 확인이 필요하다.",
+     "excerpt": "• RT 코어: 188(4세대)",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• RT 코어: 188(4세대)",
+       "offset": 9351,
+       "length": 17,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-10",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "제조사별로 코어 구조와 코어당 성능이 다른데도 코어 수 하한을 요구한다. 다른 연산 성능·메모리 조건과 결합해 특정 제품군으로 제한되는지 사람 확인이 필요한 경계 후보이다.",
+     "excerpt": "• 병렬 연산 코어(스트림 프로세서) 수: 24,000개 이상",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• 병렬 연산 코어(스트림 프로세서) 수: 24,000개 이상",
+       "offset": 10557,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-11",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "특정 연산 형식의 구체적인 성능 하한이 코어 수·메모리·전력 조건과 함께 제시되어 있다. 이 조합을 충족하는 제품이 사실상 하나인지 확인이 필요한 후보이며, 수치만으로 부당한 제한이라고 단정할 수는 없다.",
+     "excerpt": "   - TF32: 234 TFLOPS 이상",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "   - TF32: 234 TFLOPS 이상",
+       "offset": 10717,
+       "length": 24,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-12",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "구체적인 대역폭 하한이 다른 상세 성능 조건과 결합되어 특정 GPU 사양에 맞춰졌을 가능성이 있다. 범위 규격 자체는 문제가 아니므로, 실제 대체 제품 존재 여부와 연구상 필요성 확인이 필요하다.",
+     "excerpt": "• 메모리 대역폭: 1,597 GB/s 이상",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-219 PCIe GPU 96GB - 용도설명서 및 상세규격서.hwp",
+       "quote": "• 메모리 대역폭: 1,597 GB/s 이상",
+       "offset": 10847,
+       "length": 24,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "가능",
+  "llmConfidence": 0.9,
+  "ruleVerdict": "가능",
+  "ruleWhy": [],
+  "conditions": [
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록과 세부품명(AI연산용카드 4320149701) 등록, 개찰일 전일(2026-10-25)까지",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-219 PCIe GPU 96GB - 공고문.hwp",
+      "quote": "마. 국가종합전자조달시스템 입찰참가자격등록규정에 의하여 반드시 개찰일 전일까지 G2B시스템에 AI연산용카드(세부품명번호 10자리 4320149701)를 제조 또는 공급물품으로 입찰참가자격을 등록한 업체이어야 합니다.",
+      "offset": 1934,
+      "length": 120,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "소기업 또는 소상공인 확인서 유효(입찰서제출 마감일 기준)",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-219 PCIe GPU 96GB - 공고문.hwp",
+      "quote": "라. 「입찰서제출 마감일 기준 중소기업제품 구매촉진 및 판로지원에 관한 법률시행령 제2조의2 및 소기업 및 소상공인 지원을 위한 특별조치법 제2조에 따른 소기업 또는 소상공인인 업체이어야 합니다.",
+      "offset": 1662,
+      "length": 109,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "부정당업자 제재·이해충돌방지법 등 결격 없음, 계약체결일 전일까지 국세·지방세 체납 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-219 PCIe GPU 96GB - 공고문.hwp",
+      "quote": "가. 본원 계약업무요령 제15조 및 국가를당사자로하는계약에관한법률 시행령 제12조 규정에 의한 유자격자로서 동법 시행령 제76조 규정에 의해 제한받지 아니한 자이어야 합니다.",
+      "offset": 1254,
+      "length": 97,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_내자 2026-219 PCIe GPU 96GB - 공고문.hwp",
+      "quote": "바. 계약체결일 전일까지 국세 및 지방세의 체납사실이 없어야 합니다.",
+      "offset": 2060,
+      "length": 38,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "낙찰 뒤 할 일: 계약 체결 전 서류 제출(사업자등록증, 소기업확인서, 완납증명서 등)과 규격 적합 물품 납품",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-219 PCIe GPU 96GB - 공고문.hwp",
+      "quote": "사. 입찰에 참가하는 업체(기관)는 상기조건을 모두 충족하고 수요부서에서 요청한 규격에 맞는 물품을 납품할 수 있어야 하며, 관련 증빙서류는 계약서류 제출시 반드시 제출하여야 하며, 미 제출시 낙찰은 무효화됩니다.",
+      "offset": 2104,
+      "length": 119,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "소기업·소상공인",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "공급 포함",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 22022,
+  "outputTokens": 3980,
+  "costUsdEstimate": 0.0558504,
+  "elapsedMs": 43199
+ }
+}

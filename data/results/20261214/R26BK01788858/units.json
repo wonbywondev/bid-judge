@@ -1,0 +1,52 @@
+[
+ {
+  "id": "u0005",
+  "file": "02_규격서_SUSOL 분자지도.pdf",
+  "kind": "표행",
+  "path": [
+   "<별지서식 11 : 규격서>"
+  ],
+  "text": "모델명 | GPU-NVRTXPRO-6K-B-SE, 64GB DDR5 6400MHz ECC\nRDIMM | 금액 | 99,000,000원",
+  "raw": [
+   "모델명",
+   "GPU-NVRTXPRO-6K-B-SE, 64GB DDR5 6400MHz ECC",
+   "RDIMM",
+   "금액",
+   "99,000,000원"
+  ]
+ },
+ {
+  "id": "u0010",
+  "file": "02_규격서_SUSOL 분자지도.pdf",
+  "kind": "제목",
+  "path": [
+   "2. 세부규격성능 및 사양( )"
+  ],
+  "text": "가. GPU 모델명: GPU-NVRTXPRO-6K-B-SE 제품명: NVIDIA RTX PRO 6000 Blackwell Server Edition 수량: 3개 GPU 메모리: 각 96GB GDDR7 with ECC 총 GPU 메모리: 288GB 인터페이스: PCIe 5.0 x16 스트림 프로세서: 24,080개 출력단자: DisplayPort 2.1b 최대 8K 출력 지원 최대 소비전력: 600W 제품 길이: 267mm",
+  "raw": [
+   "가. GPU 모델명: GPU-NVRTXPRO-6K-B-SE 제품명: NVIDIA RTX PRO 6000 Blackwell Server Edition 수량: 3개 GPU 메모리: 각 96GB GDDR7 with ECC 총 GPU 메모리: 288GB 인터페이스: PCIe 5.0 x16 스트림 프로세서: 24,080개 출력단자: DisplayPort 2.1b 최대 8K 출력 지원 최대 소비전력: 600W 제품 길이: 267mm"
+  ]
+ },
+ {
+  "id": "u0012",
+  "file": "02_규격서_SUSOL 분자지도.pdf",
+  "kind": "제목",
+  "path": [
+   "2. 세부규격성능 및 사양( )"
+  ],
+  "text": "다. GPU 소프트웨어 및 운영환경 구축 NVIDIA Driver 설치 및 커널 호환성 확인 GPU 풀 부하 동작 및 서버 안정성 테스트 서버 안정성 및 GPU 부하 테스트 보고서 제출 Docker Image 실행환경 구축 CPU 및 GPU 자원 개별 할당 실행 스크립트 작성 NVIDIA CUDA 12.8, cuDNN 9.x 및 NCCL 연동환경 구축 GPU Utility Library 설치 Intel MKL(oneAPI) 또는 OpenBLAS 설치 NumPy 및 SciPy 등 Python Library CPU 최적화 소스 빌드 OpenCV, FFMPEG, Matplotlib, PyYAML 및 EasyDict 등 Third-party Library 설치 Docker Image 기반 PyTorch 및 TensorFlow 딥러닝 개발환경 구축 Jupyter 기반 원격 웹 개발환경 구축 및 설정 HOST OS와 Docker Container 간 공유 데이터 폴더 설정 원격 접근 보안 설정 Docker Image 빌드 및 Container 실행·관리 스크립트 작성 딥러닝 개발환경별 동작 확인 및 샘플 코드 제공 기존 납품 시스템에 대한 무상 설치 지원 및 검증",
+  "raw": [
+   "다. GPU 소프트웨어 및 운영환경 구축 NVIDIA Driver 설치 및 커널 호환성 확인 GPU 풀 부하 동작 및 서버 안정성 테스트 서버 안정성 및 GPU 부하 테스트 보고서 제출 Docker Image 실행환경 구축 CPU 및 GPU 자원 개별 할당 실행 스크립트 작성 NVIDIA CUDA 12.8, cuDNN 9.x 및 NCCL 연동환경 구축 GPU Utility Library 설치 Intel MKL(oneAPI) 또는 OpenBLAS 설치 NumPy 및 SciPy 등 Python Library CPU 최적화 소스 빌드 OpenCV, FFMPEG, Matplotlib, PyYAML 및 EasyDict 등 Third-party Library 설치 Docker Image 기반 PyTorch 및 TensorFlow 딥러닝 개발환경 구축 Jupyter 기반 원격 웹 개발환경 구축 및 설정 HOST OS와 Docker Container 간 공유 데이터 폴더 설정 원격 접근 보안 설정 Docker Image 빌드 및 Container 실행·관리 스크립트 작성 딥러닝 개발환경별 동작 확인 및 샘플 코드 제공 기존 납품 시스템에 대한 무상 설치 지원 및 검증"
+  ]
+ },
+ {
+  "id": "u0013",
+  "file": "02_규격서_SUSOL 분자지도.pdf",
+  "kind": "제목",
+  "path": [],
+  "text": "3. 표준 및 부속품 NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB GPU 3개 64GB DDR5 6400MHz ECC RDIMM 2개 GPU 및 메모리 서버 장착 NVIDIA Driver 및 관련 GPU Utility Library CUDA 12.8, cuDNN 9.x 및 NCCL 연동환경 Docker 기반 PyTorch 및 TensorFlow 개발환경 Jupyter 원격 웹 개발환경 시스템 안정성 및 GPU 풀 부하 테스트 보고서 Docker 관리 및 자원 할당 실행 스크립트 개발환경별 동작 확인용 샘플 코드 하드웨어 및 소프트웨어 설치·검증 지원",
+  "raw": [
+   "3. 표준 및 부속품 NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB GPU 3개 64GB DDR5 6400MHz ECC RDIMM 2개 GPU 및 메모리 서버 장착 NVIDIA Driver 및 관련 GPU Utility Library CUDA 12.8, cuDNN 9.x 및 NCCL 연동환경 Docker 기반 PyTorch 및 TensorFlow 개발환경 Jupyter 원격 웹 개발환경 시스템 안정성 및 GPU 풀 부하 테스트 보고서 Docker 관리 및 자원 할당 실행 스크립트 개발환경별 동작 확인용 샘플 코드 하드웨어 및 소프트웨어 설치·검증 지원"
+  ]
+ }
+]

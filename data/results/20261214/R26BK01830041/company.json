@@ -1,0 +1,196 @@
+{
+ "bidNtceNo": "R26BK01830041",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "서식·양식"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 2건",
+   "findings": [
+    {
+     "id": "T3-1",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "‘Tensor 코어 : 5세대’는 NVIDIA의 특정 아키텍처 세대에 대응하는 기능 명칭을 요구하는 것으로 보인다. 다른 제조사의 행렬 연산 가속 기능이나 표준 성능 기준에 따른 대체를 허용하는 문구가 없어 특정 제조사 기술 요구 후보이다. 해당 명칭의 전용성 및 대체 제품 허용 여부는 사람 확인이 필요하다.",
+     "excerpt": "Ⅲ. 성능 및 규격 (Performance and Specification) AI 연산 성능 : 최대 4,000 TOPS (FP4 정밀도 및 희소성 적용 기준) 병렬 연산 코어 : 24,064개 Tensor 코어 : 5세대 레이 트레이싱 코어 : 4세대 단정밀도 연산 성능 : 최대 126 TFLOPS (FP32 기준) 레이 트레이싱 코어 연산 성능 : 최대 382 TFLOPS 메모리 구성 : 96GB GDDR7 메모리 오류 정정 : ECC 지원 메모리 인터페이스 : 512비트 메모리 대역폭 : 1,792GB/초 시스템 인터페이스 : PCI Express 5.0 ×16 디스플레이 출력 단자 : DisplayPort 2.1b × 4개 다중 디스플레이 출력 : 4,096 × 2,160 해상도에서 120Hz로 최대 4대 지원 고해상도 출력 : 5,120 × 2,880 해상도에서 60Hz로 최대 4대 또는 7,680 × 4,320 해상도에서 60Hz로 최대 2대 지원 하드웨어 영상 인코더 : 9세대 인코딩 엔진 4개 하드웨어 영상 디코더 : 6세대 디코딩 엔진 4개 GPU 자원 분할 : 최대 4개의 독립 인스턴스 지원",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_3-2. 물품규격서.hwp",
+       "quote": "Ⅲ. 성능 및 규격 (Performance and Specification) AI 연산 성능 : 최대 4,000 TOPS (FP4 정밀도 및 희소성 적용 기준) 병렬 연산 코어 : 24,064개 Tensor 코어 : 5세대 레이 트레이싱 코어 : 4세대 단정밀도 연산 성능 : 최대 126 TFLOPS (FP32 기준) 레이 트레이싱 코어 연산 성능 : 최대 382 TFLOPS 메모리 구성 : 96GB GDDR7 메모리 오류 정정 : ECC 지원 메모리 인터페이스 : 512비트 메모리 대역폭 : 1,792GB/초 시스템 인터페이스 : PCI Express 5.0 ×16 디스플레이 출력 단자 : DisplayPort 2.1b × 4개 다중 디스플레이 출력 : 4,096 × 2,160 해상도에서 120Hz로 최대 4대 지원 고해상도 출력 : 5,120 × 2,880 해상도에서 60Hz로 최대 4대 또는 7,680 × 4,320 해상도에서 60Hz로 최대 2대 지원 하드웨어 영상 인코더 : 9세대 인코딩 엔진 4개 하드웨어 영상 디코더 : 6세대 디코딩 엔진 4개 GPU 자원 분할 : 최대 4개의 독립 인스턴스 지원",
+       "offset": 4761,
+       "length": 572,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T8-2",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "병렬 연산 코어 24,064개, 96GB GDDR7, 메모리 대역폭 1,792GB/초, 코어·영상 엔진의 세대와 개수 등 세부 조건을 대체 허용이나 최소 성능 기준 없이 조합하여 특정 GPU 제품 사양에 맞춘 조건일 가능성이 있다. 성능 관련 수치이므로 그 자체로 부당한 제한이라고 볼 수는 없으며, 모든 조건을 충족하는 제품의 수와 사업상 필요성을 사람이 확인해야 한다.",
+     "excerpt": "Ⅲ. 성능 및 규격 (Performance and Specification) AI 연산 성능 : 최대 4,000 TOPS (FP4 정밀도 및 희소성 적용 기준) 병렬 연산 코어 : 24,064개 Tensor 코어 : 5세대 레이 트레이싱 코어 : 4세대 단정밀도 연산 성능 : 최대 126 TFLOPS (FP32 기준) 레이 트레이싱 코어 연산 성능 : 최대 382 TFLOPS 메모리 구성 : 96GB GDDR7 메모리 오류 정정 : ECC 지원 메모리 인터페이스 : 512비트 메모리 대역폭 : 1,792GB/초 시스템 인터페이스 : PCI Express 5.0 ×16 디스플레이 출력 단자 : DisplayPort 2.1b × 4개 다중 디스플레이 출력 : 4,096 × 2,160 해상도에서 120Hz로 최대 4대 지원 고해상도 출력 : 5,120 × 2,880 해상도에서 60Hz로 최대 4대 또는 7,680 × 4,320 해상도에서 60Hz로 최대 2대 지원 하드웨어 영상 인코더 : 9세대 인코딩 엔진 4개 하드웨어 영상 디코더 : 6세대 디코딩 엔진 4개 GPU 자원 분할 : 최대 4개의 독립 인스턴스 지원",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_3-2. 물품규격서.hwp",
+       "quote": "Ⅲ. 성능 및 규격 (Performance and Specification) AI 연산 성능 : 최대 4,000 TOPS (FP4 정밀도 및 희소성 적용 기준) 병렬 연산 코어 : 24,064개 Tensor 코어 : 5세대 레이 트레이싱 코어 : 4세대 단정밀도 연산 성능 : 최대 126 TFLOPS (FP32 기준) 레이 트레이싱 코어 연산 성능 : 최대 382 TFLOPS 메모리 구성 : 96GB GDDR7 메모리 오류 정정 : ECC 지원 메모리 인터페이스 : 512비트 메모리 대역폭 : 1,792GB/초 시스템 인터페이스 : PCI Express 5.0 ×16 디스플레이 출력 단자 : DisplayPort 2.1b × 4개 다중 디스플레이 출력 : 4,096 × 2,160 해상도에서 120Hz로 최대 4대 지원 고해상도 출력 : 5,120 × 2,880 해상도에서 60Hz로 최대 4대 또는 7,680 × 4,320 해상도에서 60Hz로 최대 2대 지원 하드웨어 영상 인코더 : 9세대 인코딩 엔진 4개 하드웨어 영상 디코더 : 6세대 디코딩 엔진 4개 GPU 자원 분할 : 최대 4개의 독립 인스턴스 지원",
+       "offset": 4761,
+       "length": 572,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "가능",
+  "llmConfidence": 0.9,
+  "ruleVerdict": "가능",
+  "ruleWhy": [],
+  "conditions": [
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록 및 세부품명(그래픽용 어댑터 4320140101) 등록",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "03_3-2. 물품규격서.hwp",
+      "quote": "세부품명번호 | 품  명",
+      "offset": 4382,
+      "length": 13,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "국가계약법상 입찰참가자격 제한(부정당업자 제재 등) 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_3-1. 입찰공고서.hwp",
+      "quote": "나. 「국가계약법」제27조 및 동법 시행령 제76조에 의하여 입찰참가자격 제한을 받지 않는 자",
+      "offset": 1705,
+      "length": 52,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "국세·지방세 완납 증명서 등 제출서류 구비",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_3-1. 입찰공고서.hwp",
+      "quote": "⑧ 국세, 지방세 완납 증명서 각 1부",
+      "offset": 2618,
+      "length": 21,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "청렴계약서 준수 승낙",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_3-1. 입찰공고서.hwp",
+      "quote": "다. 입찰에 참여한 자는 모두 「국가계약법」제5조의2에 따라 청렴계약서를 제출한 것으로 간주합니다.",
+      "offset": 3773,
+      "length": 55,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 19497,
+  "outputTokens": 2775,
+  "costUsdEstimate": 0.042476900000000005,
+  "elapsedMs": 31700
+ }
+}

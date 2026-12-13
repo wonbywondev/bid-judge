@@ -1,0 +1,356 @@
+{
+ "bidNtceNo": "R26BK01754309",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "고시·법령·세부기준",
+   "공고문",
+   "서식·양식",
+   "제안요청서·과업지시서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "기타자격(처리 기간 모름)"
+   ],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 7건",
+   "findings": [
+    {
+     "id": "T8-1",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "최신 버전을 필수로 요구하여 공급 가능한 제품을 시점으로 좁힐 가능성이 있는 후보이다. 다만 최신 출시 하드웨어가 아니라 소프트웨어 업데이트 수준을 뜻할 수 있으므로 적용 범위와 경쟁 제한 여부를 사람이 확인해야 한다.",
+     "excerpt": "○ 납품 시스템(소프트웨어 포함)는 최신 버전이어야 함",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+       "quote": "○ 납품 시스템(소프트웨어 포함)는 최신 버전이어야 함",
+       "offset": 12704,
+       "length": 30,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T2-2",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 세대를 동등성 비교 기준으로 삼으면서 동급 판정 방법은 제시하지 않았다. 다만 바로 앞에 클록 2.3GHz 이상·16코어 이상이라는 성능 수치가 있으므로, 이 수치로 다른 제조사 제품도 인정하는지 확인할 필요가 있는 약한 후보이다.",
+     "excerpt": "          (Intel 6세대 CPU 동급 또는 이상)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+       "quote": "          (Intel 6세대 CPU 동급 또는 이상)",
+       "offset": 13542,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-3",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "최신이라는 시점 조건으로 제공 가능한 OS를 좁힐 가능성이 있다. 다만 최신 출시 제품 지정이 아니라 보안·유지보수를 위한 버전 요구일 수 있고 특정 제품만 남는다는 근거는 없어 사람 확인이 필요하다.",
+     "excerpt": " - 최신 OS 제공",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+       "quote": " - 최신 OS 제공",
+       "offset": 13844,
+       "length": 11,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-4",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "제조사 전용 OS를 필수로 요구하여 범용 OS 기반 제품 등을 배제할 가능성이 있다. 다만 특정 회사나 고유 OS 명칭을 지정하지 않았으므로 한 제조사의 고유 기술 요구에 해당하는지는 추가 확인이 필요하다.",
+     "excerpt": "○ 제조사 전용 스토리지 OS 제공",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+       "quote": "○ 제조사 전용 스토리지 OS 제공",
+       "offset": 16729,
+       "length": 19,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-5",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "성능 수치가 아닌 제품 공급·생산 방식으로 스토리지 제품을 일괄 배제하는 조건이다. 특정 제품군에 유리하게 작용하는지 검토할 후보이나, 실제로 한 제품만 남는지와 제한의 필요성은 확인되지 않았다.",
+     "excerpt": "○ OEM, ODM 방식 제품 제외",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+       "quote": "○ OEM, ODM 방식 제품 제외",
+       "offset": 16864,
+       "length": 19,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-6",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "LTO 규격 지원을 넘어 원천기술 보유업체의 제품만 요구하여 제조사 범위를 좁힐 가능성이 있다. 다만 LTO는 여러 업체가 사용하는 기술이고 특정 한 회사의 고유 기능을 지정한 것은 아니므로, 원천기술 보유업체의 범위와 대체 제품 허용 여부를 확인해야 한다.",
+     "excerpt": "○ LTO 원천기술 보유업체 제품",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+       "quote": "○ LTO 원천기술 보유업체 제품",
+       "offset": 17059,
+       "length": 18,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T10-7",
+     "title": "법에 없는 자격을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "유지보수 성능이나 지원체계 대신 제조사의 국내 지사 설립 여부와 OEM·ODM 배제를 요구한다. 법령 근거가 문서에 보이지 않는 조직 보유 조건이라는 점에서 후보이나, 입찰참가자 자체의 자격이 아닌 납품 제품의 제조사 조건이고 유지보수 목적도 명시되어 있어 사람 확인이 필요하다.",
+     "excerpt": "○ 원활한 유지보수 및 장애 처리를 위해 국내에 정식 지사가 설립된 회사의 제품 (OEM, ODM 방식의 제품은 제외)",
+     "typeCode": "T10",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+       "quote": "○ 원활한 유지보수 및 장애 처리를 위해 국내에 정식 지사가 설립된 회사의 제품 (OEM, ODM 방식의 제품은 제외)",
+       "offset": 17118,
+       "length": 66,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "사람 확인",
+  "llmConfidence": 0.8,
+  "ruleVerdict": "사람 확인",
+  "ruleWhy": [
+   "기타자격(처리 기간 모름)"
+  ],
+  "conditions": [
+   {
+    "label": "소프트웨어사업자(컴퓨터관련서비스사업, 업종코드 1468) 신고·등록. 등록 마감(2026-10-12)까지 공고일 기준 10일이고, 처리 기간은 확인이 필요하다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고문(재공고).hwp",
+      "quote": "- ‘소프트웨어사업자(컴퓨터관련서비스사업)(업종코드 1468)’ 및 ‘정보통신공사업(업종코드 0036)’",
+      "offset": 3666,
+      "length": 58,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "정보통신공사업(업종코드 0036) 등록. 등록 마감(2026-10-12)까지 공고일 기준 10일이고, 처리 기간은 확인이 필요하다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+      "quote": "○ 정보통신공사업법 제 14조에 의한 정보통신공사업(0036) 등록업체 및“소프트웨어진흥법”에 의한 소프트웨어사업자(컴퓨터관련 서비스 사업/업종코드 1468)로 등록되어 있는 업체",
+      "offset": 27481,
+      "length": 100,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "디스크어레이(세부품명번호 4320180201) 공급물품 등록 (세부품명 등록)",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고문(재공고).hwp",
+      "quote": "- ‘디스크어레이(세부품명번호 10자리 : 4320180201)’ 공급물품으로 등록 완료한 자",
+      "offset": 3731,
+      "length": 52,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "유효한 중·소기업·소상공인 확인서 (전자입찰서 제출마감일 전일까지 발급, 유효기간 내)",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고문(재공고).hwp",
+      "quote": "◦ 「중소기업제품구매촉진 및 판로지원에 관한 법률」제2조 및「소상공인 보호 및 지원에 관한 법률」제2조에 의거한 중·소기업·소상공인으로서 중·소기업·소상공인 확인서를 소지한 자(전자입찰서 제출마감일 전일까지 발급된 것으로 유효기간 내에 있어야 함)",
+      "offset": 3322,
+      "length": 138,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록, 부정당업자 제재 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고문(재공고).hwp",
+      "quote": "◦ 국가를당사자로하는계약에관한법률 제27조 규정에 의한 부정당업자에 해당하지 않는 자",
+      "offset": 3048,
+      "length": 47,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동수급 불허. 업종 등록을 갖춘 업체와 함께 들어가는 방법은 없다.",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고문(재공고).hwp",
+      "quote": "◦ 본 사업은 공동수급(공동이행방식)을 허용하지 않음",
+      "offset": 3101,
+      "length": 29,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "제조사 제품공급 및 기술지원 확약서는 납품·검수 때 제출한다. 낙찰 뒤 할 일이다.",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "03_붙임 2. 제안요청서(정보시스템 백업고도화).hwp",
+      "quote": "  - 제조사 제품공급 및 기술지원 확약서 1부",
+      "offset": 25520,
+      "length": 26,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "중소기업자",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "공급 포함",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "계약 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "PROVISIONAL",
+  "reportable": true,
+  "gate_reasons": [
+   "규칙이 사람 확인을 냄",
+   "판정 모델 확신 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 103930,
+  "outputTokens": 4784,
+  "costUsdEstimate": 0.3061283,
+  "elapsedMs": 52588
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "bidNtceNo": "R26BK01728676",
+ "bidNtceOrd": "001",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "서식·양식"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "no_finding",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 0건",
+   "findings": [],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "가능",
+  "llmConfidence": 0.8,
+  "ruleVerdict": "가능",
+  "ruleWhy": [],
+  "conditions": [
+   {
+    "label": "계약규정 제6조·제54조 결격 사유가 없고 국가계약법 시행령 제12조 자격요건을 갖출 것",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "02_[재공고]입찰공고문(26A1120)_산단.hwp",
+      "quote": "가. 우리 대학 계약규정 제6조 및 제54조에 의한 결격 사유가 없는 업체 및 국가를",
+      "offset": 1179,
+      "length": 47,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "입찰서류를 2026-09-21 18:00까지 내고 사양 합격통보를 받을 것",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "02_[재공고]입찰공고문(26A1120)_산단.hwp",
+      "quote": "나. 입찰서류 제출후 사양 합격통보를 받은 업체",
+      "offset": 1284,
+      "length": 26,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "02_[재공고]입찰공고문(26A1120)_산단.hwp",
+      "quote": "라. 입찰서류 제출일시 : 2026. 9. 21.(월) 18:00까지",
+      "offset": 864,
+      "length": 38,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "자체 전자입찰 시스템(posbid)에 업체등록과 회원가입을 미리 마칠 것",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "02_[재공고]입찰공고문(26A1120)_산단.hwp",
+      "quote": "*전자계약으로 이루어지는 관계로 시스템상에 반드시 업체등록을 사전에 완료할 것",
+      "offset": 1089,
+      "length": 43,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 48276,
+  "outputTokens": 4663,
+  "costUsdEstimate": 0.0993059,
+  "elapsedMs": 30795
+ }
+}

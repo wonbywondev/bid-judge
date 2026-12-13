@@ -1,0 +1,88 @@
+[
+ {
+  "id": "u0099",
+  "file": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+  "kind": "표행",
+  "path": [
+   "[별지 제2호]"
+  ],
+  "text": "2. 용도\nGPU는 Digital Twin Video Wall Workstation에 장착하여 고해상도 Digital Twin 콘텐츠의 실시간 렌더링 및 시각화, 대규모 3D 모델 처리, AI 기반 그래픽 연산 및 다중 디스플레이 출력을 위한 장비 Digital Twin 환경은 고해상도 3D 모델, 실시간 시뮬레이션 및 대용량 그래픽 데이터를 동시에 처리해야 하므로 높은 GPU 연산 성능과 대용량 그래픽 메모리가 필요함. 특히 Video Wall 환경에서 고해상도 Digital Twin 콘텐츠를 안정적으로 출력하고 실시간 렌더링 및 시뮬레이션을 수행하기 위해 96GB 이상의 GPU 메모리와 전문 그래픽 및 AI 연산을 지원하는 고성능 GPU를 도입하고자 함.\n3. 주요 활용 내용\n- Digital Twin 3D 모델 및 가상환경 실시간 렌더링\n- Digital Twin Video Wall 고해상도 영상 및 시각화 콘텐츠 출력\n- 대규모 3D 모델 및 고해상도 Texture 데이터 처리\n- AI 기반 Digital Twin 데이터 분석 및 시뮬레이션\n- CUDA 및 Tensor Core 기반 AI·GPU 가속 연산\n- 실시간 Ray Tracing 기반 고품질 3D 시각화\n- 다중 고해상도 디스플레이 연동 및 콘텐츠 출력\n- Digital Twin 연구·교육·전시 콘텐츠 개발 및 운영\n• 추가지원사항\n Support : H/W 무상 유지보수 1년",
+  "raw": [
+   "2. 용도",
+   "GPU는 Digital Twin Video Wall Workstation에 장착하여 고해상도 Digital Twin 콘텐츠의 실시간 렌더링 및 시각화, 대규모 3D 모델 처리, AI 기반 그래픽 연산 및 다중 디스플레이 출력을 위한 장비 Digital Twin 환경은 고해상도 3D 모델, 실시간 시뮬레이션 및 대용량 그래픽 데이터를 동시에 처리해야 하므로 높은 GPU 연산 성능과 대용량 그래픽 메모리가 필요함. 특히 Video Wall 환경에서 고해상도 Digital Twin 콘텐츠를 안정적으로 출력하고 실시간 렌더링 및 시뮬레이션을 수행하기 위해 96GB 이상의 GPU 메모리와 전문 그래픽 및 AI 연산을 지원하는 고성능 GPU를 도입하고자 함.",
+   "3. 주요 활용 내용",
+   "- Digital Twin 3D 모델 및 가상환경 실시간 렌더링",
+   "- Digital Twin Video Wall 고해상도 영상 및 시각화 콘텐츠 출력",
+   "- 대규모 3D 모델 및 고해상도 Texture 데이터 처리",
+   "- AI 기반 Digital Twin 데이터 분석 및 시뮬레이션",
+   "- CUDA 및 Tensor Core 기반 AI·GPU 가속 연산",
+   "- 실시간 Ray Tracing 기반 고품질 3D 시각화",
+   "- 다중 고해상도 디스플레이 연동 및 콘텐츠 출력",
+   "- Digital Twin 연구·교육·전시 콘텐츠 개발 및 운영",
+   "• 추가지원사항",
+   " Support : H/W 무상 유지보수 1년"
+  ]
+ },
+ {
+  "id": "u0105",
+  "file": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+  "kind": "표행",
+  "path": [
+   "[별지 제2호]"
+  ],
+  "text": "구 분: 2. Specification :\n ① Main System | 상 세 명 세: GPU Card:\nGPU Architecture: BlacWell\nCUDA® Cores: 24,064\nTensor Cores: Fifth generation\nRay Tracing Cores: Fourth generation\nAI TOPS: 3511 AI TOPS1,2\nSingle-Precision Performance: 110 TFLOPS1\nRT Core Performance: 333 TFLOPS¹\nGPU Memory: 96 GB GDDR7 with ECC\nMemory Interface: 512-bit\nMemory Bandwidth: 1792 GB/s\nSystem Interface: PCIe 5.0 x16\nDisplay Connectors: 4x DisplayPort 2.1b\nMax Simultaneous Displays\n- 4x 4096 x 2160 @ 120 Hz\n- 4x 5120 x 2880 @ 60 Hz\n- 2x 7680 x 4320 @ 60 Hz\nVideo Engines\n- 4x NVENC (ninth generation)\n- 4x NVDEC (sixth generation)\nMIG Instance Types\n- Up to 4x 24 GB\n- Up to 2x 48 GB\n- Up to 1x 96 GB\nPower Consumption: Total board power: 300 W\nPower Connector: 1x PCIe CEM5 16-pin\nThermal Solution: Active\nForm Factor: 4.4” x 10.5” L, dual slot, full height\nGraphics APIs: DirectX 12, Shader Model 6.6, OpenGL 4.63, Vulkan 1.43\nCompute APIs: CUDA 12.8, OpenCL 3.0, DirectCompute\n그래픽카드와 상기 규격의 전용 전원 케이블은 반드시 각 1EA씩 함께 납품되어야 함.",
+  "raw": [
+   "2. Specification :",
+   " ① Main System",
+   "GPU Card:",
+   "GPU Architecture: BlacWell",
+   "CUDA® Cores: 24,064",
+   "Tensor Cores: Fifth generation",
+   "Ray Tracing Cores: Fourth generation",
+   "AI TOPS: 3511 AI TOPS1,2",
+   "Single-Precision Performance: 110 TFLOPS1",
+   "RT Core Performance: 333 TFLOPS¹",
+   "GPU Memory: 96 GB GDDR7 with ECC",
+   "Memory Interface: 512-bit",
+   "Memory Bandwidth: 1792 GB/s",
+   "System Interface: PCIe 5.0 x16",
+   "Display Connectors: 4x DisplayPort 2.1b",
+   "Max Simultaneous Displays",
+   "- 4x 4096 x 2160 @ 120 Hz",
+   "- 4x 5120 x 2880 @ 60 Hz",
+   "- 2x 7680 x 4320 @ 60 Hz",
+   "Video Engines",
+   "- 4x NVENC (ninth generation)",
+   "- 4x NVDEC (sixth generation)",
+   "MIG Instance Types",
+   "- Up to 4x 24 GB",
+   "- Up to 2x 48 GB",
+   "- Up to 1x 96 GB",
+   "Power Consumption: Total board power: 300 W",
+   "Power Connector: 1x PCIe CEM5 16-pin",
+   "Thermal Solution: Active",
+   "Form Factor: 4.4” x 10.5” L, dual slot, full height",
+   "Graphics APIs: DirectX 12, Shader Model 6.6, OpenGL 4.63, Vulkan 1.43",
+   "Compute APIs: CUDA 12.8, OpenCL 3.0, DirectCompute",
+   "그래픽카드와 상기 규격의 전용 전원 케이블은 반드시 각 1EA씩 함께 납품되어야 함."
+  ]
+ },
+ {
+  "id": "u0107",
+  "file": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+  "kind": "표행",
+  "path": [
+   "[별지 제2호]"
+  ],
+  "text": "구 분:  ③ Accessory\n  -Standard Acc.\n  -Optional Acc.\n  - 전원 | 상 세 명 세: 전용 전원 케이블 : 1EA\n케이블 규격 : 12VHPWR(2×6+4pin) to 12VHPWR(2×6+4pin), 270mm\n그래픽카드와 상기 규격의 전용 전원 케이블은 반드시 각 1EA씩 함께 납품되어야 함.",
+  "raw": [
+   " ③ Accessory",
+   "  -Standard Acc.",
+   "  -Optional Acc.",
+   "  - 전원",
+   "전용 전원 케이블 : 1EA",
+   "케이블 규격 : 12VHPWR(2×6+4pin) to 12VHPWR(2×6+4pin), 270mm",
+   "그래픽카드와 상기 규격의 전용 전원 케이블은 반드시 각 1EA씩 함께 납품되어야 함."
+  ]
+ }
+]

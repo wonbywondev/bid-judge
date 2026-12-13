@@ -1,0 +1,350 @@
+{
+ "bidNtceNo": "R26BK01719366",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "직접생산확인증명서 보유(이미 가진 소기업만 가능, 마감까지 7일이라 신규 취득 불가)",
+    "공동계약 불가라 공동수급으로 요건을 채울 수 없다"
+   ],
+   "matches": [
+    {
+     "reason": "직접생산확인증명서 보유(이미 가진 소기업만 가능, 마감까지 7일이라 신규 취득 불가)",
+     "excerpt": "다. 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조에 따른 직접생산여부를 확인할 수 있는 증명서류(직접생산확인증명서) 및 정품 공급증명서를 제출할 수 있는 자"
+    },
+    {
+     "reason": "공동계약 불가라 공동수급으로 요건을 채울 수 없다",
+     "excerpt": "○ 공동계약 : 불가"
+    }
+   ]
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 7건",
+   "findings": [
+    {
+     "id": "T1-1",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 제조사 NVIDIA를 지정하면서 같은 문장이나 절에 동등 제품 또는 다른 제조사 제품의 대체 허용 문구가 없다.",
+     "excerpt": "10. NVIDIA 정품공급확약서 제출",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_03_PA202601738_구매규격서(수정).pdf",
+       "quote": "10. NVIDIA 정품공급확약서 제출",
+       "offset": 21624,
+       "length": 21,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T5-2",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "제조사 관련 공급확약서를 요구한다. 다만 입찰서 제출 단계인지 계약·납품 단계인지, 제조사가 직접 발급해야 하는지 명시되지 않아 확인이 필요한 후보이다.",
+     "excerpt": "10. NVIDIA 정품공급확약서 제출",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_03_PA202601738_구매규격서(수정).pdf",
+       "quote": "10. NVIDIA 정품공급확약서 제출",
+       "offset": 21624,
+       "length": 21,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-3",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "NVIDIA의 CUDA 및 특정 세대의 코어 명칭을 필수 규격으로 제시한다. 일반적인 연산 성능이나 다른 제조사의 대체 기술을 허용하는 기준이 없다.",
+     "excerpt": "1. 24,064 CUDA Cores, 752 5th-Gen Tensor Cores, 188 4th-Gen RT Cores",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_03_PA202601738_구매규격서(수정).pdf",
+       "quote": "1. 24,064 CUDA Cores, 752 5th-Gen Tensor Cores, 188 4th-Gen RT Cores",
+       "offset": 21708,
+       "length": 68,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-4",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "활용 목적을 설명하면서 NVIDIA의 CUDA core와 Tensor core를 전제로 한다. 다만 독립적인 필수 조건보다는 용도 설명으로 읽힐 수 있어 약한 후보이다.",
+     "excerpt": "① Power connector 많은 CUDA core 및 Tensor core 및 96GB 대용량 메모리를 활용하여 인공지능 학습 등 고성능 연산 가속기가 필요한 연구에 사용할 수 있으며, 클러스터 구축을 통해 GPU 여러 대를 사용하여 작업을 가속시킬 수 있다.",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_03_PA202601738_구매규격서(수정).pdf",
+       "quote": "① Power connector 많은 CUDA core 및 Tensor core 및 96GB 대용량 메모리를 활용하여 인공지능 학습 등 고성능 연산 가속기가 필요한 연구에 사용할 수 있으며, 클러스터 구축을 통해 GPU 여러 대를 사용하여 작업을 가속시킬 수 있다.",
+       "offset": 21914,
+       "length": 151,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-5",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "코어 수와 기술 세대를 범위가 아닌 정확한 조합으로 지정하여 특정 제품에 맞춘 규격일 가능성이 있다. 실제 충족 제품의 수와 연구상 필요성은 시장 확인이 필요하다.",
+     "excerpt": "1. 24,064 CUDA Cores, 752 5th-Gen Tensor Cores, 188 4th-Gen RT Cores",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_03_PA202601738_구매규격서(수정).pdf",
+       "quote": "1. 24,064 CUDA Cores, 752 5th-Gen Tensor Cores, 188 4th-Gen RT Cores",
+       "offset": 21708,
+       "length": 68,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-6",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "메모리 용량·종류·대역폭을 정확한 값으로 함께 지정하여 앞선 코어 규격과 결합할 때 특정 제품만 남을 가능성이 있다. 성능 관련 수치이므로 정확한 값의 필요성과 대체 제품 유무를 확인해야 한다.",
+     "excerpt": "2. 96GB GDDR7, 1597 GB/s",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_03_PA202601738_구매규격서(수정).pdf",
+       "quote": "2. 96GB GDDR7, 1597 GB/s",
+       "offset": 21782,
+       "length": 24,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-7",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "본체 외형 치수를 허용 범위 없이 정확히 지정한다. 기존 서버 장착에 필요한 조건일 수 있으나, 해당 치수가 필수인 이유와 다른 크기의 제품 허용 여부가 없어 확인이 필요한 후보이다.",
+     "excerpt": "1. 본체(Mind body) : 113 x 267 mm / Dual slot",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_03_PA202601738_구매규격서(수정).pdf",
+       "quote": "1. 본체(Mind body) : 113 x 267 mm / Dual slot",
+       "offset": 21840,
+       "length": 43,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "불가",
+  "llmConfidence": 0.85,
+  "ruleVerdict": "불가",
+  "ruleWhy": [
+   "직생(7일)",
+   "확약서"
+  ],
+  "conditions": [
+   {
+    "label": "직접생산확인증명서 보유(이미 가진 소기업만 가능, 마감까지 7일이라 신규 취득 불가)",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(그래픽또는비디오가속카드_PA202601738).hwp.hwp",
+      "quote": "다. 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조에 따른 직접생산여부를 확인할 수 있는 증명서류(직접생산확인증명서) 및 정품 공급증명서를 제출할 수 있는 자",
+      "offset": 4031,
+      "length": 94,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "정품 공급증명서와 NVIDIA 정품공급확약서 제출(제조사 확약 필요, 제출 시점은 공고에 명시 없음)",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "04_03_PA202601738_구매규격서(수정).pdf",
+      "quote": "10. NVIDIA 정품공급확약서 제출",
+      "offset": 21624,
+      "length": 21,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동계약 불가라 공동수급으로 요건을 채울 수 없다",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(그래픽또는비디오가속카드_PA202601738).hwp.hwp",
+      "quote": "○ 공동계약 : 불가",
+      "offset": 2800,
+      "length": 11,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "중소기업 확인서 유효(중소기업자간 제한경쟁)",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(그래픽또는비디오가속카드_PA202601738).hwp.hwp",
+      "quote": "다. 「중소기업제품 구매촉진 및 판로지원에 관한 법률 시행령」 제2조의2에 따른 제한경쟁입찰.",
+      "offset": 9571,
+      "length": 52,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(그래픽또는비디오가속카드_PA202601738).hwp.hwp",
+      "quote": "경쟁입찰참가자격등록증 소지자로서 우리 대학에서 제시한 규격과 사양에 따라 납품이 가능한 업체",
+      "offset": 3812,
+      "length": 51,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "조세포탈 등 결격 없음, 부정당업자 제재 없음, 채무불이행 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(그래픽또는비디오가속카드_PA202601738).hwp.hwp",
+      "quote": "② 부정당업자 제재를 받아 나라장터에 그 사실이 등록·확인된 자(부정당업자로 제재를 받은 사실이 있는 대표자 또는 그 대표자가 다른 업체에 고용되어 입찰에 관여하는 경우에는 그 사용자 포함)로서 제재기간 종료일이 입찰공고일로부터 최근 2년 이내인 경우",
+      "offset": 8578,
+      "length": 140,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "중소기업자",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "입찰 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "PROVISIONAL",
+  "reportable": true,
+  "gate_reasons": [
+   "판정 모델 확신 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 52177,
+  "outputTokens": 5048,
+  "costUsdEstimate": 0.1786969,
+  "elapsedMs": 42725
+ }
+}

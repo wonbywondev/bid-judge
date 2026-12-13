@@ -1,0 +1,482 @@
+{
+ "bidNtceNo": "R26BK01740438",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "고시·법령·세부기준",
+   "공고문",
+   "규격서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": true,
+   "reasons": [
+    "컴퓨터서버(4321150102) 직접생산확인증명서를 이미 가진 소기업만 참가 가능. 공고일부터 등록 마감까지 7일이라 새로 취득할 수 없다.",
+    "공동수급·하도급 불허. 실적 보완용 공동수급 불가."
+   ],
+   "matches": [
+    {
+     "reason": "컴퓨터서버(4321150102) 직접생산확인증명서를 이미 가진 소기업만 참가 가능. 공고일부터 등록 마감까지 7일이라 새로 취득할 수 없다.",
+     "excerpt": "○ 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조(직접생산의 확인 등) 및 동법 시행령 제 10조(직접생산의 확인 등)에 따라 직접생산확인증명서- 컴퓨터서버(4321150102)를 소지한 자"
+    },
+    {
+     "reason": "공동수급·하도급 불허. 실적 보완용 공동수급 불가.",
+     "excerpt": "○ 공동수급 불허"
+    }
+   ]
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 13건",
+   "findings": [
+    {
+     "id": "T8-1",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "‘최신 버전’을 필수로 요구하여 공급 가능한 제품을 시점으로 좁힐 가능성이 있다. 다만 최신 출시 하드웨어를 뜻하는지, 소프트웨어 등의 버전을 뜻하는지 불분명하므로 사람 확인이 필요하다.",
+     "excerpt": "가. 계약상대자는 규격서에 명시된 성능과 동등 이상의 제품으로 납품하여야 하며, 반드시 제조사의 정품, 완제품, 최신 버전이어야 한다.",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "가. 계약상대자는 규격서에 명시된 성능과 동등 이상의 제품으로 납품하여야 하며, 반드시 제조사의 정품, 완제품, 최신 버전이어야 한다.",
+       "offset": 15543,
+       "length": 75,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T7-2",
+     "title": "납품기한이 지나치게 짧음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "고사양 GPU 서버에 대해 짧은 공급기간을 요구하는 취지일 가능성이 있다. 다만 ‘4~6’의 단위와 기산점이 없고, ‘최대한’이라는 표현이어서 확정 납기인지도 불분명하다. 일반사항의 계약 후 30일 조건과의 관계 및 실제 조달기간을 확인해야 한다.",
+     "excerpt": "○ 최대한 4~6이내 빠른 제품 공급으로 업무 지원,",
+     "typeCode": "T7",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "○ 최대한 4~6이내 빠른 제품 공급으로 업무 지원,",
+       "offset": 21502,
+       "length": 29,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-3",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "코어·스레드·캐시·기본 클록의 구체적인 하한 조합이 특정 CPU 모델군에 맞춰졌을 가능성이 있다. 각각은 성능 관련 범위 조건이므로, 다른 제조사와 복수 모델이 전체 조건을 충족하는지 시장 확인이 필요하다.",
+     "excerpt": "구분: 스토\n리지\n서버 | CPU\n프로\n세서\n(각 | 규격: ○ 물리코어 72코어 이상\n○ 144스레드 이상\n○ L3 캐시 432MB 이상\n○ 기본동작속도 2.7GHz 이상 | 비고: 2개",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "스토 | 리지 | 서버 | CPU | 프로 | 세서 | (각 | ○ 물리코어 72코어 이상 | ○ 144스레드 이상 | ○ L3 캐시 432MB 이상 | ○ 기본동작속도 2.7GHz 이상 | 2개",
+       "offset": 20209,
+       "length": 117,
+       "quoteExact": true,
+       "quoteCompat": false,
+       "llmQuote": "구분: 스토\n리지\n서버 | CPU\n프로\n세서\n(각 | 규격: ○ 물리코어 72코어 이상\n○ 144스레드 이상\n○ L3 캐시 432MB 이상\n○ 기본동작속도 2.7GHz 이상 | 비고: 2개"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-4",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "UPI는 인텔의 프로세서 간 연결 기술 명칭이다. 일반적인 소켓 간 연결 성능이나 다른 제조사의 대응 기술을 허용하지 않고 해당 기술과 속도를 요구하는 후보이다.",
+     "excerpt": "CPU\n기준) | ○ UPI 24GT/s 이상",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "CPU\n기준) | ○ UPI 24GT/s 이상",
+       "offset": 20376,
+       "length": 28,
+       "quoteExact": true,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-5",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "열거된 명령어 가운데 특히 AMX 지원을 필수화하여 특정 제조사 CPU 계열로 제한할 가능성이 있다. 동등한 행렬 연산 기능의 허용 여부와 실제 개발 소프트웨어의 의존성을 확인해야 한다.",
+     "excerpt": "○ SSE4.2·AVX·AVX2·AVX-512·AMX 지원",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "○ SSE4.2·AVX·AVX2·AVX-512·AMX 지원",
+       "offset": 20481,
+       "length": 32,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-6",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 인텔 CPU 플랫폼의 소켓 규격인 BR(LGA-7529)을 필수로 지정한다. 다른 플랫폼의 동등한 처리 성능을 허용하는 방식이 아니므로 전용 부품·플랫폼 지정 후보이다.",
+     "excerpt": "보드 | ○ 듀얼 소켓 BR (LGA-7529), PCI-E 5.0 x16 Switch",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "보드 | ○ 듀얼 소켓 BR (LGA-7529), PCI-E 5.0 x16 Switch",
+       "offset": 20596,
+       "length": 48,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-7",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "AIOM은 특정 제조사의 I/O 모듈 명칭으로 사용된다. 다만 다음 줄의 ‘3.0 지원’과 함께 보면 범용 OCP 3.0을 대안으로 허용한 표기일 수도 있으므로, 슬래시가 대체 허용인지 병행 요구인지 확인해야 한다.",
+     "excerpt": "○ 13개의 PCI-E 5.0 x16 (FHFL) 슬롯, AIOM/OCP",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "○ 13개의 PCI-E 5.0 x16 (FHFL) 슬롯, AIOM/OCP",
+       "offset": 20735,
+       "length": 40,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-8",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "전원공급기의 개수와 개별 출력을 구체적으로 지정하고, 다른 메인보드·섀시 조건과 결합하여 특정 서버 구성만 남길 가능성이 있다. 필요한 총출력과 이중화 수준으로 대체할 수 있는지, 복수 제품이 충족하는지 확인해야 한다.",
+     "excerpt": "○ 6x 2700와트 Redundant 파워 공급기 Titanium",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "○ 6x 2700와트 Redundant 파워 공급기 Titanium",
+       "offset": 20954,
+       "length": 37,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-9",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "정확한 메모리 용량·종류, 패시브 냉각, 연산성능 및 대역폭을 결합하여 특정 GPU 모델군에 맞춘 규격일 가능성이 있다. 성능상 필요성과 전체 조건을 충족하는 대체 제품의 존재 여부를 확인해야 한다.",
+     "excerpt": "기준) | ○ 96GB GDDR7 ECC\n○ PCIe 5.0 x16\n○ 서버용 패시브 냉각 방식\n○ FP32 120TFLOPS 이상\n○ 메모리 대역폭 1,500GB/s 이상 | 1개 이상",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "기준) | ○ 96GB GDDR7 ECC\n○ PCIe 5.0 x16\n○ 서버용 패시브 냉각 방식\n○ FP32 120TFLOPS 이상\n○ 메모리 대역폭 1,500GB/s 이상 | 1개 이상",
+       "offset": 21178,
+       "length": 116,
+       "quoteExact": true,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T1-10",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 소프트웨어 공급사·브랜드인 INFINITIX를 명시하면서 해당 항목이나 기술규격 절에 대체 제품을 허용하는 문구가 없다. 일반 계약조건의 포괄적인 ‘동등 이상’ 문구가 이 지정에도 적용되는지는 확인이 필요하다.",
+     "excerpt": "S/W | ○ INFINITIX GPU 자원 관리와 AI 인프라 운영",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "S/W | ○ INFINITIX GPU 자원 관리와 AI 인프라 운영",
+       "offset": 21302,
+       "length": 38,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T3-11",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "GPU 자원 관리와 AI 인프라 운영이라는 일반 기능 대신 특정 공급사의 소프트웨어를 요구한다. 일반 기능이나 공개 표준을 충족하는 다른 관리도구를 함께 허용하지 않은 후보이다.",
+     "excerpt": "S/W | ○ INFINITIX GPU 자원 관리와 AI 인프라 운영",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "S/W | ○ INFINITIX GPU 자원 관리와 AI 인프라 운영",
+       "offset": 21302,
+       "length": 38,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-12",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "DataCenter Management Suite의 구체적인 라이선스 모델·품번을 지정하며, 해당 항목이나 기술규격 절에 동등 제품 허용 문구가 없다. 일반 계약조건의 포괄적인 동등 허용 문구와의 관계는 확인이 필요하다.",
+     "excerpt": "(SFT-DCMS-Single)",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "(SFT-DCMS-Single)",
+       "offset": 21385,
+       "length": 17,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T3-13",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 서버 제조사의 전용 관리 소프트웨어 라이선스를 요구하는 후보이다. 범용 서버 관리 기능이나 표준 기반의 대체 관리도구 허용 여부가 제시되지 않았다.",
+     "excerpt": "(SFT-DCMS-Single)",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_2. 규격서((기관) 제2026-0076호).pdf",
+       "quote": "(SFT-DCMS-Single)",
+       "offset": 21385,
+       "length": 17,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "불가",
+  "llmConfidence": 0.85,
+  "ruleVerdict": "불가",
+  "ruleWhy": [
+   "직생(7일)",
+   "기타자격(처리 기간 모름)"
+  ],
+  "conditions": [
+   {
+    "label": "컴퓨터서버(4321150102) 직접생산확인증명서를 이미 가진 소기업만 참가 가능. 공고일부터 등록 마감까지 7일이라 새로 취득할 수 없다.",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_1. 입찰공고서((기관) 제2026-0076호).pdf",
+      "quote": "○ 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조(직접생산의 확인 등) 및 동법 시행령 제 10조(직접생산의 확인 등)에 따라 직접생산확인증명서- 컴퓨터서버(4321150102)를 소지한 자",
+      "offset": 4931,
+      "length": 112,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "업종코드 컴퓨터관련서비스사업(1468) 소프트웨어사업자 등록. 등록 마감(2026-09-29)까지 7일 남은 공고일 기준으로 처리 기간을 알 수 없어 사람 확인 사안이다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_1. 입찰공고서((기관) 제2026-0076호).pdf",
+      "quote": "○ 입찰서 제출 마감일시까지 업종코드 – 컴퓨터관련서비스사업(1468)로 입찰참가 등록한 업체 ※ 아래에 해당하는 경우에는 위 입찰참가자격을 모두 갖춘 경우에도 동 입찰에 참여할 수 없습니다.",
+      "offset": 5049,
+      "length": 107,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동수급·하도급 불허. 실적 보완용 공동수급 불가.",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_1. 입찰공고서((기관) 제2026-0076호).pdf",
+      "quote": "○ 공동수급 불허",
+      "offset": 2601,
+      "length": 9,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "유효한 중소기업확인서 소지(소기업 포함). 종합정보망에서 확인되어야 한다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_1. 입찰공고서((기관) 제2026-0076호).pdf",
+      "quote": "- 중·소기업·소상공인확인서 및 직접생산확인증명서가 중소기업제품 공공구매 종합정보망 (http://www.smpp.go.kr)에서 확인이 되지 않을 경우 입찰참가 자격이 없음 ※ 중소기업확인서가 중소기업제품 공공구매 종합정보망(http://www.smpp.go.kr)에서 확인이 안 될 경우 입찰참가자격이 없습니다.",
+      "offset": 4345,
+      "length": 176,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 입찰참가자격 등록과 세부품명 컴퓨터서버(4321150102) 등록",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_1. 입찰공고서((기관) 제2026-0076호).pdf",
+      "quote": "○「국가종합전자조달시스템 입찰참가자격등록규정」에 의하여 국가종합전자조달시스템(나라장터)에 입찰참 가자격등록 마감일시까지 세부품명번호 10자리 – 컴퓨터서버(4321150102)로 입찰참가 등록한 업체",
+      "offset": 4814,
+      "length": 111,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "부정당업자 제재·조세포탈 등 결격 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_1. 입찰공고서((기관) 제2026-0076호).pdf",
+      "quote": "○ ｢국가를 당사자로 하는 계약에 관한 법률」 제27조(부정당업자의 입찰 참가자격 제한 등) 및 동법 시행령 제76조(부정당업자의 입찰참가자격 제한)에 의거 제한 받지 않는 자",
+      "offset": 3730,
+      "length": 98,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "중소기업자",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 44793,
+  "outputTokens": 5501,
+  "costUsdEstimate": 0.1642407,
+  "elapsedMs": 69163
+ }
+}

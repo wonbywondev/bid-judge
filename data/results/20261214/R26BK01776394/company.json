@@ -1,0 +1,397 @@
+{
+ "bidNtceNo": "R26BK01776394",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "고시·법령·세부기준",
+   "공고문",
+   "규격서",
+   "기타",
+   "서식·양식",
+   "제안요청서·과업지시서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "기타자격(처리 기간 모름)"
+   ],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 10건",
+   "findings": [
+    {
+     "id": "T2-1",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 제품군·세대를 동등성 기준으로 제시한다. 클록과 코어 수는 있으나 다른 제조사 제품과의 성능 비교 방법은 없어 약한 후보로 분류한다. 실제 대체 가능한 제품은 사람 확인이 필요하다.",
+     "excerpt": "서버 | 구분: CPU | 서버별 세부 규격:  ∙ Intel Xeon 6 계열 또는 동등 이상, 2.3GHz 32Core",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "서버 | 구분: CPU | 서버별 세부 규격:  ∙ Intel Xeon 6 계열 또는 동등 이상, 2.3GHz 32Core",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T4-2",
+     "title": "한 곳만 가진 인증이나 시험 성적을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "민간 효율 인증인 80 PLUS의 특정 등급 이상을 요구한다. 해당 인증의 법령상 근거, 동등한 효율 시험 결과의 허용 여부 및 적용 가능한 제품 범위를 확인할 필요가 있다.",
+     "excerpt": " ∙ 1,500W, 2,400W, 3,200W PSU(80 PLUS Platinum 이상) 지원",
+     "typeCode": "T4",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_공고문서.zip/과업지시서(민원대응 챗봇 및 내부 업무지원 SH-AI포털 개발서버 도입).hwp",
+       "quote": " ∙ 1,500W, 2,400W, 3,200W PSU(80 PLUS Platinum 이상) 지원",
+       "offset": 23507,
+       "length": 53,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-3",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "앞뒤 문맥상 서버가 지원해야 하는 GPU 상호연결 구조에 NVIDIA 고유 기술인 NVLink Bridge를 명시한다. '등'이 있으나 다른 제조사의 일반적인 상호연결 기술도 허용하는지는 명확하지 않다.",
+     "excerpt": "  지원하는 NVLink Bridge 등 4-way 토폴로지 구성이",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_공고문서.zip/과업지시서(민원대응 챗봇 및 내부 업무지원 SH-AI포털 개발서버 도입).hwp",
+       "quote": "  지원하는 NVLink Bridge 등 4-way 토폴로지 구성이",
+       "offset": 23776,
+       "length": 37,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-4",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 회사의 HCI 소프트웨어와의 호환성을 필수 조건으로 요구한다. 기존 시스템과의 연동에 필요한 조건일 수 있으므로 기존 환경과 호환성 요구의 필요성을 확인해야 한다.",
+     "excerpt": " ∙ Nutanix NCI 호환 필수 | 수량: 2식",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": " ∙ Nutanix NCI 호환 필수 | 수량: 2식",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T8-5",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "이 성능 조건을 같은 GPU의 96GB 이상 메모리·GDDR7 이상·PCIe Gen5 조건 및 NVIDIA 전용 기능 요구와 결합하면 특정 제품군으로 좁혀질 가능성이 있다. 성능 하한 자체만으로는 제한을 단정할 수 없어 충족 제품의 시장 확인이 필요하다.",
+     "excerpt": " ∙ Peak FP4 AI PFLOPS 4 PFLOPS 이상 | 수량: 4식",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": " ∙ Peak FP4 AI PFLOPS 4 PFLOPS 이상 | 수량: 4식",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-6",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "NVIDIA의 고유 연산 플랫폼과 기능을 필수 규격으로 요구하며, 다른 제조사의 일반적인 GPU 연산 플랫폼이나 동등 기능을 명시적으로 허용하지 않는다.",
+     "excerpt": "가속 | 서버별 세부 규격:  ∙ NVIDIA CUDA 및 Tensor Core 기반 AI 연산 지원",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "가속 | 서버별 세부 규격:  ∙ NVIDIA CUDA 및 Tensor Core 기반 AI 연산 지원",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T3-7",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "NVIDIA의 GPU 분할 기능인 MIG 지원을 요구하며, 다른 제조사의 동등한 GPU 분할·가상화 기능을 허용하는 문구가 없다.",
+     "excerpt": " ∙ MIG(Multi-Instance GPU) 지원 | 수량: 4식",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": " ∙ MIG(Multi-Instance GPU) 지원 | 수량: 4식",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T3-8",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "특정 회사의 NCI 환경과의 호환성을 GPU 필수 규격으로 요구한다. 실제 구축 환경과의 호환성 확보 목적일 수 있으므로 해당 환경의 존재와 요구 필요성을 확인해야 하는 경계 후보이다.",
+     "excerpt": "호환성 | 서버별 세부 규격:  ∙ 개발용 HCI 서버 및 뉴타닉스 NCI 환경과 정상 호환 | 수량: 4식",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "호환성 | 서버별 세부 규격:  ∙ 개발용 HCI 서버 및 뉴타닉스 NCI 환경과 정상 호환 | 수량: 4식",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-9",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "다음 줄의 설치·환경설정 요구와 연결되어 NVIDIA 전용 개발도구인 CUDA Toolkit 설치를 요구한다. 다른 제조사의 동등 개발도구를 허용하는지는 명확하지 않다.",
+     "excerpt": "구분: GPU | 구분: 기타 | 서버별 세부 규격:  ∙ GPU Driver, Cuda Toolkit 등 및 AI 개발환경 구성",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "구분: GPU | 구분: 기타 | 서버별 세부 규격:  ∙ GPU Driver, Cuda Toolkit 등 및 AI 개발환경 구성",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-10",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "납품 시 NVIDIA 고유 기능인 MIG의 설정 지원까지 요구한다. 일반적인 GPU 분할 기능 설정으로 대체할 수 있다는 문구는 없다.",
+     "excerpt": "  소프트웨어 설치 및 환경설정, MIG 설정 지원 | 수량: 4식",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "  소프트웨어 설치 및 환경설정, MIG 설정 지원 | 수량: 4식",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "high"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "사람 확인",
+  "llmConfidence": 0.7,
+  "ruleVerdict": "사람 확인",
+  "ruleWhy": [
+   "기타자격(처리 기간 모름)"
+  ],
+  "conditions": [
+   {
+    "label": "소프트웨어사업자(컴퓨터관련서비스사업, 업종코드 1468) 신고. 공고일부터 입찰참가등록 마감(2026-10-21)까지 5일이라 신규 신고 처리 기간 확인이 필요하다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_입찰공고문(SH 전자공고 제2026 386호)(긴급).hwp",
+      "quote": "나. 「소프트웨어진흥법」 제58조에 의한 소프트웨어 사업자 (컴퓨터관련서비스사업, 업종코드 1468) 및 「정보통신공사사업법」 제14조에 의한 사업자(정보통신공사업, 업종코드 0036)로 등록된 업체",
+      "offset": 1933,
+      "length": 111,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "정보통신공사업(업종코드 0036) 등록. 마감까지 5일이라 신규 등록 처리 기간 확인이 필요하다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_입찰공고문(SH 전자공고 제2026 386호)(긴급).hwp",
+      "quote": "나. 「소프트웨어진흥법」 제58조에 의한 소프트웨어 사업자 (컴퓨터관련서비스사업, 업종코드 1468) 및 「정보통신공사사업법」 제14조에 의한 사업자(정보통신공사업, 업종코드 0036)로 등록된 업체",
+      "offset": 1933,
+      "length": 111,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "중소 소프트웨어사업자 확인(공공 소프트웨어사업 입찰참여 제한금액 '없음')이 필요하다. 대기업과 상호출자제한기업집단 소속은 제외된다.",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "01_입찰공고문(SH 전자공고 제2026 386호)(긴급).hwp",
+      "quote": "※ 총사업금액 20억원 미만인 사업으로 「소프트웨어 진흥법」제48조 제2항 및 고시에 따라 중소 소프트웨어 사업자(소프트웨어사업자 일반 현황 관리확인서 상의 ‘공공 소프트웨어사업 입찰참여 제한금액: 없음’으로 확인)만 입찰참가 가능",
+      "offset": 2502,
+      "length": 129,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "낙찰 뒤 계약체결 시 제조사 제품공급 및 기술지원 확약서 원본을 제출한다(낙찰 뒤 할 일, 판정 영향 없음).",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_입찰공고문(SH 전자공고 제2026 386호)(긴급).hwp",
+      "quote": "라. 계약조건 : 계약체결 시 제품공급 및 기술지원확약서(Certification)를 발급받아 제출해야함",
+      "offset": 827,
+      "length": 58,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록과 컴퓨터서버(4321150102) 세부품명 등록, 부정당업자 제재 없음.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_입찰공고문(SH 전자공고 제2026 386호)(긴급).hwp",
+      "quote": "다. 「국가종합전자조달시스템 입찰참가자격등록규정」에 의하여 국가종합전자조달시스템(나라장터)에 전자입찰서 제출마감일 전일까지 컴퓨터서버(세부품명번호10자리 4321150102)로 입찰 참가 등록한 업체",
+      "offset": 2050,
+      "length": 111,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "계약 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "BLOCKED",
+  "reportable": false,
+  "gate_reasons": [
+   "인용 검사 실패",
+   "규칙이 사람 확인을 냄",
+   "LLM 확신도 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 72405,
+  "outputTokens": 5795,
+  "costUsdEstimate": 0.0866329,
+  "elapsedMs": 67899
+ }
+}

@@ -1,0 +1,415 @@
+{
+ "bidNtceNo": "R26BK01766765",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 12건",
+   "findings": [
+    {
+     "id": "T3-1",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 CUDA 및 Tensor Core 기반 연산을 활용 조건으로 명시하고, 일반적인 GPU 가속 기술이나 다른 제조사의 대체 기술을 함께 허용하지 않은 후보임.",
+     "excerpt": "- CUDA 및 Tensor Core 기반 AI·GPU 가속 연산",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "- CUDA 및 Tensor Core 기반 AI·GPU 가속 연산",
+       "offset": 9908,
+       "length": 36,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-2",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 Blackwell 아키텍처를 지정한 것으로 보이나 표기에 오기가 있어 확인이 필요함. 문서 말미의 포괄적인 동등 이상 허용이 다른 아키텍처에도 적용되는지 사람 확인 필요.",
+     "excerpt": "GPU Architecture: BlacWell",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "GPU Architecture: BlacWell",
+       "offset": 10544,
+       "length": 26,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-3",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 CUDA 코어 명칭과 개수를 필수 규격으로 제시함. 다른 GPU 구조의 동등 성능을 어떤 방법으로 인정하는지는 명시하지 않음.",
+     "excerpt": "CUDA® Cores: 24,064",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "CUDA® Cores: 24,064",
+       "offset": 10574,
+       "length": 19,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-4",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 Tensor Core 세대를 지정함. 다른 제조사의 AI 연산 장치나 일반적인 성능 기준으로 대체할 수 있는지 확인이 필요함.",
+     "excerpt": "Tensor Cores: Fifth generation",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "Tensor Cores: Fifth generation",
+       "offset": 10597,
+       "length": 30,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-5",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "광선 추적 기능 자체는 일반적인 기술이나, 해당 코어의 세대 지정은 특정 제조사의 제품 세대에 대응하는 조건일 가능성이 있음.",
+     "excerpt": "Ray Tracing Cores: Fourth generation",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "Ray Tracing Cores: Fourth generation",
+       "offset": 10631,
+       "length": 36,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-6",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 RT Core를 기준으로 성능을 요구하는 후보임. 다른 제조사의 광선 추적 성능을 동일 기준으로 비교·인정할 수 있는지 확인이 필요함.",
+     "excerpt": "RT Core Performance: 333 TFLOPS¹",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "RT Core Performance: 333 TFLOPS¹",
+       "offset": 10744,
+       "length": 32,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-7",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 전용 영상 인코딩 엔진인 NVENC와 그 세대 및 수량을 지정하고, 일반적인 영상 인코딩 성능으로의 대체를 명시하지 않음.",
+     "excerpt": "- 4x NVENC (ninth generation)",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "- 4x NVENC (ninth generation)",
+       "offset": 11084,
+       "length": 29,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-8",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 전용 영상 디코딩 엔진인 NVDEC와 그 세대 및 수량을 지정하고, 일반적인 영상 디코딩 성능으로의 대체를 명시하지 않음.",
+     "excerpt": "- 4x NVDEC (sixth generation)",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "- 4x NVDEC (sixth generation)",
+       "offset": 11117,
+       "length": 29,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-9",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "뒤따르는 인스턴스 구성 조건의 항목명으로 특정 제조사의 GPU 분할 기술인 MIG를 사용함. 다른 GPU 분할·가상화 기술의 허용 여부는 명시하지 않음.",
+     "excerpt": "MIG Instance Types",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "MIG Instance Types",
+       "offset": 11150,
+       "length": 18,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-10",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "범용 API와 함께 특정 제조사의 CUDA 버전을 병렬로 열거하여 필수 지원 조건으로 읽힐 수 있음. OpenCL 등으로 CUDA 요구를 대체할 수 있는지는 불명확함.",
+     "excerpt": "Compute APIs: CUDA 12.8, OpenCL 3.0, DirectCompute",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "Compute APIs: CUDA 12.8, OpenCL 3.0, DirectCompute",
+       "offset": 11475,
+       "length": 50,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T8-11",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "외형 치수를 소수점 단위로 지정하고 허용 범위를 제시하지 않음. 기존 장비 장착을 위한 필수 치수인지, 특정 제품의 외형을 그대로 옮긴 것인지 확인이 필요함.",
+     "excerpt": "Form Factor: 4.4” x 10.5” L, dual slot, full height",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "Form Factor: 4.4” x 10.5” L, dual slot, full height",
+       "offset": 11347,
+       "length": 51,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-12",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "케이블 길이를 허용 범위 없이 270mm로 지정함. 해당 길이가 설치에 필수인지, 다른 길이의 동등 케이블을 배제하는 조건인지 확인이 필요함.",
+     "excerpt": "케이블 규격 : 12VHPWR(2×6+4pin) to 12VHPWR(2×6+4pin), 270mm",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 용도설명서 및 상세규격서.hwp",
+       "quote": "케이블 규격 : 12VHPWR(2×6+4pin) to 12VHPWR(2×6+4pin), 270mm",
+       "offset": 11694,
+       "length": 54,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "가능",
+  "llmConfidence": 0.85,
+  "ruleVerdict": "가능",
+  "ruleWhy": [],
+  "conditions": [
+   {
+    "label": "나라장터 전자입찰 참가자격 등록과 세부품명(AI연산용카드 4320149701) 제조 또는 공급 등록을 개찰일 전일(2026-10-19)까지 마친다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 공고문.hwp",
+      "quote": "마. 국가종합전자조달시스템 입찰참가자격등록규정에 의하여 반드시 개찰일 전일까지 G2B시스템에 AI연산용카드(세부품명번호 10자리 4320149701)를 제조 또는 공급물품으로 입찰참가자격을 등록한 업체이어야 합니다.",
+      "offset": 1945,
+      "length": 120,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "입찰서 제출 마감일 기준으로 유효한 소기업·소상공인 확인서가 있어야 한다. 중기업은 참가할 수 없다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 공고문.hwp",
+      "quote": "라. 「입찰서제출 마감일 기준 중소기업제품 구매촉진 및 판로지원에 관한 법률시행령 제2조의2 및 소기업 및 소상공인 지원을 위한 특별조치법 제2조에 따른 소기업 또는 소상공인인 업체이어야 합니다.(단, 중소기업제품구매촉진 및 판로지원에 관한 법률시행령 제2조의3 제2호에 해당하는 비영리법인은 입찰참여가 가능) ※ <소기업 또는 소상공인 확인서>는 중소기업공공구매 종합정보망에서 확인하며 확인이 되지 않을 경우 입찰참가 자격이 없으며, 중기업은 참가자격이 없습니다.",
+      "offset": 1673,
+      "length": 266,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "부정당업자 제재, 이해충돌방지법상 수의계약 제한 등에 해당하지 않아야 하고, 계약체결일 전일까지 국세·지방세 체납이 없어야 한다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 공고문.hwp",
+      "quote": "바. 계약체결일 전일까지 국세 및 지방세의 체납사실이 없어야 합니다.",
+      "offset": 2071,
+      "length": 38,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "낙찰 뒤 계약서류 제출 때 규격 증빙서류와 납품규격 확인서를 낸다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-205 디지털트윈 비디오월 워크스테이션 GPU - 공고문.hwp",
+      "quote": "사. 입찰에 참가하는 업체(기관)는 상기조건을 모두 충족하고 수요부서에서 요청한 규격에 맞는 물품을 납품할 수 있어야 하며, 관련 증빙서류는 계약서류 제출시 반드시 제출하여야 하며, 미 제출시 낙찰은 무효화됩니다.",
+      "offset": 2115,
+      "length": 119,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "소기업·소상공인",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "공급 포함",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 19168,
+  "outputTokens": 3891,
+  "costUsdEstimate": 0.054922,
+  "elapsedMs": 41410
+ }
+}

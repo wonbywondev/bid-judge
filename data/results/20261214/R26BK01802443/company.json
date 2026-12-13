@@ -1,0 +1,445 @@
+{
+ "bidNtceNo": "R26BK01802443",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "서식·양식"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 13건",
+   "findings": [
+    {
+     "id": "T2-1",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "문서 말미에 수급 불가 시 동등 이상 제품을 허용하지만, 비교 대상이 특정 상표·모델이다. 출력 등 일부 수치는 있으나 동등성을 판정할 성능 기준이나 시험 방법은 명확하지 않아 후보로 분류한다.",
+     "excerpt": "학과명: 비즈니스영어과 | 품목명:   무선마이크 | 규격 및 사양:   무선마이크 MK-10W (마이커프로) 26cm,10w,300g [블랙] | 수량: 2",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "비즈니스영어과 |   무선마이크 |   무선마이크 MK-10W (마이커프로) 26cm,10w,300g [블랙] | 2",
+       "offset": 2682,
+       "length": 65,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 비즈니스영어과 | 품목명:   무선마이크 | 규격 및 사양:   무선마이크 MK-10W (마이커프로) 26cm,10w,300g [블랙] | 수량: 2"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-2",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "말미의 조건부 동등 이상 허용 문구가 적용되지만, 특정 완제품 모델에 대한 대체품 비교 기준은 화면 크기와 CPU 계열 외에 구체적으로 제시되지 않았다.",
+     "excerpt": "디자인학과 | 품목명: LG 그램 Pro AI 2026(17Z90U-GU7BK) | 규격 및 사양: 43.1cm 인텔 코어 Ultra 7 | 수량: 3",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "커뮤니케이션 | 디자인학과 | LG 그램 Pro AI 2026(17Z90U-GU7BK) | 43.1cm 인텔 코어 Ultra 7 | 3",
+       "offset": 2752,
+       "length": 76,
+       "quoteExact": true,
+       "quoteCompat": false,
+       "llmQuote": "디자인학과 | 품목명: LG 그램 Pro AI 2026(17Z90U-GU7BK) | 규격 및 사양: 43.1cm 인텔 코어 Ultra 7 | 수량: 3"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-3",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "조건부 동등 이상 허용 문구는 있으나 특정 상표·모델과 외형 치수만 제시되어 있다. 전자칠판의 성능을 비교할 수치나 시험 방법이 보이지 않는다.",
+     "excerpt": "디자인학과 | 품목명: LG 전자칠판 + 이동형 스탠드(86TR3DQ-BS) | 규격 및 사양: 1,957 x 1,171 x 100 mm | 수량: 1",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "커뮤니케이션 | 디자인학과 | LG 전자칠판 + 이동형 스탠드(86TR3DQ-BS) | 1,957 x 1,171 x 100 mm | 1",
+       "offset": 2833,
+       "length": 76,
+       "quoteExact": true,
+       "quoteCompat": false,
+       "llmQuote": "디자인학과 | 품목명: LG 전자칠판 + 이동형 스탠드(86TR3DQ-BS) | 규격 및 사양: 1,957 x 1,171 x 100 mm | 수량: 1"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-4",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "조건부 동등 이상 허용에도 특정 완제품과 부품 모델이 비교 기준이다. 다만 메모리·저장용량 등 구체적인 사양도 제시되어 있어, 대체품 판정 기준이 실제로 부족한지는 사람 확인이 필요하다.",
+     "excerpt": "학과명: 실내디자인학과 | 품목명: 노트북 | 규격 및 사양: [ASUS] ROG Strix G16 G614PP-S5036 (Ryzen9 8940HX/16GB/1TB/RTX5070/FD)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "실내디자인학과 | 노트북 | [ASUS] ROG Strix G16 G614PP-S5036 (Ryzen9 8940HX/16GB/1TB/RTX5070/FD) | [16GBRAM추가(총32GB)+Win11Home설치] | 1",
+       "offset": 2914,
+       "length": 123,
+       "quoteExact": true,
+       "quoteCompat": false,
+       "llmQuote": "학과명: 실내디자인학과 | 품목명: 노트북 | 규격 및 사양: [ASUS] ROG Strix G16 G614PP-S5036 (Ryzen9 8940HX/16GB/1TB/RTX5070/FD)"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T2-5",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "조건부 동등 이상 허용 문구는 있지만 특정 모델과 외형·무게 위주로 기재되어 있다. 출력 성능에 관한 객관적인 동등성 판정 기준이 명확하지 않다.",
+     "excerpt": "학과명: 미디어 출판학과 | 품목명: 캐논 TC-21 A1 플로터 무한잉크프린터 | 규격 및 사양: 1120 x 726 x 406 mm / 32kg | 수량: 1",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "미디어 출판학과 | 캐논 TC-21 A1 플로터 무한잉크프린터 | 1120 x 726 x 406 mm / 32kg | 1",
+       "offset": 3042,
+       "length": 67,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 미디어 출판학과 | 품목명: 캐논 TC-21 A1 플로터 무한잉크프린터 | 규격 및 사양: 1120 x 726 x 406 mm / 32kg | 수량: 1"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-6",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "조건부 동등 이상 허용에도 특정 완제품·CPU 모델이 비교 기준이다. 메모리와 저장용량 수치가 있으므로 곧바로 비교 기준 부재라고 보기는 어렵지만, 다른 제조사 대체품의 성능 판정 방법은 명시되지 않아 약한 후보로 분류한다.",
+     "excerpt": "학과명: 스마트경영학과 | 품목명: 노트북 | 규격 및 사양: 갤럭시북6 NT760VJT-A71AR 그레이 (울트라7-355 16GB / SSD 512GB / FD) | 수량: 3",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "스마트경영학과 | 노트북 | 갤럭시북6 NT760VJT-A71AR 그레이 (울트라7-355 16GB / SSD 512GB / FD) | 3",
+       "offset": 3114,
+       "length": 77,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 스마트경영학과 | 품목명: 노트북 | 규격 및 사양: 갤럭시북6 NT760VJT-A71AR 그레이 (울트라7-355 16GB / SSD 512GB / FD) | 수량: 3"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T2-7",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "조건부 동등 이상 허용 문구는 있으나 특정 제품군과 CPU 계열, 화면 크기·두께 외에 대체품의 동등 성능을 판정할 기준이 명확하지 않다.",
+     "excerpt": "학과명: 생활가구디자인학과 | 품목명: 갤럭시 북5 프로 (35.6cm) Core™ Ultra 7 | 규격 및 사양: 35.6(cm)x11.6mm | 수량: 1",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "생활가구디자인학과 | 갤럭시 북5 프로 (35.6cm) Core™ Ultra 7 | 35.6(cm)x11.6mm | 1",
+       "offset": 3196,
+       "length": 66,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 생활가구디자인학과 | 품목명: 갤럭시 북5 프로 (35.6cm) Core™ Ultra 7 | 규격 및 사양: 35.6(cm)x11.6mm | 수량: 1"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-8",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "조건부 동등 이상 허용 문구는 있지만 비교 대상이 특정 제품 모델이고, 별도의 성능 수치나 시험 방법이 제시되어 있지 않다.",
+     "excerpt": "학과명: 사회복지학과 | 품목명: 갤럭시 북5 프로 | 규격 및 사양: NT960XHA-KC51G | 수량: 2",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "사회복지학과 | 갤럭시 북5 프로 | NT960XHA-KC51G | 2",
+       "offset": 3267,
+       "length": 39,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 사회복지학과 | 품목명: 갤럭시 북5 프로 | 규격 및 사양: NT960XHA-KC51G | 수량: 2"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-9",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "조건부 동등 이상 허용에도 특정 노트북 모델이 비교 대상이며 객관적인 대체품 판정 기준이 없다. PCR 분석용 기존 장비·소프트웨어와의 호환 필요성이 있는지는 별도 확인이 필요하다.",
+     "excerpt": "학과명: 생명화학공학과 | 품목명: BIO-RAD PCR analysis 노트북 | 규격 및 사양:  ( LG그램 16 루나레이크 U5 16ZD90TL-GX56K) | 수량: 1",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "생명화학공학과 | BIO-RAD PCR analysis 노트북 |  ( LG그램 16 루나레이크 U5 16ZD90TL-GX56K) | 1",
+       "offset": 3311,
+       "length": 76,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 생명화학공학과 | 품목명: BIO-RAD PCR analysis 노트북 | 규격 및 사양:  ( LG그램 16 루나레이크 U5 16ZD90TL-GX56K) | 수량: 1"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T8-10",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "길이·무게·색상을 허용 범위 없이 특정 값으로 기재했다. 소수점 지정은 아니지만 외형 조건이 대체 제품을 좁힐 가능성이 있어 약한 후보이며, 필수 조건인지와 시장 충족 제품 수는 확인이 필요하다.",
+     "excerpt": "학과명: 비즈니스영어과 | 품목명:   무선마이크 | 규격 및 사양:   무선마이크 MK-10W (마이커프로) 26cm,10w,300g [블랙] | 수량: 2",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "비즈니스영어과 |   무선마이크 |   무선마이크 MK-10W (마이커프로) 26cm,10w,300g [블랙] | 2",
+       "offset": 2682,
+       "length": 65,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 비즈니스영어과 | 품목명:   무선마이크 | 규격 및 사양:   무선마이크 MK-10W (마이커프로) 26cm,10w,300g [블랙] | 수량: 2"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-11",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "외형 치수를 허용 범위 없이 밀리미터 단위의 특정 값으로 제시했다. 단순 제품 정보인지 필수 규격인지 불명확하며, 설치상 필요성과 대체 제품 허용 범위를 확인해야 한다.",
+     "excerpt": "디자인학과 | 품목명: LG 전자칠판 + 이동형 스탠드(86TR3DQ-BS) | 규격 및 사양: 1,957 x 1,171 x 100 mm | 수량: 1",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "커뮤니케이션 | 디자인학과 | LG 전자칠판 + 이동형 스탠드(86TR3DQ-BS) | 1,957 x 1,171 x 100 mm | 1",
+       "offset": 2833,
+       "length": 76,
+       "quoteExact": true,
+       "quoteCompat": false,
+       "llmQuote": "디자인학과 | 품목명: LG 전자칠판 + 이동형 스탠드(86TR3DQ-BS) | 규격 및 사양: 1,957 x 1,171 x 100 mm | 수량: 1"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-12",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "외형 치수와 무게를 허용 범위 없이 특정 값으로 기재했다. 특정 제품의 제원 전재일 가능성이 있으나, 실제 필수 조건인지와 다른 제품의 충족 가능성은 확인되지 않았다.",
+     "excerpt": "학과명: 미디어 출판학과 | 품목명: 캐논 TC-21 A1 플로터 무한잉크프린터 | 규격 및 사양: 1120 x 726 x 406 mm / 32kg | 수량: 1",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "미디어 출판학과 | 캐논 TC-21 A1 플로터 무한잉크프린터 | 1120 x 726 x 406 mm / 32kg | 1",
+       "offset": 3042,
+       "length": 67,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 미디어 출판학과 | 품목명: 캐논 TC-21 A1 플로터 무한잉크프린터 | 규격 및 사양: 1120 x 726 x 406 mm / 32kg | 수량: 1"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-13",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "화면 크기와 두께로 보이는 외형 수치를 소수점까지 특정하고 허용 범위를 제시하지 않았다. 특히 11.6mm 지정의 필요성과 다른 제품의 충족 가능성을 확인할 필요가 있다.",
+     "excerpt": "학과명: 생활가구디자인학과 | 품목명: 갤럭시 북5 프로 (35.6cm) Core™ Ultra 7 | 규격 및 사양: 35.6(cm)x11.6mm | 수량: 1",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[붙임2] 사양서(컴퓨터류).hwpx",
+       "quote": "생활가구디자인학과 | 갤럭시 북5 프로 (35.6cm) Core™ Ultra 7 | 35.6(cm)x11.6mm | 1",
+       "offset": 3196,
+       "length": 66,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "학과명: 생활가구디자인학과 | 품목명: 갤럭시 북5 프로 (35.6cm) Core™ Ultra 7 | 규격 및 사양: 35.6(cm)x11.6mm | 수량: 1"
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "가능",
+  "llmConfidence": 0.85,
+  "ruleVerdict": "가능",
+  "ruleWhy": [],
+  "conditions": [
+   {
+    "label": "국가계약법 시행령 제12조·제76조 결격(부정당업자 제재 등) 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_[붙임1] [혁신] 2026학년도 최신 실습기자재와 SW프로그램 확충 관련 기자재(컴퓨터류)구입 입찰 공고.hwp",
+      "quote": "가. 국가를 당사자로 하는 계약에 관한 법률 시행령 제12조(경쟁입찰 참가자격) 요건 및 제76조(부정당업자의 입찰참가자격 제한)의 제한을 받은 사실이 없는 업체",
+      "offset": 1081,
+      "length": 96,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공고일 현재 청산·합병·매각 등 정리절차 중이거나 법정관리 신청 중이 아님",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_[붙임1] [혁신] 2026학년도 최신 실습기자재와 SW프로그램 확충 관련 기자재(컴퓨터류)구입 입찰 공고.hwp",
+      "quote": "나. 입찰공고일 현재 청산, 합병, 매각 등 정리절차 중이거나 계획 중인 사업자와 법원에 화의 또는 법정관리를 신청 중인 사업자는 입찰에 참가할 수 없음",
+      "offset": 1183,
+      "length": 91,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "입찰등록 시 서류 제출(입찰이행보증보험증권, 납세증명서, 사업자등록증 등)을 나라장터로 제출",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_[붙임1] [혁신] 2026학년도 최신 실습기자재와 SW프로그램 확충 관련 기자재(컴퓨터류)구입 입찰 공고.hwp",
+      "quote": "라. 입찰이행보증보험 증권 1부 (입찰금액의 100분의 5 이상)",
+      "offset": 1803,
+      "length": 36,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_[붙임1] [혁신] 2026학년도 최신 실습기자재와 SW프로그램 확충 관련 기자재(컴퓨터류)구입 입찰 공고.hwp",
+      "quote": "다. 일체의 서류는 조달청 나라장터를 통해 제출(서류 미제출 업체는 입찰참가 제한 함)",
+      "offset": 2204,
+      "length": 48,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 17679,
+  "outputTokens": 3922,
+  "costUsdEstimate": 0.0534773,
+  "elapsedMs": 49132
+ }
+}

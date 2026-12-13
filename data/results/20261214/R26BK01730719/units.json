@@ -1,0 +1,133 @@
+[
+ {
+  "id": "u0026",
+  "file": "01_1. [입찰공고] (기관) 기획처 성과분석팀 GPU.pdf",
+  "kind": "제목",
+  "path": [
+   "4. 제출 서류",
+   "가. 참가신청/투찰 시"
+  ],
+  "text": "⑧ 제조사 또는 국내 공식 총판·지사의 정품공급 및 기술지원 확약서",
+  "raw": [
+   "⑧ 제조사 또는 국내 공식 총판·지사의 정품공급 및 기술지원 확약서"
+  ]
+ },
+ {
+  "id": "u0059",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "표행",
+  "path": [],
+  "text": "품 명 | 영 문 XE7740 GPU UP-Grade (490-BLDM)\n국 문 XE7740 GPU 증설 (490-BLDM) | 수 량 | 2 | 구분 | 국내물품(o)\n국외물품( )",
+  "raw": [
+   "품 명",
+   "영 문 XE7740 GPU UP-Grade (490-BLDM)",
+   "국 문 XE7740 GPU 증설 (490-BLDM)",
+   "수 량",
+   "2",
+   "구분",
+   "국내물품(o)",
+   "국외물품( )"
+  ]
+ },
+ {
+  "id": "u0060",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "표행",
+  "path": [],
+  "text": "모델명 | NVIDIA RTX PRO 6000 Blackwell 96GB | 금 액",
+  "raw": [
+   "모델명",
+   "NVIDIA RTX PRO 6000 Blackwell 96GB",
+   "금 액"
+  ]
+ },
+ {
+  "id": "u0061",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "표행",
+  "path": [],
+  "text": "대체여부 | 동등 사양 이상 제품으로 납품 가능( ) 불가능( V )",
+  "raw": [
+   "대체여부",
+   "동등 사양 이상 제품으로 납품 가능( ) 불가능( V )"
+  ]
+ },
+ {
+  "id": "u0062",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "표행",
+  "path": [],
+  "text": "원산지 | DELL, 미국",
+  "raw": [
+   "원산지",
+   "DELL, 미국"
+  ]
+ },
+ {
+  "id": "u0063",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "표행",
+  "path": [],
+  "text": "제조 회사 | DELL OEM",
+  "raw": [
+   "제조 회사",
+   "DELL OEM"
+  ]
+ },
+ {
+  "id": "u0069",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "제목",
+  "path": [],
+  "text": "Ⅱ. 세부규격 (성능 및 사양) NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB × 2EA",
+  "raw": [
+   "Ⅱ. 세부규격 (성능 및 사양) NVIDIA RTX PRO 6000 Blackwell Server Edition 96GB × 2EA"
+  ]
+ },
+ {
+  "id": "u0070",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅱ. 세부규격 (성능 및 사양)"
+  ],
+  "text": "- Dell 정품 (Dell P/N: 490-BLDM)",
+  "raw": [
+   "- Dell 정품 (Dell P/N: 490-BLDM)"
+  ]
+ },
+ {
+  "id": "u0071",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅱ. 세부규격 (성능 및 사양)"
+  ],
+  "text": "- 기설치 서버(Dell PowerEdge XE7740)의 서비스태그에 연동하여 발주 및 보증 등록 (시중 유통 제품 불인정) ※ 규격 지정 사유: 기설치 GPU(동일 모델 4EA/서버)와 동일 서버 내 혼용 구동 및 서버 제조사 보증(ProSupport) 유지를 위해 동일 모델·제조사 정품으로 한정함",
+  "raw": [
+   "- 기설치 서버(Dell PowerEdge XE7740)의 서비스태그에 연동하여 발주 및 보증 등록 (시중 유통 제품 불인정) ※ 규격 지정 사유: 기설치 GPU(동일 모델 4EA/서버)와 동일 서버 내 혼용 구동 및 서버 제조사 보증(ProSupport) 유지를 위해 동일 모델·제조사 정품으로 한정함"
+  ]
+ },
+ {
+  "id": "u0073",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 표준 및 부속품"
+  ],
+  "text": "1. 제조사 공식 설치 서비스 포함 (Dell ProDeploy Onsite Installation 또는 동등)",
+  "raw": [
+   "1. 제조사 공식 설치 서비스 포함 (Dell ProDeploy Onsite Installation 또는 동등)"
+  ]
+ },
+ {
+  "id": "u0078",
+  "file": "02_2. 구매서식_규격서(GPU).pdf",
+  "kind": "제목",
+  "path": [],
+  "text": "Ⅴ. 용도 설명 및 A/S기간 등 5Yr ProSupport: H/W 5년 Dell ProSupport Mission Critical (기설치 서버 보증 조건과 동일 수준)",
+  "raw": [
+   "Ⅴ. 용도 설명 및 A/S기간 등 5Yr ProSupport: H/W 5년 Dell ProSupport Mission Critical (기설치 서버 보증 조건과 동일 수준)"
+  ]
+ }
+]

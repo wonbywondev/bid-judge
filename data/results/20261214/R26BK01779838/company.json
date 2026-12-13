@@ -1,0 +1,300 @@
+{
+ "bidNtceNo": "R26BK01779838",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "서식·양식"
+  ],
+  "bidBlockingClauses": {
+   "excluded": true,
+   "reasons": [
+    "대전광역시에 본점이 있는 업체만 가능(공고일 전일 기준, 새로 갖출 수 없음)",
+    "직접생산확인증명서(컴퓨터서버)를 이미 가진 소기업만 가능(기준일까지 7일, 새로 받을 수 없음)",
+    "컴퓨터서버 '제조' 등록 업체만 가능",
+    "공동수급 불가로 실적·자격을 공동수급으로 보완할 수 없음"
+   ],
+   "matches": [
+    {
+     "reason": "대전광역시에 본점이 있는 업체만 가능(공고일 전일 기준, 새로 갖출 수 없음)",
+     "excerpt": "○ 입찰공고일 전일 기준 법인등기부상 본점소재지(개인사업자인 경우에는 사업자등록증 또는 관련 법령에 따른 허가ㆍ인가ㆍ면허ㆍ등록ㆍ신고 등에 관련된 서류에 기재된 사업장의 소재지)가 대전광역시에 있는 업체"
+    },
+    {
+     "reason": "직접생산확인증명서(컴퓨터서버)를 이미 가진 소기업만 가능(기준일까지 7일, 새로 받을 수 없음)",
+     "excerpt": "○ 「중소기업제품 구매촉진 및 판로지원에 관한 법률」제9조 및 같은 법 시행령 제10조에 의한 직접생산확인증명서 [컴퓨터서버(물품분류번호 10자리 : 4321150102)]를 소지한 자"
+    },
+    {
+     "reason": "컴퓨터서버 '제조' 등록 업체만 가능",
+     "excerpt": "- (물품) 컴퓨터서버(물품분류번호 4321150102) 제조"
+    },
+    {
+     "reason": "공동수급 불가로 실적·자격을 공동수급으로 보완할 수 없음",
+     "excerpt": "○ 공동계약 및 구성방식 : 불가"
+    }
+   ]
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 3건",
+   "findings": [
+    {
+     "id": "T8-1",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "전면 진단 장치의 위치·표시 기능을 필수로 정하고 단일 상태 LED를 배제하여 일부 서버 제품으로 선택지가 좁아질 가능성이 있다. 다만 여러 구현 방식을 허용하고 유지보수 목적의 기능 요건일 수 있으므로, 실제 충족 제품의 수와 필요성에 대한 사람 확인이 필요한 약한 후보다.",
+     "excerpt": "3) 전면부에 섀시를 개방하지 않고 장애 발생 부품(메모리 슬롯, CPU, 팬, 전원공급장치, 드라이브 등)의 위치와 오류 코드 또는 메시지를 식별할 수 있는 진단 표시 장치를 제공하여야 함 (LCD 패널, 부품별 진단 LED 패널, 탈착식 진단 핸드셋 등)※ 단일 상태 표시 LED만으로는 본 조건을 충족하지 않음",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_물품 내역 및 세부 규격서_최종.hwpx",
+       "quote": "3) 전면부에 섀시를 개방하지 않고 장애 발생 부품(메모리 슬롯, CPU, 팬, 전원공급장치, 드라이브 등)의 위치와 오류 코드 또는 메시지를 식별할 수 있는 진단 표시 장치를 제공하여야 함 (LCD 패널, 부품별 진단 LED 패널, 탈착식 진단 핸드셋 등)※ 단일 상태 표시 LED만으로는 본 조건을 충족하지 않음",
+       "offset": 12279,
+       "length": 176,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T1-2",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 프로세서 제품군을 지정하고 해당 문장이나 CPU 절에는 다른 제품의 동등성을 허용하는 문구가 없다. 다만 두 제조사를 허용하고 공통 성능 수치를 제시하며, 문서 공통사항에 동등·동급 이상 제안 문구가 있어 실제 대체 허용 범위의 확인이 필요하다.",
+     "excerpt": "1) 24 core 48 thread 이상의 AMD EPYC 프로세서 또는 인텔 제온 프로세서",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_물품 내역 및 세부 규격서_최종.hwpx",
+       "quote": "1) 24 core 48 thread 이상의 AMD EPYC 프로세서 또는 인텔 제온 프로세서",
+       "offset": 12481,
+       "length": 52,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T4-3",
+     "title": "한 곳만 가진 인증이나 시험 성적을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 민간 인증의 등급을 필수 규격으로 요구한다. 법정 에너지 관련 인증과 구별하여 이 인증을 필수로 요구할 근거와 동등한 효율의 대체 입증 허용 여부를 확인할 필요가 있다. 인증 보유 제품이 한 곳뿐이라는 의미는 아니다.",
+     "excerpt": "3) 80 PLUS Platinum 이상",
+     "typeCode": "T4",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_물품 내역 및 세부 규격서_최종.hwpx",
+       "quote": "3) 80 PLUS Platinum 이상",
+       "offset": 13328,
+       "length": 22,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "불가",
+  "llmConfidence": 0.93,
+  "ruleVerdict": "불가",
+  "ruleWhy": [
+   "지역",
+   "직생(7일)",
+   "기타자격(처리 기간 모름)"
+  ],
+  "conditions": [
+   {
+    "label": "대전광역시에 본점이 있는 업체만 가능(공고일 전일 기준, 새로 갖출 수 없음)",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_KAIST 물품 구매 입찰 공고서_적격심사제_중기간경쟁_고성능 컴퓨터서버 (4대) 구매_262019_최종.hwpx",
+      "quote": "○ 입찰공고일 전일 기준 법인등기부상 본점소재지(개인사업자인 경우에는 사업자등록증 또는 관련 법령에 따른 허가ㆍ인가ㆍ면허ㆍ등록ㆍ신고 등에 관련된 서류에 기재된 사업장의 소재지)가 대전광역시에 있는 업체",
+      "offset": 4189,
+      "length": 112,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "직접생산확인증명서(컴퓨터서버)를 이미 가진 소기업만 가능(기준일까지 7일, 새로 받을 수 없음)",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_KAIST 물품 구매 입찰 공고서_적격심사제_중기간경쟁_고성능 컴퓨터서버 (4대) 구매_262019_최종.hwpx",
+      "quote": "○ 「중소기업제품 구매촉진 및 판로지원에 관한 법률」제9조 및 같은 법 시행령 제10조에 의한 직접생산확인증명서 [컴퓨터서버(물품분류번호 10자리 : 4321150102)]를 소지한 자",
+      "offset": 3941,
+      "length": 103,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "컴퓨터서버 '제조' 등록 업체만 가능",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_KAIST 물품 구매 입찰 공고서_적격심사제_중기간경쟁_고성능 컴퓨터서버 (4대) 구매_262019_최종.hwpx",
+      "quote": "- (물품) 컴퓨터서버(물품분류번호 4321150102) 제조",
+      "offset": 3830,
+      "length": 34,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "소프트웨어사업자(컴퓨터관련서비스사업, 업종코드 1468) 등록 필요(등록 마감까지 7일, 처리 기간 미확인)",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_KAIST 물품 구매 입찰 공고서_적격심사제_중기간경쟁_고성능 컴퓨터서버 (4대) 구매_262019_최종.hwpx",
+      "quote": "- (업종) 「소프트웨어진흥법」 제58조에 의한 소프트웨어사업자(컴퓨터관련서비스사업, 업종코드 1468) 등록 업체",
+      "offset": 3871,
+      "length": 64,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동수급 불가로 실적·자격을 공동수급으로 보완할 수 없음",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_KAIST 물품 구매 입찰 공고서_적격심사제_중기간경쟁_고성능 컴퓨터서버 (4대) 구매_262019_최종.hwpx",
+      "quote": "○ 공동계약 및 구성방식 : 불가",
+      "offset": 3041,
+      "length": 18,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "중소기업·소상공인 확인서 유효(전자입찰서 제출 마감일까지 유지)",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_KAIST 물품 구매 입찰 공고서_적격심사제_중기간경쟁_고성능 컴퓨터서버 (4대) 구매_262019_최종.hwpx",
+      "quote": "※ ‘중소기업ㆍ소상공인확인서’가 중소기업제품 공공구매 종합정보망(http://www.smpp.go.kr)에서 확인(전자입찰서 제출 마감일 전일까지 발급된 것으로서 전자입찰서 제출 마감일까지 계속 유지되어야 함)되지 않을 경우 입찰참가자격이 없습니다.",
+      "offset": 4510,
+      "length": 139,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록과 부정당업자 제재·조세포탈 등 결격 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_KAIST 물품 구매 입찰 공고서_적격심사제_중기간경쟁_고성능 컴퓨터서버 (4대) 구매_262019_최종.hwpx",
+      "quote": "○ 「국가를 당사자로 하는 계약에 관한 법률」 제27조의5 및 같은 법 시행령 제12조제3항에 따라 ‘조세포탈 등을 한 자’로서 유죄판결이 확정된 날부터 2년이 지나지 아니한 자",
+      "offset": 5099,
+      "length": 99,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "낙찰 뒤 정품 인증·기술지원 확약서 제출(낙찰 뒤 할 일)",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "03_물품 내역 및 세부 규격서_최종.hwpx",
+      "quote": "- 낙찰자는 정품 인증 및 기술지원을 확약하는 확인서를 제출하여야 한다.",
+      "offset": 14573,
+      "length": 40,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "중소기업자",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "제조만",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "계약 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 37890,
+  "outputTokens": 4220,
+  "costUsdEstimate": 0.1352831,
+  "elapsedMs": 35825
+ }
+}

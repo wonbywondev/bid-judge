@@ -1,0 +1,368 @@
+{
+ "no": "R26BK01728676",
+ "folder": "/Users/won/dev/projects/bid-judge/data/raw/R26BK01728676-001",
+ "notice": {
+  "title": "[52452][52453]고성능 GPU",
+  "org": "(기관)",
+  "presumed_price": "90000000",
+  "method": "일반경쟁",
+  "posted": "2026-09-14 17:11:38",
+  "qual_deadline": ""
+ },
+ "docs": [
+  {
+   "name": "01_[재공고]입찰공고문(26A1120)_산단.pdf",
+   "fmt": "pdf",
+   "kind": "공고문",
+   "use": false,
+   "why": "같은 문서의 HWP를 씀",
+   "dup_of": "02_[재공고]입찰공고문(26A1120)_산단.hwp"
+  },
+  {
+   "name": "02_[재공고]입찰공고문(26A1120)_산단.hwp",
+   "fmt": "hwp",
+   "kind": "공고문",
+   "use": true,
+   "why": null,
+   "dup_of": null
+  },
+  {
+   "name": "03_응찰서.doc",
+   "fmt": "doc",
+   "kind": "서식·양식",
+   "use": false,
+   "why": "읽지 못함(doc)",
+   "dup_of": null
+  },
+  {
+   "name": "04_[재공고]표준사양서.pdf",
+   "fmt": "pdf",
+   "kind": "규격서",
+   "use": true,
+   "why": null,
+   "dup_of": null
+  }
+ ],
+ "unit_errors": [],
+ "selection": {
+  "qual": {
+   "how": "B1L|B6N@A2 + 공고문 첫 덩어리",
+   "units": [
+    "u0001",
+    "u0002",
+    "u0003",
+    "u0004",
+    "u0005",
+    "u0006",
+    "u0007",
+    "u0008",
+    "u0009"
+   ],
+   "chars": 1861
+  },
+  "toxic": {
+   "how": "Z2",
+   "units": [
+    "u0010"
+   ],
+   "chars": 78
+  },
+  "chars_all": 1939,
+  "n_units": 10
+ },
+ "qualifications": {
+  "규모제한": {
+   "value": "없음",
+   "detail": "기업 규모·신분 제한 언급 없음.",
+   "quotes": []
+  },
+  "직접생산확인": {
+   "value": "요구 안 함",
+   "detail": "직접생산확인증명서 요구 언급 없음.",
+   "quotes": []
+  },
+  "제조공급": {
+   "value": "언급 없음",
+   "detail": "제조·공급 등록 구분 언급 없음.",
+   "quotes": []
+  },
+  "지역": {
+   "value": "없음",
+   "detail": "본점 소재지 등 지역 제한 언급 없음.",
+   "quotes": []
+  },
+  "실적": {
+   "value": "없음",
+   "detail": "납품 실적 요구 없음.",
+   "quotes": []
+  },
+  "인증": {
+   "value": "없음",
+   "detail": "참가자격으로 요구하는 인증 없음.",
+   "quotes": []
+  },
+  "기타자격": {
+   "value": "없음",
+   "detail": "업종 등록·면허·설명회 참석 요구 없음. 입찰서류를 낸 뒤 사양 합격통보를 받아야 입찰에 참여하는 절차와, 자체 전자입찰 시스템에 업체등록을 미리 마치는 절차가 있다. 둘 다 누구나 마감 전에 할 수 있는 절차라서 특별 자격으로 보지 않았다.",
+   "quotes": [
+    "나. 입찰서류 제출후 사양 합격통보를 받은 업체",
+    "*전자계약으로 이루어지는 관계로 시스템상에 반드시 업체등록을 사전에 완료할 것"
+   ]
+  },
+  "공동수급": {
+   "value": "언급 없음",
+   "detail": "공동수급 허용 여부 언급 없음.",
+   "quotes": []
+  },
+  "확약서": {
+   "value": "없음",
+   "detail": "제조사 공급·기술지원 확약서 요구 없음. Manufacturer's/Supplier's Certificate는 제출 가능한 경우에만 내는 서류다.",
+   "quotes": []
+  }
+ },
+ "deadlines": {
+  "공고일": "2026-09-14",
+  "증명서기준일": "",
+  "입찰참가등록마감": "2026-09-21"
+ },
+ "verdict": {
+  "final": "가능",
+  "llm": {
+   "label": "가능",
+   "confidence": 0.8,
+   "reason": "규모·지역·실적·인증·직접생산확인 제한이 없고 공동수급 조건도 없다. 소기업을 막는 신분 제한이 없고 기본 요건 말고는 따로 갖출 조건이 없어서 소기업이면 참여할 수 있다. 입찰서류 제출 마감(2026-09-21)은 나라장터 API 값이 없어 문서 값을 썼다. 사양 합격통보와 자체 전자입찰 시스템 업체등록은 모든 업체에 공통인 절차다.",
+   "conditions": [
+    {
+     "what": "계약규정 제6조·제54조 결격 사유가 없고 국가계약법 시행령 제12조 자격요건을 갖출 것",
+     "kind": "기본요건",
+     "quotes": [
+      "가. 우리 대학 계약규정 제6조 및 제54조에 의한 결격 사유가 없는 업체 및 국가를"
+     ]
+    },
+    {
+     "what": "입찰서류를 2026-09-21 18:00까지 내고 사양 합격통보를 받을 것",
+     "kind": "기본요건",
+     "quotes": [
+      "나. 입찰서류 제출후 사양 합격통보를 받은 업체",
+      "라. 입찰서류 제출일시 : 2026. 9. 21.(월) 18:00까지"
+     ]
+    },
+    {
+     "what": "자체 전자입찰 시스템(posbid)에 업체등록과 회원가입을 미리 마칠 것",
+     "kind": "기본요건",
+     "quotes": [
+      "*전자계약으로 이루어지는 관계로 시스템상에 반드시 업체등록을 사전에 완료할 것"
+     ]
+    }
+   ]
+  },
+  "code": {
+   "label": "가능",
+   "why": []
+  }
+ },
+ "field_confidence": {
+  "규모제한": {
+   "value": "없음",
+   "measured_accuracy": 0.95,
+   "label": "높음"
+  },
+  "직접생산확인": {
+   "value": "요구 안 함",
+   "measured_accuracy": 0.98,
+   "label": "높음"
+  },
+  "제조공급": {
+   "value": "언급 없음",
+   "measured_accuracy": 1.0,
+   "label": "높음"
+  },
+  "지역": {
+   "value": "없음",
+   "measured_accuracy": 1.0,
+   "label": "높음"
+  },
+  "실적": {
+   "value": "없음",
+   "measured_accuracy": 1.0,
+   "label": "높음"
+  },
+  "인증": {
+   "value": "없음",
+   "measured_accuracy": 0.92,
+   "label": "높음"
+  },
+  "기타자격": {
+   "value": "없음",
+   "measured_accuracy": 1.0,
+   "label": "높음"
+  },
+  "공동수급": {
+   "value": "언급 없음",
+   "measured_accuracy": 1.0,
+   "label": "높음"
+  },
+  "확약서": {
+   "value": "없음",
+   "measured_accuracy": 0.73,
+   "label": "낮음"
+  }
+ },
+ "decided": {
+  "규모제한": {
+   "choice": "없음",
+   "probabilities": {
+    "없음": 1.0,
+    "중소기업자": 0.0,
+    "소기업·소상공인": 0.0,
+    "소상공인만": 0.0,
+    "기타 신분": 0.0
+   }
+  },
+  "직접생산확인": {
+   "choice": "요구 안 함",
+   "probabilities": {
+    "요구": 0.0,
+    "요구 안 함": 1.0
+   }
+  },
+  "제조공급": {
+   "choice": "언급 없음",
+   "probabilities": {
+    "제조만": 0.0,
+    "공급 포함": 0.03,
+    "언급 없음": 0.97
+   }
+  },
+  "지역": {
+   "choice": "없음",
+   "probabilities": {
+    "없음": 1.0,
+    "있음": 0.0
+   }
+  },
+  "실적": {
+   "choice": "없음",
+   "probabilities": {
+    "없음": 1.0,
+    "있음": 0.0
+   }
+  },
+  "인증": {
+   "choice": "없음",
+   "probabilities": {
+    "없음": 0.99,
+    "업체 인증": 0.01,
+    "물품 인증": 0.0,
+    "둘 다": 0.0
+   }
+  },
+  "기타자격": {
+   "choice": "없음",
+   "probabilities": {
+    "있음": 0.03,
+    "없음": 0.97
+   }
+  },
+  "공동수급": {
+   "choice": "언급 없음",
+   "probabilities": {
+    "불허": 0.0,
+    "공동이행": 0.0,
+    "분담이행": 0.0,
+    "공동이행·분담이행": 0.0,
+    "언급 없음": 1.0
+   }
+  },
+  "확약서": {
+   "choice": "없음",
+   "probabilities": {
+    "없음": 0.95,
+    "입찰 때": 0.05,
+    "계약 때": 0.0,
+    "입찰 때·계약 때": 0.0
+   }
+  }
+ },
+ "toxic": [],
+ "quote_check": [
+  {
+   "where": "①기타자격",
+   "quote": "나. 입찰서류 제출후 사양 합격통보를 받은 업체",
+   "found": true
+  },
+  {
+   "where": "①기타자격",
+   "quote": "*전자계약으로 이루어지는 관계로 시스템상에 반드시 업체등록을 사전에 완료할 것",
+   "found": true
+  },
+  {
+   "where": "③조건:계약규정 제6조·제54조 결격 사유가 없고 국가계약법 시행령 제12조 자",
+   "quote": "가. 우리 대학 계약규정 제6조 및 제54조에 의한 결격 사유가 없는 업체 및 국가를",
+   "found": true
+  },
+  {
+   "where": "③조건:입찰서류를 2026-09-21 18:00까지 내고 사양 합격통보를 받을 ",
+   "quote": "나. 입찰서류 제출후 사양 합격통보를 받은 업체",
+   "found": true
+  },
+  {
+   "where": "③조건:입찰서류를 2026-09-21 18:00까지 내고 사양 합격통보를 받을 ",
+   "quote": "라. 입찰서류 제출일시 : 2026. 9. 21.(월) 18:00까지",
+   "found": true
+  },
+  {
+   "where": "③조건:자체 전자입찰 시스템(posbid)에 업체등록과 회원가입을 미리 마칠 것",
+   "quote": "*전자계약으로 이루어지는 관계로 시스템상에 반드시 업체등록을 사전에 완료할 것",
+   "found": true
+  }
+ ],
+ "review": {
+  "needed": false,
+  "signals": []
+ },
+ "usage": [
+  {
+   "model": "claude-sonnet-5-5@claude-p",
+   "input_tokens": 41392,
+   "output_tokens": 4633,
+   "cached_tokens": 31378,
+   "thinking_tokens": 616,
+   "usd_paid": 0.0,
+   "usd_est": 0.0903584,
+   "usd_note": "구독 안에서 돎(실제로 낸 돈 0). usd_est는 claude -p가 공개 가격으로 셈한 추정",
+   "seconds": 27.188,
+   "stage": "judge_qual"
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "input_tokens": 4189,
+   "output_tokens": 30,
+   "cached_tokens": 0,
+   "usd_est": 0.008678,
+   "usd_note": "추정: 응답의 토큰 수에 공개 가격(llm.PRICE)을 곱한 값",
+   "seconds": 2.911,
+   "stage": "judge_toxic"
+  },
+  {
+   "model": "gpt-6-luna",
+   "input_tokens": 2695,
+   "output_tokens": 0,
+   "seconds": 0.255,
+   "usd_est": 0.0002695,
+   "usd_note": "추정: 입력 토큰에 공개 가격을 곱한 값",
+   "stage": "decide"
+  }
+ ],
+ "seconds": {
+  "docs": 0.002,
+  "units": 0.433,
+  "read": 0.0,
+  "select": 0.001,
+  "judge_qual": 27.189,
+  "judge_toxic": 2.912,
+  "decide": 0.257,
+  "confidence": 0.001
+ },
+ "rechecked_at": "2026-12-14T04:34:16"
+}

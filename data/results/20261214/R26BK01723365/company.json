@@ -1,0 +1,414 @@
+{
+ "bidNtceNo": "R26BK01723365",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "제안요청서·과업지시서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": true,
+   "reasons": [
+    "직접생산확인증명서(4321150102)를 이미 가진 소기업만 참가 가능 (마감까지 11일로 새로 취득 불가)",
+    "공동도급이 불가해 다른 업체와 함께 요건을 채울 수 없음"
+   ],
+   "matches": [
+    {
+     "reason": "직접생산확인증명서(4321150102)를 이미 가진 소기업만 참가 가능 (마감까지 11일로 새로 취득 불가)",
+     "excerpt": "다. 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조 및 동법 시행령 제10조의 규정에 따라 직접생산확인증명서(세부품명번호: 4321150102)를 소지한 자 ※ 직접생산확인증명서는 전자입찰서 제출마감일 전일까지 발급된 것으로 유효기간 내에 있어야 함"
+    },
+    {
+     "reason": "공동도급이 불가해 다른 업체와 함께 요건을 채울 수 없음",
+     "excerpt": "3. 공동도급 및 하도급 관련 사항 : 공동이행방식 및 분담이행방식 불가"
+    }
+   ]
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 9건",
+   "findings": [
+    {
+     "id": "T1-1",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 OS 배포판을 지정하고 같은 문장·절에 다른 배포판이나 동등품 허용 문구가 없다. '8 이상'은 지정 배포판의 버전 범위다. 문서 후반의 포괄적인 동등 이상 허용이 이 지정에도 적용되는지는 확인이 필요하다.",
+     "excerpt": "구분: OS | 상세 사양: Rocky Linux 8 이상",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[구매규격서] 기후 모델 데이터 후처리 스토리지 구축.hwpx",
+       "quote": "OS | Rocky Linux 8 이상",
+       "offset": 11472,
+       "length": 21,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: OS | 상세 사양: Rocky Linux 8 이상"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-2",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 컴파일러를 지정하여 사전 탑재하도록 요구하며, 같은 문장·절에 대체 컴파일러 허용 문구가 없다. 연구용 프로그램과의 호환성 때문에 필요한 지정인지 확인이 필요한 후보이다.",
+     "excerpt": "구분: Compiler | 상세 사양: PGI Compiler, Intel Compiler | 비고: 납품 전에 탑재가 완료되어 있어야 함.",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[구매규격서] 기후 모델 데이터 후처리 스토리지 구축.hwpx",
+       "quote": "Compiler | PGI Compiler, Intel Compiler | 납품 전에 탑재가 완료되어 있어야 함.",
+       "offset": 11501,
+       "length": 63,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: Compiler | 상세 사양: PGI Compiler, Intel Compiler | 비고: 납품 전에 탑재가 완료되어 있어야 함."
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-3",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "기술지원 대상에 특정 OS 배포판과 제조사 컴파일러를 명시한다. '등'은 목록의 확장 표현으로, 다른 제품으로 대체할 수 있다는 뜻인지는 불명확하다. 기존 연구환경 지원에 필요한 지정인지 사람 확인이 필요하다.",
+     "excerpt": "- 해양 대기 모델 및 관련 라이브러리: Rocky Linux 8 이상, Intel Complier, PGI complier, Netcdf4, HDF4 & HDF5 등",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[구매규격서] 기후 모델 데이터 후처리 스토리지 구축.hwpx",
+       "quote": "- 해양 대기 모델 및 관련 라이브러리: Rocky Linux 8 이상, Intel Complier, PGI complier, Netcdf4, HDF4 & HDF5 등",
+       "offset": 12092,
+       "length": 93,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-4",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "세부 기술 규격에서 특정 OS 배포판을 지정하며, 같은 문장·절에 다른 배포판이나 동등품 허용 문구가 없다. 후반의 포괄적인 동등 이상 허용과의 관계는 확인이 필요하다.",
+     "excerpt": "구 분: OS | 요구사항: Rocky Linux 8 이상",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[구매규격서] 기후 모델 데이터 후처리 스토리지 구축.hwpx",
+       "quote": "OS | Rocky Linux 8 이상",
+       "offset": 11472,
+       "length": 21,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: OS | 요구사항: Rocky Linux 8 이상"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-5",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "세부 기술 규격에서도 특정 제조사의 컴파일러를 사전 탑재하도록 요구하고, 같은 문장·절에 대체 제품 허용 문구가 없다. 호환성상 필요성과 대체 가능성을 확인할 후보이다.",
+     "excerpt": "구 분: Compiler | 요구사항: PGI Compiler, Intel Compiler | 비 고:  납품전 에 탑제가 되어 있어야함",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "05_[과업지시서] 기후 모델 데이터 후처리 스토리지 구축.hwpx",
+       "quote": "Compiler | PGI Compiler, Intel Compiler |  납품전 에 탑제가 되어 있어야함",
+       "offset": 37313,
+       "length": 60,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: Compiler | 요구사항: PGI Compiler, Intel Compiler | 비 고:  납품전 에 탑제가 되어 있어야함"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T8-6",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "클록·코어 수·캐시 용량·프로세서 수를 하한이나 성능시험 기준 없이 특정 조합으로 고정했다. 특정 제품에 맞춘 조합인지 확인할 약한 후보이며, 성능 관련 수치이므로 이 문장만으로 단일 제품 제한이라고 판단할 수는 없다.",
+     "excerpt": "구분: CPU | 상세 사양:   2.0GHz 12Core 48MB Cache*2P",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[구매규격서] 기후 모델 데이터 후처리 스토리지 구축.hwpx",
+       "quote": "CPU |   2.0GHz 12Core 48MB Cache*2P",
+       "offset": 11152,
+       "length": 35,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: CPU | 상세 사양:   2.0GHz 12Core 48MB Cache*2P"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-7",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "세부 기술 규격에서도 CPU 수치 조합을 고정한다. 이 조합을 충족하는 복수 제품의 존재와 상위 성능 제품 허용 여부에 대한 시장 확인이 필요하다.",
+     "excerpt": "구 분: CPU | 요구사항:   2.0GHz 12Core 48MB Cache*2P",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[구매규격서] 기후 모델 데이터 후처리 스토리지 구축.hwpx",
+       "quote": "CPU |   2.0GHz 12Core 48MB Cache*2P",
+       "offset": 11152,
+       "length": 35,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: CPU | 요구사항:   2.0GHz 12Core 48MB Cache*2P"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-8",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "'최신 버전'이라는 시점 기준으로 설치 대상을 한정하는 표현이다. 다만 최신 출시 하드웨어 지정과는 다르고 통상적인 소프트웨어 갱신 요구일 수 있어 약한 후보이다.",
+     "excerpt": "2) O/S는 Linux 최신 버전 설치",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_[구매규격서] 기후 모델 데이터 후처리 스토리지 구축.hwpx",
+       "quote": "2) O/S는 Linux 최신 버전 설치",
+       "offset": 11962,
+       "length": 22,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T5-9",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "참가자격 판정에서 제조사 확약서를 입찰 때 내게 한 문장을 찾았다(T5 규칙)",
+     "excerpt": "- 제조사의 정품공급확약서 또는 기술지원확약서 1부",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_[입찰공고문_3차공고] 기후 모델 데이터 후처리 스토리지 구축.hwp",
+       "quote": "- 제조사의 정품공급확약서 또는 기술지원확약서 1부",
+       "offset": 6254,
+       "length": 28,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "불가",
+  "llmConfidence": 0.85,
+  "ruleVerdict": "불가",
+  "ruleWhy": [
+   "직생(11일)",
+   "확약서",
+   "기타자격(처리 기간 모름)"
+  ],
+  "conditions": [
+   {
+    "label": "직접생산확인증명서(4321150102)를 이미 가진 소기업만 참가 가능 (마감까지 11일로 새로 취득 불가)",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_[입찰공고문_3차공고] 기후 모델 데이터 후처리 스토리지 구축.hwp",
+      "quote": "다. 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조 및 동법 시행령 제10조의 규정에 따라 직접생산확인증명서(세부품명번호: 4321150102)를 소지한 자 ※ 직접생산확인증명서는 전자입찰서 제출마감일 전일까지 발급된 것으로 유효기간 내에 있어야 함",
+      "offset": 4448,
+      "length": 154,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "소프트웨어사업자 신고 및 업종코드 1468 등록 (공고일부터 등록 마감까지 11일, 처리 기간 미확인)",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_[입찰공고문_3차공고] 기후 모델 데이터 후처리 스토리지 구축.hwp",
+      "quote": "라. 소프트웨어산업진흥법 제58조에 따른 사업신고를 필하고 소프트웨어사업(업종코드: 1468)을 등록한 업체이어야 합니다.",
+      "offset": 4608,
+      "length": 68,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "제조사 정품공급확약서 또는 기술지원확약서를 입찰 때 제출 (제조사 확약 받기)",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "01_[입찰공고문_3차공고] 기후 모델 데이터 후처리 스토리지 구축.hwp",
+      "quote": "- 제조사의 정품공급확약서 또는 기술지원확약서 1부",
+      "offset": 6254,
+      "length": 28,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동도급이 불가해 다른 업체와 함께 요건을 채울 수 없음",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_[입찰공고문_3차공고] 기후 모델 데이터 후처리 스토리지 구축.hwp",
+      "quote": "3. 공동도급 및 하도급 관련 사항 : 공동이행방식 및 분담이행방식 불가",
+      "offset": 5320,
+      "length": 40,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "중소기업·소상공인확인서가 입찰서 제출 마감일 전일까지 발급되어 유효해야 함",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_[입찰공고문_3차공고] 기후 모델 데이터 후처리 스토리지 구축.hwp",
+      "quote": "※<중/소기업·소상공인확인서>는 중소기업 공공구매 종합정보망(http://smpp.go.kr)에서 확인하며, 확인이 되지 않을 경우 입찰참가 자격이 없습니다.",
+      "offset": 4354,
+      "length": 88,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 입찰참가자격 등록과 세부품명 4321150102(컴퓨터서버) 등록",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_[입찰공고문_3차공고] 기후 모델 데이터 후처리 스토리지 구축.hwp",
+      "quote": "반드시 세부품명번호(10자리: 4321150102, 컴퓨터서버))로 입찰참가 등록한 업체이어야 합니다.",
+      "offset": 4143,
+      "length": 57,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "부정당업자 제재를 받지 않은 업체일 것",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_[입찰공고문_3차공고] 기후 모델 데이터 후처리 스토리지 구축.hwp",
+      "quote": "아. 은행 또는 법정관리 회의개시 등이나 국가, 지방자치단체, 정부출연 및 투자기관에 의하여 부정당업체로 제재를 받지 않은 업체이어야 합니다.",
+      "offset": 4997,
+      "length": 79,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "중소기업자",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "입찰 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 79892,
+  "outputTokens": 4806,
+  "costUsdEstimate": 0.2460369,
+  "elapsedMs": 47667
+ }
+}

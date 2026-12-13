@@ -1,0 +1,306 @@
+{
+ "bidNtceNo": "R26BK01716675",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "기타"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "법인등기부상 본점(개인사업자는 사업장) 소재지를 공고일 전일부터 입찰일(낙찰자는 계약체결일)까지 계속 대전광역시에 둔 업체만 가능",
+    "공동계약(공동이행·분담이행)과 하도급이 불가라 다른 업체와 함께 참여할 수 없음"
+   ],
+   "matches": [
+    {
+     "reason": "법인등기부상 본점(개인사업자는 사업장) 소재지를 공고일 전일부터 입찰일(낙찰자는 계약체결일)까지 계속 대전광역시에 둔 업체만 가능",
+     "excerpt": "⑤ 입찰공고일 전일부터 입찰일(낙찰자는 계약체결일)까지 법인등기부상 본점 소재지(개인사업자인 경우에는 사업자등록증 또는 관련 법령에 따른 허가·인가·면허·등록·신고 등에 관련된 서류에 기재된 사업장의 소재지)를 계속 대전광역시에 둔 업체"
+    },
+    {
+     "reason": "공동계약(공동이행·분담이행)과 하도급이 불가라 다른 업체와 함께 참여할 수 없음",
+     "excerpt": "② 공동계약: 불가"
+    },
+    {
+     "reason": "공동계약(공동이행·분담이행)과 하도급이 불가라 다른 업체와 함께 참여할 수 없음",
+     "excerpt": "⑦ 본 입찰은 공동계약(공동이행방식, 분담이행방식) 및 하도급이 불가합니다."
+    }
+   ]
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 5건",
+   "findings": [
+    {
+     "id": "T1-1",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 제조사와 모델을 지정하고 있으며, 같은 절에 동등 이상 제품이나 대체 제품을 허용하는 문구가 없다.",
+     "excerpt": "순번: 1 | 품명: 워크스테이션 부품 | 규격: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition D7 96GB",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_2026-0870 규격서.xlsx",
+       "quote": "1 | 워크스테이션 부품 | NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition D7 96GB | - 엔비디아코리아 정품 (공식 파트너사 정품확인서 제출, OEM 및 벌크 제외, 미개봉 정품박스) | - PCIe5.0x16 | - Power Port: 16-pin (12V2x6) x1 | - Length: 266.7mm | - Stream Processors: 24,064EA | - Max AI TOPS: 3,511 (FP4, sparsity) | - GDDR7 ECC | - Output Port: DP2.1 | - Support: 8K Support | - Power Consumption: 300W | - Blower Fan | - Backplate | - Accessories: 2x 8-pin to 16-pin connector | 1 | EA | NVIDIA | ***-****-****",
+       "offset": 6735,
+       "length": 490,
+       "quoteExact": true,
+       "quoteCompat": false,
+       "llmQuote": "순번: 1 | 품명: 워크스테이션 부품 | 규격: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition D7 96GB"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-2",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "엔비디아코리아 정품으로 공급 대상을 한정하며, 다른 제조사의 동등 제품을 허용하는 문구가 없다.",
+     "excerpt": "- 엔비디아코리아 정품 (공식 파트너사 정품확인서 제출, OEM 및 벌크 제외, 미개봉 정품박스)",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_2026-0870 규격서.xlsx",
+       "quote": "- 엔비디아코리아 정품 (공식 파트너사 정품확인서 제출, OEM 및 벌크 제외, 미개봉 정품박스)",
+       "offset": 6818,
+       "length": 54,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-3",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "제작사 칸에 특정 제조사를 지정하고 있으며, 같은 절에 동등 제품 허용 문구가 없다.",
+     "excerpt": "NVIDIA",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_2026-0870 규격서.xlsx",
+       "quote": "NVIDIA",
+       "offset": 6751,
+       "length": 6,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T5-4",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "공식 파트너사 발급 정품확인서를 요구하여 공급 경로에 따른 참가 제한 가능성을 확인할 필요가 있다. 다만 제조사 확약서와는 서류 성격이 다르고, 제출 시점이나 미제출 시 참가 제한 여부도 없어 납품 단계의 정품 확인 조건일 수 있다.",
+     "excerpt": "- 엔비디아코리아 정품 (공식 파트너사 정품확인서 제출, OEM 및 벌크 제외, 미개봉 정품박스)",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_2026-0870 규격서.xlsx",
+       "quote": "- 엔비디아코리아 정품 (공식 파트너사 정품확인서 제출, OEM 및 벌크 제외, 미개봉 정품박스)",
+       "offset": 6818,
+       "length": 54,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-5",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "제품 길이를 허용 범위 없이 소수점까지 지정했다. 장착 공간 등 필요한 사유가 제시되지 않아 특정 제품의 외형에 맞춘 조건인지 확인이 필요하다.",
+     "excerpt": "- Length: 266.7mm",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_2026-0870 규격서.xlsx",
+       "quote": "- Length: 266.7mm",
+       "offset": 6928,
+       "length": 17,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "불가",
+  "llmConfidence": 0.93,
+  "ruleVerdict": "불가",
+  "ruleWhy": [
+   "지역",
+   "인증 제품 조달"
+  ],
+  "conditions": [
+   {
+    "label": "법인등기부상 본점(개인사업자는 사업장) 소재지를 공고일 전일부터 입찰일(낙찰자는 계약체결일)까지 계속 대전광역시에 둔 업체만 가능",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_2026-0870 공고서.hwp",
+      "quote": "⑤ 입찰공고일 전일부터 입찰일(낙찰자는 계약체결일)까지 법인등기부상 본점 소재지(개인사업자인 경우에는 사업자등록증 또는 관련 법령에 따른 허가·인가·면허·등록·신고 등에 관련된 서류에 기재된 사업장의 소재지)를 계속 대전광역시에 둔 업체",
+      "offset": 3432,
+      "length": 132,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "소기업·소상공인 확인서를 소지하고 입찰서 제출 마감일 전일까지 발급되어 유효기간 내일 것",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_2026-0870 공고서.hwp",
+      "quote": "④「중소기업기본법」제2조에 따른 소기업 또는「소상공인 보호 및 지원에 관한 법률」제2조에 따른 소상공인으로서,「중소기업 범위 및 확인에 관한 규정」에 따라 발급된 <소기업·소상공인 확인서>를 소지한 자 ※ 확인서는 전자입찰서 제출 마감일 전일까지 발급된 것으로 유효기간 내에 있어야 함",
+      "offset": 3264,
+      "length": 162,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동계약(공동이행·분담이행)과 하도급이 불가라 다른 업체와 함께 참여할 수 없음",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_2026-0870 공고서.hwp",
+      "quote": "② 공동계약: 불가",
+      "offset": 3170,
+      "length": 10,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_2026-0870 공고서.hwp",
+      "quote": "⑦ 본 입찰은 공동계약(공동이행방식, 분담이행방식) 및 하도급이 불가합니다.",
+      "offset": 6450,
+      "length": 42,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "엔비디아코리아 정품이며 공식 파트너사 정품확인서를 제출해야 함(물품 조건). 공급 입찰이면 인증 제품을 조달하면 된다.",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "03_2026-0870 규격서.xlsx",
+      "quote": "- 엔비디아코리아 정품 (공식 파트너사 정품확인서 제출, OEM 및 벌크 제외, 미개봉 정품박스)",
+      "offset": 6818,
+      "length": 54,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록, 부정당업자 제재·조세포탈 등 결격 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_2026-0870 공고서.hwp",
+      "quote": "-「국가를 당사자로 하는 계약에 관한 법률」제27조에 따라 입찰참가자격 제한을 받고 입찰참가자격제한 기간이 경과되지 않은 자",
+      "offset": 3095,
+      "length": 69,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "소기업·소상공인",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "물품 인증",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "PROVISIONAL",
+  "reportable": true,
+  "gate_reasons": [
+   "판정 모델 확신 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 26298,
+  "outputTokens": 3662,
+  "costUsdEstimate": 0.051723700000000004,
+  "elapsedMs": 34203
+ }
+}

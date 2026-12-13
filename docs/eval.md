@@ -114,11 +114,14 @@
 ## 8. 다시 재기
 
 ```bash
+.venv/bin/bid-judge eval data/results/20261214    # 저장소에 넣은 사본으로 2절의 표와 5절의 gate 표 다시 내기
+# 원본 실행 폴더(data/runs, 저장소 밖)가 있을 때
 .venv/bin/bid-judge export data/runs/20261214-final-a    # 인용 검사·신호·company.json 다시 내기(모델 호출 없음)
 .venv/bin/bid-judge eval data/runs/20261214-final-a data/runs/20261214-final-b data/runs/20261214-final-c data/runs/20261214-final-d
 ```
 
-- `eval`은 2절의 표와 5절의 `gate` 표를 그대로 다시 냅니다. 묶음과 정답 폴더는 `data/sets.json`에 있고, 뒤에 준 실행 폴더가 앞 폴더의 같은 공고를 덮습니다(final-d는 실패한 1건을 다시 돌린 것입니다).
+- 저장소에는 공고 문서 전문을 뺀 사본(`data/results/20261214`, `scripts/publish_runs.py`로 만듦)을 넣었습니다. 사본으로 낸 `eval` 숫자는 원본 실행 폴더로 낸 것과 같습니다. 읽기 글이 없어 `export`는 원본 폴더에서만 돌아갑니다.
+- 묶음과 정답 폴더는 `data/sets.json`에 있고, 뒤에 준 실행 폴더가 앞 폴더의 같은 공고를 덮습니다(final-d는 실패한 1건을 다시 돌린 것입니다).
 - AI 참고 답(`data/reference-ai/`)은 인용 안의 메일 주소 1곳을 `***@`로 가렸습니다. 가린 뒤에도 숫자는 같았습니다.
 - 일부러 틀린 정답을 채점기가 잡는지, 빈 정답 칸이 빠지는지는 `tests/test_evaluate.py`가 봅니다.
 

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "u0070",
+  "file": "03_2026-0870 규격서.xlsx",
+  "kind": "표행",
+  "path": [
+   "Sheet1"
+  ],
+  "text": "순번: 1 | 품명: 워크스테이션 부품 | 규격: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition D7 96GB\n- 엔비디아코리아 정품 (공식 파트너사 정품확인서 제출, OEM 및 벌크 제외, 미개봉 정품박스)\n- PCIe5.0x16\n- Power Port: 16-pin (12V2x6) x1\n- Length: 266.7mm\n- Stream Processors: 24,064EA\n- Max AI TOPS: 3,511 (FP4, sparsity)\n- GDDR7 ECC\n- Output Port: DP2.1\n- Support: 8K Support\n- Power Consumption: 300W\n- Blower Fan\n- Backplate\n- Accessories: 2x 8-pin to 16-pin connector | 수량: 1 | 단위: EA | 제작사: NVIDIA | 구매사양문의처: ***-****-****",
+  "raw": [
+   "1",
+   "워크스테이션 부품",
+   "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition D7 96GB",
+   "- 엔비디아코리아 정품 (공식 파트너사 정품확인서 제출, OEM 및 벌크 제외, 미개봉 정품박스)",
+   "- PCIe5.0x16",
+   "- Power Port: 16-pin (12V2x6) x1",
+   "- Length: 266.7mm",
+   "- Stream Processors: 24,064EA",
+   "- Max AI TOPS: 3,511 (FP4, sparsity)",
+   "- GDDR7 ECC",
+   "- Output Port: DP2.1",
+   "- Support: 8K Support",
+   "- Power Consumption: 300W",
+   "- Blower Fan",
+   "- Backplate",
+   "- Accessories: 2x 8-pin to 16-pin connector",
+   "1",
+   "EA",
+   "NVIDIA",
+   "***-****-****"
+  ]
+ },
+ {
+  "id": "u0073",
+  "file": "04_2026-0870 단일규격구매사유서.hwp",
+  "kind": "표행",
+  "path": [],
+  "text": "물품명 | NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition D7 96GB - 엔비디아코리아 정품",
+  "raw": [
+   "물품명",
+   "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition D7 96GB - 엔비디아코리아 정품"
+  ]
+ },
+ {
+  "id": "u0074",
+  "file": "04_2026-0870 단일규격구매사유서.hwp",
+  "kind": "표행",
+  "path": [],
+  "text": "제조사 | NVIDIA",
+  "raw": [
+   "제조사",
+   "NVIDIA"
+  ]
+ },
+ {
+  "id": "u0075",
+  "file": "04_2026-0870 단일규격구매사유서.hwp",
+  "kind": "표행",
+  "path": [],
+  "text": "구매사유 | 연구과제 중 다음과 같은 사유로 인하여 NVIDIA GPU 구매가 필요함\n  - LLM 및 AI 소프트웨어가 NVIDIA GPU에 특화되었고, 연구 개발 중인 시스템이 NVIDIA 해당 소프트웨어 스택에 종속되어 NVIDIA GPU가 필요\n  - On-premise 형태로 구축하기 위해 현재 요구되는 시스템 성능에 적합한 성능을 제공하고 가용 가능한 자본에 적합한 모델은 해당 모델임",
+  "raw": [
+   "구매사유",
+   "연구과제 중 다음과 같은 사유로 인하여 NVIDIA GPU 구매가 필요함",
+   "  - LLM 및 AI 소프트웨어가 NVIDIA GPU에 특화되었고, 연구 개발 중인 시스템이 NVIDIA 해당 소프트웨어 스택에 종속되어 NVIDIA GPU가 필요",
+   "  - On-premise 형태로 구축하기 위해 현재 요구되는 시스템 성능에 적합한 성능을 제공하고 가용 가능한 자본에 적합한 모델은 해당 모델임"
+  ]
+ }
+]

@@ -1,0 +1,916 @@
+{
+ "bidNtceNo": "R26BK01740197",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "고시·법령·세부기준",
+   "공고문",
+   "규격서",
+   "기타",
+   "제안요청서·과업지시서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "인증 제품 조달",
+    "확약서",
+    "기타자격(처리 기간 모름)"
+   ],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 30건",
+   "findings": [
+    {
+     "id": "T1-1",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "월패널에 특정 제조사인 뉴트릭의 커넥터를 지정하고 해당 규격에 대체 허용 문구가 없다. 문서 전체의 일반적인 동등 이상 허용 조항이 이 상표 지정에도 적용되는지는 확인이 필요하다.",
+     "excerpt": " ⦁ 비디오, 오디오, 통신, 전원단자함, 뉴트릭 커넥터 사용",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 비디오, 오디오, 통신, 전원단자함, 뉴트릭 커넥터 사용",
+       "offset": 90923,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-2",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "프롬프터 노트북 CPU를 제조사와 세부 모델까지 지정하고 해당 규격에 동등 제품 허용 문구가 없다. 일반사항의 포괄적인 동등 이상 허용 조항과의 관계는 확인이 필요하다.",
+     "excerpt": " ⦁ CPU: Intel®CORE™ Ultra 5 프로세서 125H",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ CPU: Intel®CORE™ Ultra 5 프로세서 125H",
+       "offset": 91177,
+       "length": 37,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-3",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "프롬프터 노트북의 내장 그래픽을 특정 회사 제품군으로 지정하고 해당 규격에 대체 허용 문구가 없다.",
+     "excerpt": " ⦁ 그래픽: Intel®Arc™ Graphics(내장형)",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 그래픽: Intel®Arc™ Graphics(내장형)",
+       "offset": 91255,
+       "length": 32,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T3-4",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 회사의 상표가 붙은 오디오 기술을 요구하며 일반적인 공간음향 기술이나 객관적인 음향 성능으로 대체할 수 있다는 문구가 없다.",
+     "excerpt": " ⦁ 오디오: Dolby Atmos Stereo Speaker",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 오디오: Dolby Atmos Stereo Speaker",
+       "offset": 91291,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-5",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "멀티코더의 CPU와 메인보드를 특정 제품 모델로 지정하고 해당 규격에 대체 허용 문구가 없다. 포괄적인 동등 이상 허용 조항이 개별 모델에도 적용되는지 확인이 필요하다.",
+     "excerpt": " ⦁ CPU :　XEON W9-3475X          ⦁ M/B :　WS W790E-SAGE",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ CPU :　XEON W9-3475X          ⦁ M/B :　WS W790E-SAGE",
+       "offset": 93525,
+       "length": 53,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-6",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "멀티코더 GPU를 특정 회사의 제품 모델인 RTX5080으로 지정하고 해당 규격에 대체 허용 문구가 없다. RAM의 일반 규격 자체는 지적 대상이 아니다.",
+     "excerpt": " ⦁ RAM : DDR5 ECC/REG 128GB     ⦁ GPU : RTX5080",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ RAM : DDR5 ECC/REG 128GB     ⦁ GPU : RTX5080",
+       "offset": 93582,
+       "length": 47,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-7",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "운영체제와 영상 제작 소프트웨어를 특정 제품 및 에디션으로 지정하고 해당 규격에 대체 허용 문구가 없다. 기존 체계와의 호환 때문에 반드시 필요한지는 별도 확인이 필요하다.",
+     "excerpt": " ⦁ OS : WINDOWS 11 PRO      ⦁ VMIX PRO 1COPY 영구 라이선스",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ OS : WINDOWS 11 PRO      ⦁ VMIX PRO 1COPY 영구 라이선스",
+       "offset": 93782,
+       "length": 52,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-8",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "네트워크 저장장치의 CPU를 특정 제조사의 세부 모델로 지정하고 해당 규격에 대체 허용 문구가 없다.",
+     "excerpt": "요구 규격 및 기능:  ⦁ CPU 모델 : AMD Ryzen™ V1500B",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ CPU 모델 : AMD Ryzen™ V1500B |  ⦁ CPU 주파수 : 쿼드코어 2.2GHz |  ⦁ 시스템 메모리 : 32GB DDR4 ECC SODIMM(16GB × 2EA) |  ⦁ SSD CASHING 800GB |  ⦁ 물리적 용량 : 192TB(16TB × 12BAY) |  ⦁ 실사용 용량 : 144TB(RAID 6) |  ⦁ KC인증서, 제조사 정품 확약서, 제조사 공급(기술지원) 확약서 | EA | 1",
+       "offset": 94663,
+       "length": 244,
+       "quoteExact": true,
+       "quoteCompat": false,
+       "llmQuote": "요구 규격 및 기능:  ⦁ CPU 모델 : AMD Ryzen™ V1500B"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-9",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "NLE 편집 PC에 특정 회사의 칩 모델과 코어 구성까지 지정하고 해당 규격에 대체 허용 문구가 없다. 일반적인 동등 이상 허용 조항의 적용 여부는 확인이 필요하다.",
+     "excerpt": "요구 규격 및 기능:  ⦁ M3 ULTRA(28Core CPU, 60Core GPU, 32Core Neural Engine)",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ M3 ULTRA(28Core CPU, 60Core GPU, 32Core Neural Engine) |  ⦁ 96GB Memory, 4TB SSD |  ⦁ 전면 : Thunderbolt 5 포트 2개, SDXC 카드 슬롯 |  ⦁ 후면 : Thunderbolt 5 포트 4개, USB-A포트 2개, HDMI 포트 |  ⦁ 10Gb 이더넷 포트, 헤드폰 잭 |  ⦁ Magic KEYBOARD, MOUSE, TRACKPAD 4EA 포함 |  ⦁ 시스템 모니터 : 32인치 3840 × 2160 60Hz 8EA 포함 |  ⦁ Thunderbolt T5 DOCK 4EA 포함 |  ⦁ KC인증서, 제조사 정품 확약서, 제조사 공급(기술지원) 확약서 |   ** 무선기능(Wi-fi, 블루투스) 물리적 제거나 SW 수정으로 기능 제거 및 제한) | EA | 4",
+       "offset": 97045,
+       "length": 431,
+       "quoteExact": true,
+       "quoteCompat": false,
+       "llmQuote": "요구 규격 및 기능:  ⦁ M3 ULTRA(28Core CPU, 60Core GPU, 32Core Neural Engine)"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-10",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 회사의 주변기기 제품군 명칭을 요구하고 해당 규격에 일반 키보드·마우스·트랙패드로 대체할 수 있다는 문구가 없다.",
+     "excerpt": " ⦁ Magic KEYBOARD, MOUSE, TRACKPAD 4EA 포함",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ Magic KEYBOARD, MOUSE, TRACKPAD 4EA 포함",
+       "offset": 97252,
+       "length": 41,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T3-11",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "오디오 믹서에 특정 제조사의 고유 처리 기술 명칭인 DEEP 프로세싱을 요구한다. 일반적인 신호처리 기능이나 표준 방식의 대체 허용이 없다.",
+     "excerpt": " ⦁ 7˝ 정전식 터치스크린             ⦁ DEEP 프로세싱 플러그인",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 7˝ 정전식 터치스크린             ⦁ DEEP 프로세싱 플러그인",
+       "offset": 95912,
+       "length": 44,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-12",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "오디오 믹서에 특정 제조사 제품군의 고유 기능 명칭인 SQ Drive를 요구한다. USB 직접 녹음이라는 일반 기능만 충족해도 되는지 명확하지 않다.",
+     "excerpt": " ⦁ SQ Drive – USB 다이렉트 레코딩",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ SQ Drive – USB 다이렉트 레코딩",
+       "offset": 95988,
+       "length": 26,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T3-13",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "D-Long M이 특정 제조사의 고유 영상 프로파일인 D-Log M의 오기라면 전용 기술 요구에 해당할 수 있다. 원문 표기의 의미와 다른 로그 프로파일 허용 여부를 사람이 확인해야 한다.",
+     "excerpt": " ⦁ 4K / 120fps,  D-Long M & 10-bit",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 4K / 120fps,  D-Long M & 10-bit",
+       "offset": 99191,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-14",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "특정 제조사 렌즈 마운트를 필수 규격으로 지정한다. 기존 카메라와의 호환 목적일 수 있으나 해당 렌즈 규격에는 기존 카메라 모델이나 지정 사유가 없어 약한 후보로 제시한다.",
+     "excerpt": " ⦁ 마운트 : 소니FE",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 마운트 : 소니FE",
+       "offset": 99957,
+       "length": 13,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T3-15",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "G렌즈는 특정 제조사의 렌즈 제품군 명칭으로, 일반적인 광학 성능이나 다른 제조사의 동급 렌즈 허용 없이 요구하고 있다.",
+     "excerpt": " ⦁ 렌즈군 : 17군 24매               ⦁ 렌즈등급 : G렌즈",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 렌즈군 : 17군 24매               ⦁ 렌즈등급 : G렌즈",
+       "offset": 99974,
+       "length": 43,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-16",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "문서 작성 도구를 특정 상표의 제품군으로 제한하고 호환 파일 형식이나 다른 작성 도구를 허용하지 않는다. 납품 제품이 아닌 업무 도구의 지정이고 기존 문서 환경과의 호환 목적일 수 있으므로 약한 후보이다.",
+     "excerpt": "② 육군교육사령부와 의사소통을 위한 사업관련 모든 문서는 한컴오피스 제품군을 사용하여 작성하여야 하며, 전산자료인 경우 국방보안업무훈령 제125조(비밀번호 운용)에 근거하여 비밀번호를 설정하여야 한다.",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": "② 육군교육사령부와 의사소통을 위한 사업관련 모든 문서는 한컴오피스 제품군을 사용하여 작성하여야 하며, 전산자료인 경우 국방보안업무훈령 제125조(비밀번호 운용)에 근거하여 비밀번호를 설정하여야 한다.",
+       "offset": 120677,
+       "length": 112,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T4-17",
+     "title": "한 곳만 가진 인증이나 시험 성적을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "멀티코더 전원공급장치에 민간 효율 인증인 80PLUS를 필수 규격처럼 요구한다. 객관적인 효율 수치나 다른 동등 인증 허용이 없으나, 널리 보급된 인증이므로 실제 경쟁 제한 여부는 확인이 필요하다.",
+     "excerpt": " ⦁ POWER : 1650W ATX3.1 80PLUS",
+     "typeCode": "T4",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ POWER : 1650W ATX3.1 80PLUS",
+       "offset": 93703,
+       "length": 30,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T4-18",
+     "title": "한 곳만 가진 인증이나 시험 성적을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "10G HUB에 보안기능확인서 획득을 요구한다. 다만 군 도입 네트워크 장비이고 문서에 보안적합성 검증 근거도 제시되어 있어 정당한 보안 도입요건일 가능성이 높다. 제안 단계 필수 제출까지 필요한지는 사람 확인 대상이다.",
+     "excerpt": " ⦁ 보안기능확인서 획득제품",
+     "typeCode": "T4",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 보안기능확인서 획득제품",
+       "offset": 94529,
+       "length": 15,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T5-19",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "기본 요구사항의 필수 증빙서류 표에서 제조사 증명자료의 제출 시기를 '제안 시'로 정한다. 납품 전이 아니라 입찰 제안 단계에 제조사 정품 확약서를 요구하는 후보이다. 외산제품에는 위임받은 국내 공급업체 서류도 허용한다.",
+     "excerpt": "증명자료 | ∙제조사 정품 확약서[별지 1]",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": "증명자료 | ∙제조사 정품 확약서[별지 1]",
+       "offset": 104568,
+       "length": 24,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T5-20",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "필수 증빙서류 표의 제조사 증명자료에 포함되며 제출 시기가 '제안 시'이다. 낙찰 이후가 아닌 제안 단계에 공급·기술지원 확약서를 요구하여 제조사 협조 여부가 입찰에 영향을 줄 수 있다. 외산제품의 위임업체 서류 허용은 함께 고려해야 한다.",
+     "excerpt": "∙제조사 공급(기술지원) 확약서[별지 2]",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": "∙제조사 공급(기술지원) 확약서[별지 2]",
+       "offset": 104658,
+       "length": 23,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T5-21",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "필수 증빙서류 표에서 제조사가 발급하는 규격 충족 확인서도 '제안 시' 제출하도록 한다. 단순한 제품 카탈로그와 달리 제조사의 개별 확인이 제안 단계 요건이 되는 후보이다.",
+     "excerpt": "∙제조사 체계규격 충족 확인서[별지 3]",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": "∙제조사 체계규격 충족 확인서[별지 3]",
+       "offset": 104799,
+       "length": 22,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T5-22",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "소프트웨어 제조·공급회사와의 유지보수 협약서 또는 인증서를 제안서에 포함하도록 요구한다. 제조사 확약서와 유사한 제3자 협조 서류를 입찰 제안 단계에 요구하는 후보이나, 공급회사 서류도 허용하고 참가 무효 효과는 명시하지 않는다.",
+     "excerpt": "4) 제안하는 S/W는 하자보수 보증기간 중 발생될 성능 향상 및 교체 설치에 대비하여 해당 S/W 제조(공급)회사와 성능향상/유지보수 방안이 명시 된 유지보수 협약서 또는 유지보수 인증서를 제안서에 포함 제출하여야 한다.",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": "4) 제안하는 S/W는 하자보수 보증기간 중 발생될 성능 향상 및 교체 설치에 대비하여 해당 S/W 제조(공급)회사와 성능향상/유지보수 방안이 명시 된 유지보수 협약서 또는 유지보수 인증서를 제안서에 포함 제출하여야 한다.",
+       "offset": 107556,
+       "length": 140,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T8-23",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "PTZ 카메라의 무게를 상한이 아닌 특정 소수점 값으로 기재한다. 특정 제품 사양을 옮긴 것인지 확인할 필요가 있으나 '약'이라는 허용 표현이 있어 약한 후보이다.",
+     "excerpt": " ⦁ 12G/3G SDI 2개, HDMI 출력단자, 무게: 약 3.1kg(바디)",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 12G/3G SDI 2개, HDMI 출력단자, 무게: 약 3.1kg(바디)",
+       "offset": 88166,
+       "length": 44,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-24",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "프롬프터 헤드 중량을 허용 범위 없이 소수점까지 지정한다. 하중 지지 성능과 별개로 특정 제품의 중량을 요구하는지 확인이 필요하다.",
+     "excerpt": " ⦁ 3축 수동해드 중량 : 5.8kg",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 3축 수동해드 중량 : 5.8kg",
+       "offset": 89509,
+       "length": 21,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-25",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "프롬프터의 재질 두께를 소수점까지 지정하고 색상·표면처리 방식도 함께 한정한다. 구조적 필요에 따른 제작 규격인지 특정 기성품에 맞춘 조건인지 확인이 필요하다.",
+     "excerpt": " ⦁ 재질 : 알루미늄 2.5mm, 흑색 아노다이징(반영구적)",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 재질 : 알루미늄 2.5mm, 흑색 아노다이징(반영구적)",
+       "offset": 89534,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-26",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "소파의 폭·깊이·높이를 오차 범위 없이 특정 치수로 고정한다. 소수점 지정은 아니지만 특정 기성품에 맞춘 외형 조건일 가능성을 확인할 후보이다. 공간 배치나 주문제작에 필요한 치수라면 제한의 필요성이 인정될 수 있다.",
+     "excerpt": "구분: 2 | 품 명:  소파(W2900 D1040 H650) | 단위: EA | 수량: 1 | 비고: 스튜디오 조정실",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "구분: 2 | 품 명:  소파(W2900 D1040 H650) | 단위: EA | 수량: 1 | 비고: 스튜디오 조정실",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-27",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "행거의 세 방향 치수를 범위 없이 고정한다. 특정 기성품 치수인지, 설치 공간 때문에 필요한 조건인지 확인이 필요한 약한 후보이다.",
+     "excerpt": "구분: 4 | 품 명:  행거(W990 D460 H1510) | 단위: EA | 수량: 1 | 비고: 스튜디오 조정실",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "구분: 4 | 품 명:  행거(W990 D460 H1510) | 단위: EA | 수량: 1 | 비고: 스튜디오 조정실",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-28",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "비디오 허브의 운용 기능뿐 아니라 전면 패널의 버튼 수와 조작부 구성을 구체적으로 고정한다. 특정 제품의 외형·조작 구성을 그대로 요구하는지, 다른 구성으로 같은 기능을 제공할 수 있는지 확인이 필요하다.",
+     "excerpt": " ⦁ 내장제어패널: 로컬제어 24개 버튼, 메뉴제어 3개 버튼, 검색다이얼",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 내장제어패널: 로컬제어 24개 버튼, 메뉴제어 3개 버튼, 검색다이얼",
+       "offset": 93015,
+       "length": 41,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-29",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "360° 액션캠에 특정한 연속녹화 시간과 비정형 내장 용량을 범위 없이 결합해 요구한다. 성능 조건이지만 다른 상세 규격과 함께 특정 제품만 남기는 조합인지 시장 확인이 필요한 약한 후보이다.",
+     "excerpt": " ⦁ 190분 연속녹화, 105GB 내장 메모리",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": " ⦁ 190분 연속녹화, 105GB 내장 메모리",
+       "offset": 98592,
+       "length": 26,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-30",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "모든 하드웨어·소프트웨어에 '최신 제품'을 요구하여 출시 시점으로 제품을 좁힐 가능성이 있다. 다만 검수 전 업그레이드·패치라는 대안이 있어 최신 출시 모델을 강제하는 의미인지, 최신 보안 상태를 뜻하는지 확인이 필요하다.",
+     "excerpt": "내용 | ⑨ 납품하는 모든 하드웨어 ( 펌웨어 포함 ) 및 소프트웨어는 운영 및 보안에 문제가 없는 최신 제품으로 납품하거나 검수 전 무상 업그레이드 ( 패치 ) 되어야 하며, 육군교육사령부의 장비교체 수명주기를 고려하여 7년 이상의 수리 부속공급 및 기술 지원 등을 명시한 ‘제조사 공급 ( 기술지원 ) 확약서 ( 별지#3 참고 )’를 제출하여야 한다.",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+       "quote": "내용 | ⑨ 납품하는 모든 하드웨어 ( 펌웨어 포함 ) 및 소프트웨어는 운영 및 보안에 문제가 없는 최신 제품으로 납품하거나 검수 전 무상 업그레이드 ( 패치 ) 되어야 하며, 육군교육사령부의 장비교체 수명주기를 고려하여 7년 이상의 수리 부속공급 및 기술 지원 등을 명시한 ‘제조사 공급 ( 기술지원 ) 확약서 ( 별지#3 참고 )’를 제출하여야 한다.",
+       "offset": 115658,
+       "length": 198,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "사람 확인",
+  "llmConfidence": 0.7,
+  "ruleVerdict": "사람 확인",
+  "ruleWhy": [
+   "인증 제품 조달",
+   "확약서",
+   "기타자격(처리 기간 모름)"
+  ],
+  "conditions": [
+   {
+    "label": "소프트웨어사업자(컴퓨터 관련 서비스사업, 업종코드 1468) 신고. 공고일부터 등록마감(2026-10-15)까지 24일이 남는다. 신고 처리 기간을 확인해야 한다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_2. 공고서류.zip/1. 공고문(266046-G 기술가격 분리).hwpx",
+      "quote": "1) 소프트웨어진흥법 제58조 및 동법시행령 제53조에 따른 ‘소프트웨어사업자(컴퓨터 관련 서비스사업)’으로 신고한 자 * 업종코드: 1468 ※ 소프트웨어진흥법 제48조 제2항에 따른 소프트웨어사업자의 사업금액별 참여 제한 및 동조 제4항에 따른 상호출자제한기업집단에 속하는 사업자 참여 제한 ※ 소프트웨어진흥법 시행령 제21조 및 제41조, 독점규제 및 공정거래에 관한 법률 제31조, 중소소프트웨어사업자의 참여 지원에 관한 지침(과학기술정보통신부 고시) 적용 ※ 중소기업 확인은 중소기업 공공구매정보망(www.smpp.go.kr)을 활용하여 확인하므로, 등록마감일시까지 공공구매정보망에서 확인 가능하여야 함",
+      "offset": 4625,
+      "length": 377,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "정보통신공사업 등록(업종코드 0036). 등록 마감까지 24일이 남는다. 등록 처리 기간을 확인해야 한다. 분담이행 공동수급의 대표자는 이 등록과 소프트웨어사업자 신고를 모두 갖춰야 한다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_2. 공고서류.zip/1. 공고문(266046-G 기술가격 분리).hwpx",
+      "quote": "2) 정보통신공사업법 제14조에 따른 정보통신공사업 등록업체",
+      "offset": 5009,
+      "length": 33,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_2. 공고서류.zip/1. 공고문(266046-G 기술가격 분리).hwpx",
+      "quote": "가. 본 사업은 공동계약(분담이행방식 허용, 2인 이하)이 허용되는 사업이며 정보통신공사업을 등록하고 소프트웨어사업자(컴퓨터관련 서비스사업)로 신고한 업체를 대표자로 하는 공동계약(분담이행방식)이 허용되는 사업이며 대표자를 제외한 공동수급체 구성원은 아래와 같음.",
+      "offset": 5694,
+      "length": 147,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "실내건축공사업 등록(업종코드 4990). 등록 마감까지 24일이 남는다. 등록 처리 기간을 확인해야 한다. 공동수급 구성원이 맡을 수도 있다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_2. 공고서류.zip/1. 공고문(266046-G 기술가격 분리).hwpx",
+      "quote": "3) 건설산업기본법 제9조에 따른 실내건축공사업 등록업체 * 업종코드: 4990",
+      "offset": 5069,
+      "length": 49,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_2. 공고서류.zip/1. 공고문(266046-G 기술가격 분리).hwpx",
+      "quote": "1) 환경공사 : 실내건축공사업 등록업체",
+      "offset": 5932,
+      "length": 22,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동수급(분담이행, 2인 이하, 구성원별 최소 지분율 10% 이상)으로 부족한 업종 등록을 가진 업체와 함께 들어갈 수 있다.",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "01_2. 공고서류.zip/1. 공고문(266046-G 기술가격 분리).hwpx",
+      "quote": "## 3. 공동계약 : 허용(분담이행방식), 2인 이하",
+      "offset": 5658,
+      "length": 30,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "제조사 정품 확약서와 제조사 공급(기술지원) 확약서를 제안 시에 제출한다. 대상은 비고란에 *가 표시된 장비다. 제조사 확약을 받아야 한다(T5).",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+      "quote": "2 | 제조사\n증명자료 | ∙제조사 정품 확약서[별지 1]",
+      "offset": 104557,
+      "length": 35,
+      "quoteExact": true,
+      "quoteCompat": false
+     },
+     {
+      "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+      "quote": "∙제조사 공급(기술지원) 확약서[별지 2]",
+      "offset": 104658,
+      "length": 23,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "중소 소프트웨어사업자만 참가할 수 있다. 중소기업 확인서가 유효해야 하고, 등록마감일시까지 공공구매정보망에서 확인되어야 한다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+      "quote": "(3) 총 사업금액 20억원 미만인 사업으로 중소 소프트웨어 사업자(소프트웨어사업자 일반 현황 관리확인서 상의 ‘공공 소프트웨어사업 입찰 참여 제한금액: 없 음’으로 확인)만 입찰참가 가능",
+      "offset": 142893,
+      "length": 116,
+      "quoteExact": true,
+      "quoteCompat": false
+     }
+    ]
+   },
+   {
+    "label": "낙찰자는 직접생산확인을 받은 중소기업이 생산한 데스크톱컴퓨터(경쟁제품)를 공급하고 직접생산확인증명서를 제출해야 한다. 참가 조건이 아니라 납품 조건이다. KC인증서 등 물품 인증도 납품 조건이다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_2. 공고서류.zip/1. 공고문(266046-G 기술가격 분리).hwpx",
+      "quote": "단, 낙찰자는 중소기업청장으로부터 직접생산확인을 받은 중소기업이 생산한 제품을 공급하여야 함을 알려드립니다.",
+      "offset": 829,
+      "length": 60,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록, 조세포탈 사실없음 서약, 부정당업자 제재 이력 없음.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_2. 공고서류.zip/1. 공고문(266046-G 기술가격 분리).hwpx",
+      "quote": "(가) 나라장터에서 출력한 “경쟁입찰참가자격등록증” 1부",
+      "offset": 6428,
+      "length": 31,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_2. 공고서류.zip/5. 제안요청서(0921).hwp",
+      "quote": "라) 부정당업자의 입찰 참가자격 제한사항",
+      "offset": 143017,
+      "length": 22,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "중소기업자",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "물품 인증",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "분담이행",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "입찰 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "BLOCKED",
+  "reportable": false,
+  "gate_reasons": [
+   "인용 검사 실패",
+   "규칙이 사람 확인을 냄",
+   "LLM 확신도 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 265998,
+  "outputTokens": 10023,
+  "costUsdEstimate": 0.802797,
+  "elapsedMs": 108408
+ }
+}

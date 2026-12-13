@@ -1,0 +1,663 @@
+[
+ {
+  "started": "2026-12-14T04:18:39",
+  "argv": [
+   "run",
+   "R26BK01740438",
+   "R26BK01722433",
+   "R26BK01754309",
+   "R26BK01730719",
+   "R26BK01723365",
+   "R26BK01840177",
+   "R26BK01766765",
+   "R26BK01813778",
+   "R26BK01719366",
+   "R26BK01830041",
+   "--backend",
+   "claude",
+   "--toxic-backend",
+   "openai",
+   "--decide",
+   "--max-usd",
+   "1.2",
+   "--out",
+   "data/runs/20261214-final-a"
+  ],
+  "backend": {
+   "kind": "claude",
+   "model": "claude-sonnet-5-5",
+   "base_url": null,
+   "max_usd": null
+  },
+  "toxic_backend": {
+   "kind": "openai",
+   "model": "gpt-6.1-sol"
+  },
+  "decide": true,
+  "notices": {
+   "R26BK01740438": {
+    "seconds": {
+     "docs": 0.002,
+     "units": 3.035,
+     "read": 0.0,
+     "select": 0.008,
+     "judge_qual": 20.108,
+     "judge_toxic": 45.689,
+     "decide": 0.316,
+     "confidence": 0.005
+    },
+    "error": null
+   },
+   "R26BK01722433": {
+    "seconds": {
+     "docs": 0.009,
+     "units": 0.066,
+     "read": 0.0,
+     "select": 0.006,
+     "judge_qual": 13.789,
+     "judge_toxic": 15.513,
+     "decide": 0.274,
+     "confidence": 0.003
+    },
+    "error": null
+   },
+   "R26BK01754309": {
+    "seconds": {
+     "docs": 0.011,
+     "units": 0.22,
+     "read": 0.002,
+     "select": 0.019,
+     "judge_qual": 24.956,
+     "judge_toxic": 26.989,
+     "decide": 0.383,
+     "confidence": 0.008
+    },
+    "error": null
+   },
+   "R26BK01730719": {
+    "seconds": {
+     "docs": 0.003,
+     "units": 0.895,
+     "read": 0.0,
+     "select": 0.003,
+     "judge_qual": 12.267,
+     "judge_toxic": 35.114,
+     "decide": 0.244,
+     "confidence": 0.001
+    },
+    "error": null
+   },
+   "R26BK01723365": {
+    "seconds": {
+     "docs": 0.005,
+     "units": 0.195,
+     "read": 0.001,
+     "select": 0.021,
+     "judge_qual": 22.585,
+     "judge_toxic": 24.506,
+     "decide": 0.348,
+     "confidence": 0.006
+    },
+    "error": null
+   },
+   "R26BK01840177": {
+    "seconds": {
+     "docs": 0.021,
+     "units": 0.824,
+     "read": 0.754,
+     "select": 0.011,
+     "judge_qual": 23.656,
+     "judge_toxic": 59.834,
+     "decide": 0.351,
+     "confidence": 0.009
+    },
+    "error": null
+   },
+   "R26BK01766765": {
+    "seconds": {
+     "docs": 0.005,
+     "units": 0.026,
+     "read": 0.0,
+     "select": 0.007,
+     "judge_qual": 15.045,
+     "judge_toxic": 26.088,
+     "decide": 0.236,
+     "confidence": 0.003
+    },
+    "error": null
+   },
+   "R26BK01813778": {
+    "seconds": {
+     "docs": 0.016,
+     "units": 0.085,
+     "read": 0.055,
+     "select": 0.021,
+     "judge_qual": 17.417,
+     "judge_toxic": 8.384,
+     "decide": 0.268,
+     "confidence": 0.002
+    },
+    "error": null
+   },
+   "R26BK01719366": {
+    "seconds": {
+     "docs": 0.001,
+     "units": 0.322,
+     "read": 0.0,
+     "select": 0.008,
+     "judge_qual": 25.283,
+     "judge_toxic": 16.799,
+     "decide": 0.307,
+     "confidence": 0.005
+    },
+    "error": null
+   },
+   "R26BK01830041": {
+    "seconds": {
+     "docs": 0.003,
+     "units": 0.03,
+     "read": 0.0,
+     "select": 0.006,
+     "judge_qual": 11.812,
+     "judge_toxic": 19.606,
+     "decide": 0.242,
+     "confidence": 0.001
+    },
+    "error": null
+   }
+  },
+  "finished": "2026-12-14T04:26:34",
+  "spent_usd_est": 0.31892000000000004,
+  "usage_by_model": {
+   "claude-sonnet-5-5@claude-p": {
+    "calls": 10,
+    "input_tokens": 289369,
+    "output_tokens": 28187,
+    "seconds": 186.904,
+    "usd_est": 1.1014441,
+    "usd_paid": 0.0,
+    "usd_note": "구독 안에서 돎(실제로 낸 돈 0). usd_est는 claude -p가 공개 가격으로 셈한 추정"
+   },
+   "gpt-6.1-sol": {
+    "calls": 10,
+    "input_tokens": 80375,
+    "output_tokens": 15817,
+    "seconds": 278.5,
+    "usd_est": 0.31892,
+    "usd_paid": null,
+    "usd_note": "추정: 응답의 토큰 수에 공개 가격(llm.PRICE)을 곱한 값"
+   },
+   "gpt-6-luna": {
+    "calls": 10,
+    "input_tokens": 149938,
+    "output_tokens": 0,
+    "seconds": 2.9350000000000005,
+    "usd_est": 0.014993799999999998,
+    "usd_paid": null,
+    "usd_note": "추정: 입력 토큰에 공개 가격을 곱한 값"
+   }
+  }
+ },
+ {
+  "started": "2026-12-14T04:18:39",
+  "argv": [
+   "run",
+   "R26BK01779838",
+   "R26BK01802443",
+   "R26BK01785952",
+   "R26BK01788858",
+   "R26BK01789103",
+   "R26BK01751804",
+   "R26BK01781357",
+   "R26BK01716642",
+   "R26BK01751665",
+   "R26BK01708358",
+   "--backend",
+   "claude",
+   "--toxic-backend",
+   "openai",
+   "--decide",
+   "--max-usd",
+   "1.2",
+   "--out",
+   "data/runs/20261214-final-b"
+  ],
+  "backend": {
+   "kind": "claude",
+   "model": "claude-sonnet-5-5",
+   "base_url": null,
+   "max_usd": null
+  },
+  "toxic_backend": {
+   "kind": "openai",
+   "model": "gpt-6.1-sol"
+  },
+  "decide": true,
+  "notices": {
+   "R26BK01779838": {
+    "seconds": {
+     "docs": 0.004,
+     "units": 0.043,
+     "read": 0.0,
+     "select": 0.006,
+     "judge_qual": 21.504,
+     "judge_toxic": 13.742,
+     "decide": 0.524,
+     "confidence": 0.002
+    },
+    "error": null
+   },
+   "R26BK01802443": {
+    "seconds": {
+     "docs": 0.005,
+     "units": 0.038,
+     "read": 0.0,
+     "select": 0.005,
+     "judge_qual": 11.691,
+     "judge_toxic": 37.181,
+     "decide": 0.211,
+     "confidence": 0.002
+    },
+    "error": null
+   },
+   "R26BK01785952": {
+    "seconds": {
+     "docs": 0.008,
+     "units": 0.112,
+     "read": 0.0,
+     "select": 0.009,
+     "judge_qual": 18.62,
+     "judge_toxic": 28.497,
+     "decide": 0.32,
+     "confidence": 0.001
+    },
+    "error": null
+   },
+   "R26BK01788858": {
+    "seconds": {
+     "docs": 0.002,
+     "units": 1.772,
+     "read": 0.0,
+     "select": 0.006,
+     "judge_qual": 13.125,
+     "judge_toxic": 26.422,
+     "decide": 0.262,
+     "confidence": 0.01
+    },
+    "error": null
+   },
+   "R26BK01789103": {
+    "seconds": {
+     "docs": 0.007,
+     "units": 4.289,
+     "read": 0.0,
+     "select": 0.005,
+     "judge_qual": 18.509,
+     "judge_toxic": 29.114,
+     "decide": 0.302,
+     "confidence": 0.003
+    },
+    "error": null
+   },
+   "R26BK01751804": {
+    "seconds": {
+     "docs": 0.003,
+     "units": 0.034,
+     "read": 0.0,
+     "select": 0.007,
+     "judge_qual": 14.821,
+     "judge_toxic": 14.946,
+     "decide": 0.241,
+     "confidence": 0.002
+    },
+    "error": null
+   },
+   "R26BK01781357": {
+    "seconds": {
+     "docs": 0.005,
+     "units": 0.058,
+     "read": 0.001,
+     "select": 0.007,
+     "judge_qual": 25.818,
+     "judge_toxic": 30.715,
+     "decide": 0.261,
+     "confidence": 0.001
+    },
+    "error": null
+   },
+   "R26BK01716642": {
+    "seconds": {
+     "docs": 0.002,
+     "units": 0.085,
+     "read": 0.0,
+     "select": 0.003,
+     "judge_qual": 15.091,
+     "judge_toxic": 13.821,
+     "decide": 0.249,
+     "confidence": 0.002
+    },
+    "error": null
+   },
+   "R26BK01751665": {
+    "seconds": {
+     "docs": 0.008,
+     "units": 0.035,
+     "read": 0.0,
+     "select": 0.003,
+     "judge_qual": 13.5,
+     "judge_toxic": 12.605,
+     "decide": 0.226,
+     "confidence": 0.001
+    },
+    "error": null
+   },
+   "R26BK01708358": {
+    "seconds": {
+     "docs": 0.006,
+     "units": 0.408,
+     "read": 0.0,
+     "select": 0.008,
+     "judge_qual": 17.254,
+     "judge_toxic": 7.871,
+     "decide": 0.285,
+     "confidence": 0.003
+    },
+    "error": null
+   }
+  },
+  "finished": "2026-12-14T04:25:14",
+  "spent_usd_est": 0.264768,
+  "usage_by_model": {
+   "claude-sonnet-5-5@claude-p": {
+    "calls": 10,
+    "input_tokens": 179018,
+    "output_tokens": 25887,
+    "seconds": 169.919,
+    "usd_est": 0.6132905,
+    "usd_paid": 0.0,
+    "usd_note": "구독 안에서 돎(실제로 낸 돈 0). usd_est는 claude -p가 공개 가격으로 셈한 추정"
+   },
+   "gpt-6.1-sol": {
+    "calls": 10,
+    "input_tokens": 69399,
+    "output_tokens": 12597,
+    "seconds": 214.898,
+    "usd_est": 0.264768,
+    "usd_paid": null,
+    "usd_note": "추정: 응답의 토큰 수에 공개 가격(llm.PRICE)을 곱한 값"
+   },
+   "gpt-6-luna": {
+    "calls": 10,
+    "input_tokens": 82397,
+    "output_tokens": 0,
+    "seconds": 2.8480000000000003,
+    "usd_est": 0.0082397,
+    "usd_paid": null,
+    "usd_note": "추정: 입력 토큰에 공개 가격을 곱한 값"
+   }
+  }
+ },
+ {
+  "started": "2026-12-14T04:18:39",
+  "argv": [
+   "run",
+   "R26BK01728676",
+   "R26BK01813319",
+   "R26BK01768180",
+   "R26BK01776394",
+   "R26BK01765813",
+   "R26BK01740197",
+   "R26BK01776590",
+   "R26BK01774857",
+   "R26BK01716675",
+   "R26BK01784553",
+   "--backend",
+   "claude",
+   "--toxic-backend",
+   "openai",
+   "--decide",
+   "--max-usd",
+   "1.2",
+   "--out",
+   "data/runs/20261214-final-c"
+  ],
+  "backend": {
+   "kind": "claude",
+   "model": "claude-sonnet-5-5",
+   "base_url": null,
+   "max_usd": null
+  },
+  "toxic_backend": {
+   "kind": "openai",
+   "model": "gpt-6.1-sol"
+  },
+  "decide": true,
+  "notices": {
+   "R26BK01728676": {
+    "seconds": null,
+    "error": "RuntimeError: claude -p 실패: None"
+   },
+   "R26BK01813319": {
+    "seconds": {
+     "docs": 0.004,
+     "units": 0.019,
+     "read": 0.0,
+     "select": 0.005,
+     "judge_qual": 12.853,
+     "judge_toxic": 45.25,
+     "decide": 0.242,
+     "confidence": 0.002
+    },
+    "error": null
+   },
+   "R26BK01768180": {
+    "seconds": {
+     "docs": 0.004,
+     "units": 0.022,
+     "read": 0.0,
+     "select": 0.004,
+     "judge_qual": 13.716,
+     "judge_toxic": 11.582,
+     "decide": 0.213,
+     "confidence": 0.001
+    },
+    "error": null
+   },
+   "R26BK01776394": {
+    "seconds": {
+     "docs": 0.041,
+     "units": 4.598,
+     "read": 5.138,
+     "select": 0.024,
+     "judge_qual": 24.996,
+     "judge_toxic": 32.747,
+     "decide": 0.345,
+     "confidence": 0.01
+    },
+    "error": null
+   },
+   "R26BK01765813": {
+    "seconds": {
+     "docs": 0.011,
+     "units": 2.143,
+     "read": 0.001,
+     "select": 0.007,
+     "judge_qual": 21.114,
+     "judge_toxic": 33.059,
+     "decide": 0.273,
+     "confidence": 0.003
+    },
+    "error": null
+   },
+   "R26BK01740197": {
+    "seconds": {
+     "docs": 0.043,
+     "units": 2.448,
+     "read": 2.324,
+     "select": 0.059,
+     "judge_qual": 40.851,
+     "judge_toxic": 62.008,
+     "decide": 0.647,
+     "confidence": 0.028
+    },
+    "error": null
+   },
+   "R26BK01776590": {
+    "seconds": {
+     "docs": 0.002,
+     "units": 0.028,
+     "read": 0.0,
+     "select": 0.006,
+     "judge_qual": 18.446,
+     "judge_toxic": 20.215,
+     "decide": 0.234,
+     "confidence": 0.003
+    },
+    "error": null
+   },
+   "R26BK01774857": {
+    "seconds": {
+     "docs": 0.009,
+     "units": 0.042,
+     "read": 0.0,
+     "select": 0.007,
+     "judge_qual": 15.739,
+     "judge_toxic": 27.146,
+     "decide": 0.254,
+     "confidence": 0.002
+    },
+    "error": null
+   },
+   "R26BK01716675": {
+    "seconds": {
+     "docs": 0.004,
+     "units": 0.023,
+     "read": 0.0,
+     "select": 0.002,
+     "judge_qual": 17.686,
+     "judge_toxic": 16.184,
+     "decide": 0.302,
+     "confidence": 0.002
+    },
+    "error": null
+   },
+   "R26BK01784553": {
+    "seconds": {
+     "docs": 0.005,
+     "units": 0.086,
+     "read": 0.0,
+     "select": 0.007,
+     "judge_qual": 22.346,
+     "judge_toxic": 27.444,
+     "decide": 0.301,
+     "confidence": 0.003
+    },
+    "error": null
+   }
+  },
+  "finished": "2026-12-14T04:27:24",
+  "spent_usd_est": 0.3804,
+  "usage_by_model": {
+   "claude-sonnet-5-5@claude-p": {
+    "calls": 9,
+    "input_tokens": 274644,
+    "output_tokens": 28746,
+    "seconds": 187.73,
+    "usd_est": 0.9626987999999999,
+    "usd_paid": 0.0,
+    "usd_note": "구독 안에서 돎(실제로 낸 돈 0). usd_est는 claude -p가 공개 가격으로 셈한 추정"
+   },
+   "gpt-6.1-sol": {
+    "calls": 9,
+    "input_tokens": 107475,
+    "output_tokens": 16545,
+    "seconds": 275.619,
+    "usd_est": 0.38039999999999996,
+    "usd_paid": null,
+    "usd_note": "추정: 응답의 토큰 수에 공개 가격(llm.PRICE)을 곱한 값"
+   },
+   "gpt-6-luna": {
+    "calls": 9,
+    "input_tokens": 145693,
+    "output_tokens": 0,
+    "seconds": 2.786,
+    "usd_est": 0.014569300000000002,
+    "usd_paid": null,
+    "usd_note": "추정: 입력 토큰에 공개 가격을 곱한 값"
+   }
+  }
+ },
+ {
+  "started": "2026-12-14T04:27:38",
+  "argv": [
+   "run",
+   "R26BK01728676",
+   "--backend",
+   "claude",
+   "--toxic-backend",
+   "openai",
+   "--decide",
+   "--max-usd",
+   "0.3",
+   "--out",
+   "data/runs/20261214-final-d"
+  ],
+  "backend": {
+   "kind": "claude",
+   "model": "claude-sonnet-5-5",
+   "base_url": null,
+   "max_usd": null
+  },
+  "toxic_backend": {
+   "kind": "openai",
+   "model": "gpt-6.1-sol"
+  },
+  "decide": true,
+  "notices": {
+   "R26BK01728676": {
+    "seconds": {
+     "docs": 0.002,
+     "units": 0.433,
+     "read": 0.0,
+     "select": 0.001,
+     "judge_qual": 27.189,
+     "judge_toxic": 2.912,
+     "decide": 0.257,
+     "confidence": 0.001
+    },
+    "error": null
+   }
+  },
+  "finished": "2026-12-14T04:28:08",
+  "spent_usd_est": 0.008678,
+  "usage_by_model": {
+   "claude-sonnet-5-5@claude-p": {
+    "calls": 1,
+    "input_tokens": 41392,
+    "output_tokens": 4633,
+    "seconds": 27.188,
+    "usd_est": 0.0903584,
+    "usd_paid": 0.0,
+    "usd_note": "구독 안에서 돎(실제로 낸 돈 0). usd_est는 claude -p가 공개 가격으로 셈한 추정"
+   },
+   "gpt-6.1-sol": {
+    "calls": 1,
+    "input_tokens": 4189,
+    "output_tokens": 30,
+    "seconds": 2.911,
+    "usd_est": 0.008678,
+    "usd_paid": null,
+    "usd_note": "추정: 응답의 토큰 수에 공개 가격(llm.PRICE)을 곱한 값"
+   },
+   "gpt-6-luna": {
+    "calls": 1,
+    "input_tokens": 2695,
+    "output_tokens": 0,
+    "seconds": 0.255,
+    "usd_est": 0.0002695,
+    "usd_paid": null,
+    "usd_note": "추정: 입력 토큰에 공개 가격을 곱한 값"
+   }
+  }
+ }
+]

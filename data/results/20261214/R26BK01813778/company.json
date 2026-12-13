@@ -1,0 +1,223 @@
+{
+ "bidNtceNo": "R26BK01813778",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "고시·법령·세부기준",
+   "공고문",
+   "규격서",
+   "기타",
+   "서식·양식",
+   "제안요청서·과업지시서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "인증 제품 조달"
+   ],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 2건",
+   "findings": [
+    {
+     "id": "T7-1",
+     "title": "납품기한이 지나치게 짧음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "휴대용 모니터 2,927대를 30일(공휴일·주말 제외) 이내에 전국 지정 장소에 납품해야 한다. 단순 환산하면 하루 약 98대이며, 자산 표시와 납품 장소별 시리얼번호 관리도 요구된다. 재고 확보 업체에 유리한 기한인지는 공급·배송 여건을 사람이 확인해야 한다.",
+     "excerpt": "③ 납품 일자는 계약체결일로부터 30일 이내(공휴일, 주말 제외)로 한다.",
+     "typeCode": "T7",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_2. 자재규격서.hwp",
+       "quote": "③ 납품 일자는 계약체결일로부터 30일 이내(공휴일, 주말 제외)로 한다.",
+       "offset": 20452,
+       "length": 41,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-2",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "미사용 신품 조건에 더해 제조 시점을 6개월 이내로 제한하여 납품 가능한 재고를 좁힐 수 있다. 최신 출시 제품 요구와 같지는 않으며, 기간의 기준 시점과 제한의 필요성 및 실제 경쟁제품 범위를 사람이 확인해야 한다.",
+     "excerpt": "4) 신품(미사용 제품)이며, 제조일로부터 6개월 이내 생산품",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "05_1. 제안요청서.hwp",
+       "quote": "4) 신품(미사용 제품)이며, 제조일로부터 6개월 이내 생산품",
+       "offset": 24403,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "조건부",
+  "llmConfidence": 0.65,
+  "ruleVerdict": "조건부",
+  "ruleWhy": [
+   "인증 제품 조달"
+  ],
+  "conditions": [
+   {
+    "label": "KC 인증과 전자파 적합성 등록을 마친 제품을 조달하고 제안서에 인증서 사본을 첨부한다(입찰서 제출 마감 2026-11-13 11:00까지).",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "05_1. 제안요청서.hwp",
+      "quote": "1) ｢전기용품 및 생활용품 안전관리법｣에 따른 KC 인증을 받은 제품",
+      "offset": 24256,
+      "length": 39,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "05_1. 제안요청서.hwp",
+      "quote": "2) 전자파 적합성 등록을 마친 제품",
+      "offset": 24302,
+      "length": 20,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "05_1. 제안요청서.hwp",
+      "quote": "3. 제품 인증 현황 | - KC 인증, 전자파 적합성, 에너지소비효율 등급 등 인증서 사본 첨부(유효기간이 있는 인증서는 최근 발행한 서류)",
+      "offset": 32873,
+      "length": 79,
+      "quoteExact": true,
+      "quoteCompat": true,
+      "llmQuote": "항목: 3. 제품 인증 현황 | 작성 방법: - KC 인증, 전자파 적합성, 에너지소비효율 등급 등 인증서 사본 첨부(유효기간이 있는 인증서는 최근 발행한 서류)"
+     }
+    ]
+   },
+   {
+    "label": "나라장터(국가종합전자조달시스템) 입찰참가자격 등록을 입찰서 제출 마감 전일 18:00까지 마친다. 기본 요건이다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "06_★입찰공고(최종)_포터블모니터.hwp",
+      "quote": "○ 입찰서 제출기한 전일까지 조달청 국가종합전자조달시스템에 등록된 업체",
+      "offset": 39043,
+      "length": 39,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "부정당업자 제재와 조세포탈 등 결격 사유가 없어야 한다. 기본 요건이다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "06_★입찰공고(최종)_포터블모니터.hwp",
+      "quote": "다.「국가를 당사자로 하는 계약에 관한 법률」 제27조의5제1항 및 같은 법 시행령 제12조제3항에 따라 ‘조세포탈 등을 한 자’로서 유죄판결이 확정된 날로부터 2년이 지나지 아니한 자는 입찰에 참가할 수 없습니다.",
+      "offset": 39225,
+      "length": 120,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동수급과 하도급은 불허한다. 단독으로 입찰해야 한다.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "06_★입찰공고(최종)_포터블모니터.hwp",
+      "quote": "자. 공동수급 불허용 및 하도급 금지하는 사업입니다.",
+      "offset": 43727,
+      "length": 29,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "물품 인증",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "BLOCKED",
+  "reportable": false,
+  "gate_reasons": [
+   "인용 검사 실패",
+   "LLM 확신도 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 65120,
+  "outputTokens": 2957,
+  "costUsdEstimate": 0.0570737,
+  "elapsedMs": 26248
+ }
+}

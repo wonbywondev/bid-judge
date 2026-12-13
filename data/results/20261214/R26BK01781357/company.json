@@ -1,0 +1,515 @@
+{
+ "bidNtceNo": "R26BK01781357",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "3년 이내 단일 계약 5억원 이상의 정보화기기 납품실적이 필요한데 공동수급 허용 문구가 없다. 실적을 이미 가진 소기업만 참가할 수 있다.",
+    "데스크톱컴퓨터 직접생산확인증명서가 필요하다. 마감까지 7일이라 새로 받을 수 없으므로, 이미 가진 소기업만 참가할 수 있다."
+   ],
+   "matches": [
+    {
+     "reason": "3년 이내 단일 계약 5억원 이상의 정보화기기 납품실적이 필요한데 공동수급 허용 문구가 없다. 실적을 이미 가진 소기업만 참가할 수 있다.",
+     "excerpt": "다. 입찰공고일 기준, 3년 이내 단일 계약 기준 교육망조달실적 5억원 이상의 정보화기기 납품실적이 있는 업체(실적증명서 제출)"
+    },
+    {
+     "reason": "데스크톱컴퓨터 직접생산확인증명서가 필요하다. 마감까지 7일이라 새로 받을 수 없으므로, 이미 가진 소기업만 참가할 수 있다.",
+     "excerpt": "나. 중소기업의 경우「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조 및 시행령 제10조에 의한 데스크톱컴퓨터(세부품명번호: 4321150701) 직접생산 확인증명서를 소지한 업체"
+    }
+   ]
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 14건",
+   "findings": [
+    {
+     "id": "T1-1",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "PC A·B·C 타입에 동일하게 등장한다. 특정 회사의 운영체제 제품을 지정하면서 다른 운영체제의 동등성을 허용하는 문구가 없다. '이상'은 해당 제품의 버전·등급 조건으로 보이므로 상표 지정 후보이다.",
+     "excerpt": "구분: 운영체제 | 규 격: Windows 11 Home 이상",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "운영체제 | Windows 11 Home 이상",
+       "offset": 10567,
+       "length": 25,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 운영체제 | 규 격: Windows 11 Home 이상"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T2-2",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC A 타입에서 특정 CPU 모델을 비교 기준으로 제시했으나, 동등 성능을 판단할 벤치마크·점수·시험 방법이 없다.",
+     "excerpt": "구분: 프로세서 | 규 격: 라이젠7 그래니트 9800X3D 이상(또는 이에 동등 이상 성능)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "프로세서 | 라이젠7 그래니트 9800X3D 이상(또는 이에 동등 이상 성능)",
+       "offset": 10600,
+       "length": 43,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 프로세서 | 규 격: 라이젠7 그래니트 9800X3D 이상(또는 이에 동등 이상 성능)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-3",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC A 타입에서 특정 칩셋을 기준으로 동등 이상을 허용하지만, 대체 칩셋의 동등성을 판단할 기능·성능 기준이 없다.",
+     "excerpt": "구분: 칩셋 | 규 격: B850 (또는 이에 동등 이상 성능)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "칩셋 | B850 (또는 이에 동등 이상 성능)",
+       "offset": 10651,
+       "length": 26,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 칩셋 | 규 격: B850 (또는 이에 동등 이상 성능)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-4",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "PC A 타입에서 특정 제조사의 그래픽 제품군·모델을 지정하고 있다. '이상'만 있고 다른 제조사 제품의 동등 성능을 허용하는 문구는 없다.",
+     "excerpt": "구분: 그래픽 | 규 격: RTX 5070 이상",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "그래픽 | RTX 5070 이상",
+       "offset": 10831,
+       "length": 17,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 그래픽 | 규 격: RTX 5070 이상"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T4-5",
+     "title": "한 곳만 가진 인증이나 시험 성적을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC A 타입에서 민간 인증 체계인 80PLUS의 특정 등급 이상을 필수 규격으로 요구한다. 법정 인증 해당 여부와 다른 효율 시험·인증의 대체 허용 여부를 확인할 후보이며, 보유 제품이 하나뿐이라는 뜻은 아니다.",
+     "excerpt": "구분: 전력 | 규 격: 정격 1000W 이상 (80PLUS 브론즈 표준 이상)",
+     "typeCode": "T4",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "전력 | 정격 1000W 이상 (80PLUS 브론즈 표준 이상)",
+       "offset": 10975,
+       "length": 35,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 전력 | 규 격: 정격 1000W 이상 (80PLUS 브론즈 표준 이상)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T7-6",
+     "title": "납품기한이 지나치게 짧음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "PC A·B·C 타입과 모니터 A 타입에 동일하게 등장한다. 납품지시 후 14일이라는 기한이 제시되어 있으나 수량과 사전 준비기간이 없어 촉박한지 판단하기 어렵다. 수량÷14일에 따른 공급·설치 가능성과 재고 보유 업체에 대한 유리함을 사람이 확인할 약한 후보이다.",
+     "excerpt": "4. 납품지시 후 14일 이내에 납품을 완료",
+     "typeCode": "T7",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "4. 납품지시 후 14일 이내에 납품을 완료",
+       "offset": 11203,
+       "length": 24,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T2-7",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC B 타입에서 특정 CPU 모델을 비교 기준으로 제시했으나, 동등 성능을 판단할 벤치마크·점수·시험 방법이 없다.",
+     "excerpt": "구분: 프로세서 | 규 격: 라이젠5 그래니트 9600X 이상(또는 이에 동등 이상 성능)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "프로세서 | 라이젠5 그래니트 9600X 이상(또는 이에 동등 이상 성능)",
+       "offset": 11504,
+       "length": 41,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 프로세서 | 규 격: 라이젠5 그래니트 9600X 이상(또는 이에 동등 이상 성능)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-8",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC B 타입에서 특정 칩셋을 기준으로 동등 이상을 허용하지만, 대체 칩셋의 동등성을 판단할 기능·성능 기준이 없다.",
+     "excerpt": "구분: 칩셋 | 규 격: B650 (또는 이에 동등 이상 성능)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "칩셋 | B650 (또는 이에 동등 이상 성능)",
+       "offset": 11553,
+       "length": 26,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 칩셋 | 규 격: B650 (또는 이에 동등 이상 성능)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T1-9",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "PC B 타입에서 특정 제조사의 그래픽 제품군·모델을 지정하고 있다. '이상'만 있고 다른 제조사 제품의 동등 성능을 허용하는 문구는 없다.",
+     "excerpt": "구분: 그래픽 | 규 격: RTX 5060 이상",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "그래픽 | RTX 5060 이상",
+       "offset": 11733,
+       "length": 17,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 그래픽 | 규 격: RTX 5060 이상"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T4-10",
+     "title": "한 곳만 가진 인증이나 시험 성적을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC B 타입에서 민간 인증 체계인 80PLUS의 특정 등급 이상을 필수 규격으로 요구한다. 법정 인증 해당 여부와 다른 효율 시험·인증의 대체 허용 여부를 확인할 후보이며, 보유 제품이 하나뿐이라는 뜻은 아니다.",
+     "excerpt": "구분: 전력 | 규 격: 정격 800W 이상 (80PLUS 브론즈 표준 이상)",
+     "typeCode": "T4",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "전력 | 정격 800W 이상 (80PLUS 브론즈 표준 이상)",
+       "offset": 11877,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 전력 | 규 격: 정격 800W 이상 (80PLUS 브론즈 표준 이상)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-11",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC C 타입에서 특정 제조사·CPU 모델을 비교 기준으로 제시했으나, 동등 성능을 판단할 벤치마크·점수·시험 방법이 없다.",
+     "excerpt": "구분: 프로세서 | 규 격: Intel Core Ultra 5 250K PLUS(또는 이에 동등 이상 성능)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "프로세서 | Intel Core Ultra 5 250K PLUS(또는 이에 동등 이상 성능)",
+       "offset": 12406,
+       "length": 51,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 프로세서 | 규 격: Intel Core Ultra 5 250K PLUS(또는 이에 동등 이상 성능)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-12",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC C 타입에서 특정 제조사·칩셋을 기준으로 동등 이상을 허용하지만, 대체 칩셋의 동등성을 판단할 기능·성능 기준이 없다.",
+     "excerpt": "구분: 칩셋 | 규 격: Intel B860 (또는 이에 동등 이상 성능)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "칩셋 | Intel B860 (또는 이에 동등 이상 성능)",
+       "offset": 12465,
+       "length": 32,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 칩셋 | 규 격: Intel B860 (또는 이에 동등 이상 성능)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T4-13",
+     "title": "한 곳만 가진 인증이나 시험 성적을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC C 타입에서 민간 인증 체계인 80PLUS의 특정 등급 이상을 필수 규격으로 요구한다. 법정 인증 해당 여부와 다른 효율 시험·인증의 대체 허용 여부를 확인할 후보이며, 보유 제품이 하나뿐이라는 뜻은 아니다.",
+     "excerpt": "구분: 전력 | 규 격: 정격 600W 이상 (80PLUS 브론즈 표준 이상)",
+     "typeCode": "T4",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "전력 | 정격 600W 이상 (80PLUS 브론즈 표준 이상)",
+       "offset": 12807,
+       "length": 34,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 전력 | 규 격: 정격 600W 이상 (80PLUS 브론즈 표준 이상)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T7-14",
+     "title": "납품기한이 지나치게 짧음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "모니터 B 타입의 납품기한이 포함된 원문 한 줄이다. 납품지시 후 14일을 요구하지만 수량이 없어 과도한 기한인지 판단하기 어렵다. 수량÷14일에 따른 공급·설치 가능성을 사람이 확인할 약한 후보이다.",
+     "excerpt": "※ 기타사항 하자보증기간: 검수완료일로부터 1년(무상) A/S를 위한 상주인력 배치 필수 리퍼 및 조립 제품 사용 불가 납품지시 후 14일 이내에 납품을 완료 검수일로부터 1개월내 중요부품 고장으로 인한 문제 발생시 신품으로 교체",
+     "typeCode": "T7",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임 3. 규격서.hwpx",
+       "quote": "※ 기타사항 하자보증기간: 검수완료일로부터 1년(무상) A/S를 위한 상주인력 배치 필수 리퍼 및 조립 제품 사용 불가 납품지시 후 14일 이내에 납품을 완료 검수일로부터 1개월내 중요부품 고장으로 인한 문제 발생시 신품으로 교체",
+       "offset": 13949,
+       "length": 128,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "사람 확인",
+  "llmConfidence": 0.6,
+  "ruleVerdict": "불가",
+  "ruleWhy": [
+   "실적",
+   "직생(7일)",
+   "인증 제품 조달"
+  ],
+  "conditions": [
+   {
+    "label": "공고 문서의 공고일(2026. 10. 21.)과 API 공고일시(2026-10-20)가 서로 다르다.",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고서.hwp",
+      "quote": "위와 같이 공고함 2026. 10. 21. 청강문화산업대학교 산학협력단장",
+      "offset": 5681,
+      "length": 44,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "3년 이내 단일 계약 5억원 이상의 정보화기기 납품실적이 필요한데 공동수급 허용 문구가 없다. 실적을 이미 가진 소기업만 참가할 수 있다.",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고서.hwp",
+      "quote": "다. 입찰공고일 기준, 3년 이내 단일 계약 기준 교육망조달실적 5억원 이상의 정보화기기 납품실적이 있는 업체(실적증명서 제출)",
+      "offset": 1126,
+      "length": 71,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "데스크톱컴퓨터 직접생산확인증명서가 필요하다. 마감까지 7일이라 새로 받을 수 없으므로, 이미 가진 소기업만 참가할 수 있다.",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고서.hwp",
+      "quote": "나. 중소기업의 경우「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조 및 시행령 제10조에 의한 데스크톱컴퓨터(세부품명번호: 4321150701) 직접생산 확인증명서를 소지한 업체",
+      "offset": 1013,
+      "length": 107,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "납품 물품은 KC 안전인증과 환경표지인증 조건을 갖춰야 한다. 참가자격이 아니라 납품 조건이다.",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "03_붙임 3. 규격서.hwpx",
+      "quote": "인증 | KC 안전인증, 환경표지인증(또는 녹색기술제품 등)",
+      "offset": 11071,
+      "length": 33,
+      "quoteExact": true,
+      "quoteCompat": true,
+      "llmQuote": "구분: 인증 | 규 격: KC 안전인증, 환경표지인증(또는 녹색기술제품 등)"
+     }
+    ]
+   },
+   {
+    "label": "기본 요건: 나라장터 경쟁입찰참가자격 등록, 부정당업자 제재·조세포탈 등 결격 없음, 중소기업확인서 유효",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_붙임 1. 입찰공고서.hwp",
+      "quote": "가. 「국가를 당사자로 하는 계약에 관한 법률 시행령」제12조 및 같은 법「시행규칙」제14조에 의한 경쟁입찰 참가 자격을 갖춘 업체",
+      "offset": 934,
+      "length": 73,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_붙임 1. 입찰공고서.hwp",
+      "quote": "자. 중소기업확인서 및 직접생산확인 증명서(중소기업에 한함) 1부",
+      "offset": 1848,
+      "length": 36,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "물품 인증",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "PROVISIONAL",
+  "reportable": true,
+  "gate_reasons": [
+   "LLM 판정과 코드 판정이 다름",
+   "규칙이 사람 확인을 냄",
+   "LLM 확신도 낮음",
+   "판정 모델 확신 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 24733,
+  "outputTokens": 5753,
+  "costUsdEstimate": 0.07615209999999999,
+  "elapsedMs": 56866
+ }
+}

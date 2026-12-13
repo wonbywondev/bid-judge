@@ -1,0 +1,220 @@
+{
+ "bidNtceNo": "R26BK01751665",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "서식·양식"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "기타자격(처리 기간 모름)"
+   ],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 4건",
+   "findings": [
+    {
+     "id": "T1-1",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 제조사와 프로세서 모델을 지정하고 있으며, 같은 절에 동등 제품이나 다른 제조사 제품을 허용하는 문구가 없다.",
+     "excerpt": "- 프로세서: AMD Ryzen V1500B (4코어, 2.2GHz)",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_[붙임] 입찰사양서.hwp",
+       "quote": "- 프로세서: AMD Ryzen V1500B (4코어, 2.2GHz)",
+       "offset": 595,
+       "length": 38,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-2",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 소프트웨어 제품명을 지정하고 있으며, 같은 절에 동등 소프트웨어를 허용하는 문구가 없다.",
+     "excerpt": "- 전용 소프트웨어: 파일 보안 소프트웨어 및 RescuePRO Deluxe",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_[붙임] 입찰사양서.hwp",
+       "quote": "- 전용 소프트웨어: 파일 보안 소프트웨어 및 RescuePRO Deluxe",
+       "offset": 1074,
+       "length": 42,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T3-3",
+     "title": "한 제조사의 고유 기술이나 기능 이름을 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "특정 상용 소프트웨어인 RescuePRO Deluxe를 필수 사양으로 요구한다. 일반적인 데이터 복구 소프트웨어나 동등 기능으로 대체할 수 있다는 문구가 없어 제품 선택을 제한할 가능성이 있다.",
+     "excerpt": "- 전용 소프트웨어: 파일 보안 소프트웨어 및 RescuePRO Deluxe",
+     "typeCode": "T3",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_[붙임] 입찰사양서.hwp",
+       "quote": "- 전용 소프트웨어: 파일 보안 소프트웨어 및 RescuePRO Deluxe",
+       "offset": 1074,
+       "length": 42,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T7-4",
+     "title": "납품기한이 지나치게 짧음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "NAS 2식, 외장 SSD 50식, USB 10식 등 총 62식을 계약일부터 14일 안에 납품하도록 요구한다. 단순 환산하면 하루 약 4.4식이며, NAS의 디스크·메모리 구성과 조달 소요기간에 따라 재고 보유 업체에 유리할 가능성이 있다. 실제 공급 가능 기간은 사람 확인이 필요하다.",
+     "excerpt": "○ 납품기한: 계약일로부터 2주",
+     "typeCode": "T7",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_[붙임] 입찰사양서.hwp",
+       "quote": "○ 납품기한: 계약일로부터 2주",
+       "offset": 1221,
+       "length": 17,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "조건부",
+  "llmConfidence": 0.75,
+  "ruleVerdict": "사람 확인",
+  "ruleWhy": [
+   "기타자격(처리 기간 모름)"
+  ],
+  "conditions": [
+   {
+    "label": "2026-10-07(수) 09:30 입찰설명회에 참석(사업자등록증, 재직증명서, 신분증 지참)",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "02_[붙임] 입찰공고서.hwp",
+      "quote": "o 입찰설명회에 참석한 경우에 한함.(참석업체 사업자등록증 및 참석자의 재직증명서․신분증 지참)",
+      "offset": 2023,
+      "length": 53,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록(조달청 경쟁입찰 참가등록증 제출)과 시행령 제12조 및 시행규칙 제14조 자격 구비, 2026-10-13 15:00까지 입찰참가 등록",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "02_[붙임] 입찰공고서.hwp",
+      "quote": "o 국가를 당사자로 하는 계약에 관한 법률 시행령 제12조 및 동시행 규칙 제14조의 자격을 구비한    업체로 입찰참가 등록을 필하여야 함.(조달청 경쟁입찰 참가등록증 제출)",
+      "offset": 1921,
+      "length": 98,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "PROVISIONAL",
+  "reportable": true,
+  "gate_reasons": [
+   "LLM 판정과 코드 판정이 다름",
+   "규칙이 사람 확인을 냄",
+   "LLM 확신도 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 15442,
+  "outputTokens": 2333,
+  "costUsdEstimate": 0.037029400000000004,
+  "elapsedMs": 26378
+ }
+}

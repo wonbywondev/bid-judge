@@ -1,0 +1,322 @@
+[
+ {
+  "id": "u0037",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/1. [입찰공고서] AI 교육용 워크스테이션.pdf",
+  "kind": "표행",
+  "path": [
+   "4. 입찰참가 신청(서류안내)",
+   "나. 입찰참가서류(제안서포함) 제출기간 및 장소 (현장접수만 가능, 우편/이메일접수 불가)",
+   "- 제출서류 (입찰 참가 방문시 인감도장 또는 사용인감도장 필히 지참 바람)"
+  ],
+  "text": "구 분: 입찰등록\n서 류 | 내 용: 1. 입찰참가신청서【서식1】\n2. 청렴이행각서【서식2】\n3. 서약서【서식3】\n4. 제조사공급확인서【서식4】\n5. A/S기술확약서【서식5】(제조사 양식도 가능)\n6. 인감증명서(3개월 이내 발급) 및 사용인감계【서식6】\n7. 법인등기부등본(3개월 이내 발급, 유효사항 만)\n8. 국세·지방세 완납증명서(1개월 이내 발급)\n9. 4대보험 완납증명서\n10. 위임장, 재직증명서【서식7】\n11. 입찰이행보증보험증권(입찰금액의5/100이상)\n12. 경쟁입찰참가자격등록증\n13. 사업자등록증 사본(원본대조필)\n14. 기업신용평가등급표 | 비 고: 1부\n1부\n1부\n1부\n1부\n각1부\n1부\n각1부\n1부\n각1부\n1부\n1부\n1부\n1부",
+  "raw": [
+   "입찰등록",
+   "서 류",
+   "1. 입찰참가신청서【서식1】",
+   "2. 청렴이행각서【서식2】",
+   "3. 서약서【서식3】",
+   "4. 제조사공급확인서【서식4】",
+   "5. A/S기술확약서【서식5】(제조사 양식도 가능)",
+   "6. 인감증명서(3개월 이내 발급) 및 사용인감계【서식6】",
+   "7. 법인등기부등본(3개월 이내 발급, 유효사항 만)",
+   "8. 국세·지방세 완납증명서(1개월 이내 발급)",
+   "9. 4대보험 완납증명서",
+   "10. 위임장, 재직증명서【서식7】",
+   "11. 입찰이행보증보험증권(입찰금액의5/100이상)",
+   "12. 경쟁입찰참가자격등록증",
+   "13. 사업자등록증 사본(원본대조필)",
+   "14. 기업신용평가등급표",
+   "1부",
+   "1부",
+   "1부",
+   "1부",
+   "1부",
+   "각1부",
+   "1부",
+   "각1부",
+   "1부",
+   "각1부",
+   "1부",
+   "1부",
+   "1부",
+   "1부"
+  ]
+ },
+ {
+  "id": "u0078",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "표행",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "2.  장비의 규격 (1대당 규격)"
+  ],
+  "text": "품목: CPU | 품명: 12 core, 24 thread, Max 4.1GHz, Base 2.4GHz 이상 규격 | 수량: 1",
+  "raw": [
+   "CPU",
+   "12 core, 24 thread, Max 4.1GHz, Base 2.4GHz 이상 규격",
+   "1"
+  ]
+ },
+ {
+  "id": "u0080",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "표행",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "2.  장비의 규격 (1대당 규격)"
+  ],
+  "text": "품목: GPU | 품명: 21,760 CUDA core, 680 Tensor core, 170 RT Core, 1,792GB/s Memory\nBandwidth 이상 규격 | 수량: 2",
+  "raw": [
+   "GPU",
+   "21,760 CUDA core, 680 Tensor core, 170 RT Core, 1,792GB/s Memory",
+   "Bandwidth 이상 규격",
+   "2"
+  ]
+ },
+ {
+  "id": "u0082",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "2.  장비의 규격 (1대당 규격)"
+  ],
+  "text": "- System의 냉각 방식은 수냉 쿨링 방식이여야 한다.",
+  "raw": [
+   "- System의 냉각 방식은 수냉 쿨링 방식이여야 한다."
+  ]
+ },
+ {
+  "id": "u0083",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "2.  장비의 규격 (1대당 규격)"
+  ],
+  "text": "- Deep-learning Full load 운전 시 냉방시설이 없는 내부에서도 Nvidia-Smi로 측정하였을 때 각 각의GPU 온도가 섭씨 60℃ 미만으로 7일 이상 유지되어야 하며 40dB 이하(FAN RPM 2000 이하 로 구동)의 소음으로 구동되어야 한다.",
+  "raw": [
+   "- Deep-learning Full load 운전 시 냉방시설이 없는 내부에서도 Nvidia-Smi로 측정하였을 때 각 각의GPU 온도가 섭씨 60℃ 미만으로 7일 이상 유지되어야 하며 40dB 이하(FAN RPM 2000 이하 로 구동)의 소음으로 구동되어야 한다."
+  ]
+ },
+ {
+  "id": "u0093",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- 구축개요"
+  ],
+  "text": "∙ OpenHPC 2.x building and slurm job Scheduler, docker for Slurm, OpenMPI. RUN AI, NVIDIA DCGM, ALTAIR 설치",
+  "raw": [
+   "∙ OpenHPC 2.x building and slurm job Scheduler, docker for Slurm, OpenMPI. RUN AI, NVIDIA DCGM, ALTAIR 설치"
+  ]
+ },
+ {
+  "id": "u0094",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- 구축개요"
+  ],
+  "text": "∙ Linux(Ubnutu Ver). HPC GPU Deep learning Cluster Server System 신규 구축으로 추후 System 확장을 고려한 안정적인 System Update 기반 O/S 및 S/W 구축 필요.",
+  "raw": [
+   "∙ Linux(Ubnutu Ver). HPC GPU Deep learning Cluster Server System 신규 구축으로 추후 System 확장을 고려한 안정적인 System Update 기반 O/S 및 S/W 구축 필요."
+  ]
+ },
+ {
+  "id": "u0097",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- Implementation"
+  ],
+  "text": "∙ OS : Ubuntu Install",
+  "raw": [
+   "∙ OS : Ubuntu Install"
+  ]
+ },
+ {
+  "id": "u0098",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- Implementation"
+  ],
+  "text": "∙ Deep learning Library : Tensorflow, Pytorch, Keras",
+  "raw": [
+   "∙ Deep learning Library : Tensorflow, Pytorch, Keras"
+  ]
+ },
+ {
+  "id": "u0099",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- Implementation"
+  ],
+  "text": "∙ Cuda : All Cuda capable on GPU",
+  "raw": [
+   "∙ Cuda : All Cuda capable on GPU"
+  ]
+ },
+ {
+  "id": "u0100",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- Implementation"
+  ],
+  "text": "∙ Cuda development Tools : NVCC",
+  "raw": [
+   "∙ Cuda development Tools : NVCC"
+  ]
+ },
+ {
+  "id": "u0101",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- Implementation"
+  ],
+  "text": "∙ IO lib: cuDNN for GPU acceleration",
+  "raw": [
+   "∙ IO lib: cuDNN for GPU acceleration"
+  ]
+ },
+ {
+  "id": "u0103",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- Implementation"
+  ],
+  "text": "∙ Environment Modules, Anaconda, Docker",
+  "raw": [
+   "∙ Environment Modules, Anaconda, Docker"
+  ]
+ },
+ {
+  "id": "u0105",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- Implementation"
+  ],
+  "text": "∙ Slurm, OpenStack or k8s, jupyter notebook, jupyter hub",
+  "raw": [
+   "∙ Slurm, OpenStack or k8s, jupyter notebook, jupyter hub"
+  ]
+ },
+ {
+  "id": "u0115",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- 시스템 교육"
+  ],
+  "text": "∙ Ubuntu 계정 관리, 시스템 자원 확인, 네트워크 설정",
+  "raw": [
+   "∙ Ubuntu 계정 관리, 시스템 자원 확인, 네트워크 설정"
+  ]
+ },
+ {
+  "id": "u0116",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- 시스템 교육"
+  ],
+  "text": "∙ Ubuntu 방화벽(UFW) 운용",
+  "raw": [
+   "∙ Ubuntu 방화벽(UFW) 운용"
+  ]
+ },
+ {
+  "id": "u0118",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- 시스템 교육"
+  ],
+  "text": "∙ Docker architecture, image, container, repository 생성 및 관리",
+  "raw": [
+   "∙ Docker architecture, image, container, repository 생성 및 관리"
+  ]
+ },
+ {
+  "id": "u0119",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- 시스템 교육"
+  ],
+  "text": "∙ Docker Machine, Docker Compose 등 구성 및 사용방법",
+  "raw": [
+   "∙ Docker Machine, Docker Compose 등 구성 및 사용방법"
+  ]
+ },
+ {
+  "id": "u0120",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅲ. 성능 및 규격(Performance and Specification)",
+   "3.  장비의 환경",
+   "- 시스템 교육"
+  ],
+  "text": "∙ CUDA Manual 제공 및 교육, Sample Test 시행",
+  "raw": [
+   "∙ CUDA Manual 제공 및 교육, Sample Test 시행"
+  ]
+ },
+ {
+  "id": "u0123",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅳ. 기타 조건(Remarks)"
+  ],
+  "text": "1. 원활한 장비의 운영 및 기술 지원이 가능하도록 업체는 서버 및 Deep learning Cluster System 분야의 솔루션 구축 경험이 있는 업체로 이를 증빙할 수 있는 자료를 제출한다.",
+  "raw": [
+   "1. 원활한 장비의 운영 및 기술 지원이 가능하도록 업체는 서버 및 Deep learning Cluster System 분야의 솔루션 구축 경험이 있는 업체로 이를 증빙할 수 있는 자료를 제출한다."
+  ]
+ },
+ {
+  "id": "u0128",
+  "file": "01_[(기관) 입찰공고] AI 교육용 워크스테이션.zip/2. [규격서] AI 교육용 워크스테이션.pdf",
+  "kind": "제목",
+  "path": [
+   "Ⅳ. 기타 조건(Remarks)"
+  ],
+  "text": "6. 납품기한 계약 후 30일 이내 납품",
+  "raw": [
+   "6. 납품기한 계약 후 30일 이내 납품"
+  ]
+ }
+]

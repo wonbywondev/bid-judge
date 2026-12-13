@@ -1,0 +1,196 @@
+{
+ "bidNtceNo": "R26BK01708358",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "직접생산확인증명서를 이미 보유한 소기업만 참가 가능(등록 마감까지 5일, 신규 취득 불가)"
+   ],
+   "matches": [
+    {
+     "reason": "직접생산확인증명서를 이미 보유한 소기업만 참가 가능(등록 마감까지 5일, 신규 취득 불가)",
+     "excerpt": "다. 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조에 따른 직접생산여부를 확인할 수 있는 증명서류(직접생산확인증명서) 및 정품 공급증명서를 제출할 수 있는 자"
+    },
+    {
+     "reason": "직접생산확인증명서를 이미 보유한 소기업만 참가 가능(등록 마감까지 5일, 신규 취득 불가)",
+     "excerpt": "* 입찰참가자격의 판단기준일은 입찰참가자격등록 마감일(기준일이 정해져 있는 경우에는 해당일)이며 마감일(일시가 정해져 있는 경우에는 해당 일시)까지 참가자격을 갖추지 않은 경우 무효입찰임을 알려드리오니 주의하시기 바랍니다."
+    }
+   ]
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 1건",
+   "findings": [
+    {
+     "id": "T7-1",
+     "title": "납품기한이 지나치게 짧음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "DDR5 32GB·6400MHz·ECC Reg. 메모리 11개를 계약 후 7일 이내에 납품하고 기존 서버에 설치해야 한다. 수량÷기간은 약 1.57개/일이며, 해당 사양의 재고·조달기간에 따라 재고 보유 업체에 유리할 가능성이 있다. 다만 소량의 메모리 구매여서 통상 납품이 가능한 기간인지 사람 확인이 필요하다.",
+     "excerpt": "1. 납품기한: 계약 체결일로부터 1주이내",
+     "typeCode": "T7",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "04_03_PA202601751_구매규격서.pdf",
+       "quote": "1. 납품기한: 계약 체결일로부터 1주이내",
+       "offset": 21800,
+       "length": 23,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "불가",
+  "llmConfidence": 0.8,
+  "ruleVerdict": "불가",
+  "ruleWhy": [
+   "직생(5일)"
+  ],
+  "conditions": [
+   {
+    "label": "직접생산확인증명서를 이미 보유한 소기업만 참가 가능(등록 마감까지 5일, 신규 취득 불가)",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(메모리모듈카드_PA202601751).hwp.hwp",
+      "quote": "다. 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제9조에 따른 직접생산여부를 확인할 수 있는 증명서류(직접생산확인증명서) 및 정품 공급증명서를 제출할 수 있는 자",
+      "offset": 4015,
+      "length": 94,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_01_입찰공고문(메모리모듈카드_PA202601751).hwp.hwp",
+      "quote": "* 입찰참가자격의 판단기준일은 입찰참가자격등록 마감일(기준일이 정해져 있는 경우에는 해당일)이며 마감일(일시가 정해져 있는 경우에는 해당 일시)까지 참가자격을 갖추지 않은 경우 무효입찰임을 알려드리오니 주의하시기 바랍니다.",
+      "offset": 10921,
+      "length": 124,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "정품 공급증명서 제출",
+    "kind": "조건부",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(메모리모듈카드_PA202601751).hwp.hwp",
+      "quote": "직접생산확인증명서) 및 정품 공급증명서를 제출할 수 있는 자",
+      "offset": 4076,
+      "length": 33,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "유효한 중소기업(소기업) 확인서 (소기업·소상공인 간 우선조달)",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(메모리모듈카드_PA202601751).hwp.hwp",
+      "quote": "‘소기업 또는 소상공인’ 간 우선조달계약 대상이며",
+      "offset": 9621,
+      "length": 27,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록 및 부정당업자 제재·조세포탈 결격 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_01_입찰공고문(메모리모듈카드_PA202601751).hwp.hwp",
+      "quote": "경쟁입찰참가자격등록증 소지자로서 우리 대학에서 제시한 규격과 사양에 따라 납품이 가능한 업체",
+      "offset": 3796,
+      "length": 51,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "소기업·소상공인",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "없음",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "PROVISIONAL",
+  "reportable": true,
+  "gate_reasons": [
+   "판정 모델 확신 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 51093,
+  "outputTokens": 2965,
+  "costUsdEstimate": 0.0577784,
+  "elapsedMs": 25835
+ }
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "id": "u0099",
+  "file": "03_내자 2026-148-02 AI 연산용 NPU 가속기 카드- 용도설명서 및 상세규격서.hwp",
+  "kind": "표행",
+  "path": [],
+  "text": "2. 규격(성능 및 사양)\nAI 모델의 학습 및 추론 연산 가속을 위한 NPU 가속기로, BF16 256 TFLOPS, FP8 512 TFLOPS, INT8 512 TOPS 이상의 고성능 AI 연산 성능 제공\n고속 메모리와 최대 1.5TB/s 메모리 대역폭, 256MB On-Chip SRAM을 적용하여 대규모 인공지능 모델 및 데이터의 고속 연산 지원\nPCIe Gen5 x16 인터페이스를 지원하여 AI 연산 서버에 장착하여 활용할 수 있으며, Multi-Instance, 가상화 및 SR-IOV 기능을 통한 효율적인 연산 자원 활용 지원\nECC Memory 및 Secure Boot with Root of Trust 기능을 지원하여 안정적이고 신뢰성 있는 AI 연구·개발 환경 구축 가능\n3. 용도설명\n생성형 AI, 거대언어모델(LLM), Vision AI 등 대규모 인공지능 모델의 학습 및 추론 연산을 가속하기 위한 연구용 NPU 연산 자원으로 활용\n기존 범용 프로세서 대비 AI 연산에 특화된 NPU를 활용하여 행렬·텐서 기반 연산이 많은 인공지능 모델의 고속 처리 및 성능 검증 환경 구축\n다양한 AI 모델을 NPU 환경에서 구동하여 모델 최적화, 추론 성능 평가 및 NPU 기반 AI 소프트웨어·응용기술 개발을 위한 연구 인프라로 활용\nMulti-Instance 및 가상화 기능을 활용하여 다수 연구자가 연산 자원을 효율적으로 분할·활용할 수 있는 공동 AI 연구·개발 환경 구축\n4. 기타 참고사항\nNPU 기반 AI 연산 환경을 구축함으로써 기존 GPU 중심의 연구환경을 확대하고, 다양한 AI 가속기 기반의 이기종 연산 연구 환경 확보\n생성형 AI 및 대규모 AI 모델에 대한 학습·추론 성능을 검증하고, NPU에 적합한 모델 및 소프트웨어 최적화 기술 개발에 활용\n가상화 및 Multi-Instance 기능을 활용한 효율적인 자원 배분을 통해 다수 연구 및 연구자의 AI 연산 자원 공동 활용 가능",
+  "raw": [
+   "2. 규격(성능 및 사양)",
+   "AI 모델의 학습 및 추론 연산 가속을 위한 NPU 가속기로, BF16 256 TFLOPS, FP8 512 TFLOPS, INT8 512 TOPS 이상의 고성능 AI 연산 성능 제공",
+   "고속 메모리와 최대 1.5TB/s 메모리 대역폭, 256MB On-Chip SRAM을 적용하여 대규모 인공지능 모델 및 데이터의 고속 연산 지원",
+   "PCIe Gen5 x16 인터페이스를 지원하여 AI 연산 서버에 장착하여 활용할 수 있으며, Multi-Instance, 가상화 및 SR-IOV 기능을 통한 효율적인 연산 자원 활용 지원",
+   "ECC Memory 및 Secure Boot with Root of Trust 기능을 지원하여 안정적이고 신뢰성 있는 AI 연구·개발 환경 구축 가능",
+   "3. 용도설명",
+   "생성형 AI, 거대언어모델(LLM), Vision AI 등 대규모 인공지능 모델의 학습 및 추론 연산을 가속하기 위한 연구용 NPU 연산 자원으로 활용",
+   "기존 범용 프로세서 대비 AI 연산에 특화된 NPU를 활용하여 행렬·텐서 기반 연산이 많은 인공지능 모델의 고속 처리 및 성능 검증 환경 구축",
+   "다양한 AI 모델을 NPU 환경에서 구동하여 모델 최적화, 추론 성능 평가 및 NPU 기반 AI 소프트웨어·응용기술 개발을 위한 연구 인프라로 활용",
+   "Multi-Instance 및 가상화 기능을 활용하여 다수 연구자가 연산 자원을 효율적으로 분할·활용할 수 있는 공동 AI 연구·개발 환경 구축",
+   "4. 기타 참고사항",
+   "NPU 기반 AI 연산 환경을 구축함으로써 기존 GPU 중심의 연구환경을 확대하고, 다양한 AI 가속기 기반의 이기종 연산 연구 환경 확보",
+   "생성형 AI 및 대규모 AI 모델에 대한 학습·추론 성능을 검증하고, NPU에 적합한 모델 및 소프트웨어 최적화 기술 개발에 활용",
+   "가상화 및 Multi-Instance 기능을 활용한 효율적인 자원 배분을 통해 다수 연구 및 연구자의 AI 연산 자원 공동 활용 가능"
+  ]
+ },
+ {
+  "id": "u0105",
+  "file": "03_내자 2026-148-02 AI 연산용 NPU 가속기 카드- 용도설명서 및 상세규격서.hwp",
+  "kind": "표행",
+  "path": [],
+  "text": "구 분: 2. Specification :\n ① Main System | 상 세 명 세: Architecture: AI 학습·추론 연산을 지원하는 NPU 기반 AI 가속기 아키텍처\nProcess Node: 5nm급 이하 첨단 반도체 공정\nFrequency: 1.0 GHz 이상\nBF16 Performance: 256 TFLOPS 이상\nFP8 Performance:\t512 TFLOPS 이상\nINT8 Performance: 512 TOPS 이상\nINT4 Performance: 1,024 TOPS 이상\nMemory Bandwidth: 1.5 TB/s 이상\nMemory Capacity:\t 48 GB 이상 고대역폭 메모리\nOn-Chip Memory:\t 256 MB 이상 On-Chip SRAM\nInterconnect Interface: PCIe Gen5 x16 이상\nThermal Solution\tPassive: Cooling 방식 지원\nThermal Design Power: 180W급 이하\nPower Connector:\t고성능 PCIe 가속기용 보조전원 인터페이스 지원\nForm Factor: PCIe Dual-Slot, Full-Height 규격 이하\nMulti-Instance: 최대 8개 이상의 논리적 인스턴스 분할 지원\nVirtualization: 가상화 기능 지원\nSR-IOV:\tSR-IOV 지원\nECC Memory:ECC Memory 지원\nSecurity:\tHardware Root of Trust 기반 Secure Boot 기능 지원",
+  "raw": [
+   "2. Specification :",
+   " ① Main System",
+   "Architecture: AI 학습·추론 연산을 지원하는 NPU 기반 AI 가속기 아키텍처",
+   "Process Node: 5nm급 이하 첨단 반도체 공정",
+   "Frequency: 1.0 GHz 이상",
+   "BF16 Performance: 256 TFLOPS 이상",
+   "FP8 Performance:\t512 TFLOPS 이상",
+   "INT8 Performance: 512 TOPS 이상",
+   "INT4 Performance: 1,024 TOPS 이상",
+   "Memory Bandwidth: 1.5 TB/s 이상",
+   "Memory Capacity:\t 48 GB 이상 고대역폭 메모리",
+   "On-Chip Memory:\t 256 MB 이상 On-Chip SRAM",
+   "Interconnect Interface: PCIe Gen5 x16 이상",
+   "Thermal Solution\tPassive: Cooling 방식 지원",
+   "Thermal Design Power: 180W급 이하",
+   "Power Connector:\t고성능 PCIe 가속기용 보조전원 인터페이스 지원",
+   "Form Factor: PCIe Dual-Slot, Full-Height 규격 이하",
+   "Multi-Instance: 최대 8개 이상의 논리적 인스턴스 분할 지원",
+   "Virtualization: 가상화 기능 지원",
+   "SR-IOV:\tSR-IOV 지원",
+   "ECC Memory:ECC Memory 지원",
+   "Security:\tHardware Root of Trust 기반 Secure Boot 기능 지원"
+  ]
+ }
+]

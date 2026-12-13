@@ -1,0 +1,658 @@
+{
+ "bidNtceNo": "R26BK01813319",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 22건",
+   "findings": [
+    {
+     "id": "T1-1",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 제조사와 모델을 지정하면서 해당 문장이나 절에 동등 제품 허용 문구가 없다. 별도의 단종 시 대체 조항은 일반적인 대체 제품 허용과 구별된다.",
+     "excerpt": "품명: 모니터1 | 규격 및 사양: 모델명 : LG 울트라기어 27GS60QC | 수량(EA): 21 | 납품위치: 예체능관 403호",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "모니터1 | 모델명 : LG 울트라기어 27GS60QC | 21 | 예체능관 403호",
+       "offset": 943,
+       "length": 47,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "품명: 모니터1 | 규격 및 사양: 모델명 : LG 울트라기어 27GS60QC | 수량(EA): 21 | 납품위치: 예체능관 403호"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-2",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 제조사와 모델을 지정하면서 해당 문장이나 절에 동등 제품 허용 문구가 없다.",
+     "excerpt": "품명: 모니터2 | 규격 및 사양: 모델명 : Dell 27 Plus 4K USB-C, S2725qc | 수량(EA): 5 | 납품위치: 공학관 805호",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "모니터2 | 모델명 : Dell 27 Plus 4K USB-C, S2725qc | 5 | 공학관 805호",
+       "offset": 995,
+       "length": 58,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "품명: 모니터2 | 규격 및 사양: 모델명 : Dell 27 Plus 4K USB-C, S2725qc | 수량(EA): 5 | 납품위치: 공학관 805호"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-3",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 제조사의 제품군을 지정하면서 해당 문장이나 절에 동등 제품 허용 문구가 없다.",
+     "excerpt": "품명: 메인TV | 규격 및 사양: 모델명 : LG QNED TV 247cm | 수량(EA): 1 | 납품위치: 예체능관 403호",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "메인TV | 모델명 : LG QNED TV 247cm | 1 | 예체능관 403호",
+       "offset": 1058,
+       "length": 45,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "품명: 메인TV | 규격 및 사양: 모델명 : LG QNED TV 247cm | 수량(EA): 1 | 납품위치: 예체능관 403호"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-4",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 제조사와 제품을 지정하면서 해당 문장이나 절에 동등 제품 허용 문구가 없다.",
+     "excerpt": "품명: 보조TV | 규격 및 사양: 모델명 : LG 스탠바이미 2 | 수량(EA): 1 | 납품위치: 예체능관 403호",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "보조TV | 모델명 : LG 스탠바이미 2 | 1 | 예체능관 403호",
+       "offset": 1108,
+       "length": 39,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "품명: 보조TV | 규격 및 사양: 모델명 : LG 스탠바이미 2 | 수량(EA): 1 | 납품위치: 예체능관 403호"
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T1-5",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "특정 상표의 운영체제 설치를 의무화하고 해당 절에 대체 허용 문구가 없다. 기존 소프트웨어와의 호환성 등 지정 필요성은 별도 확인이 필요하다.",
+     "excerpt": "5. 지정장소에 납품 및 설치(본체 1개 당 모니터 1대)를 하여야 하며, 정상작동을 위해 윈도우 OS를 설치하여야 함",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "5. 지정장소에 납품 및 설치(본체 1개 당 모니터 1대)를 하여야 하며, 정상작동을 위해 윈도우 OS를 설치하여야 함",
+       "offset": 3615,
+       "length": 66,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    },
+    {
+     "id": "T2-6",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC 1 절 제목에서 동일 사양 이상을 허용하지만, 비교 기준은 특정 CPU 모델이며 동등 성능을 판정할 수치나 시험 방법이 없다.",
+     "excerpt": "구 분: CPU(프로세서) | 기준사양: AMD 라이젠7-5세대 7800X3D(라파엘)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "CPU(프로세서) | AMD 라이젠7-5세대 7800X3D(라파엘)",
+       "offset": 3841,
+       "length": 37,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: CPU(프로세서) | 기준사양: AMD 라이젠7-5세대 7800X3D(라파엘)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-7",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC 1의 동일 사양 이상 허용에도 불구하고 특정 쿨러 모델만 제시하며 냉각 성능 등 대체 제품 비교 기준이 없다.",
+     "excerpt": "구 분: COOLER(쿨러) | 기준사양: DEEPCOOL AG620 DIGITAL",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "COOLER(쿨러) | DEEPCOOL AG620 DIGITAL",
+       "offset": 3883,
+       "length": 35,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: COOLER(쿨러) | 기준사양: DEEPCOOL AG620 DIGITAL"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-8",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC 1의 동일 사양 이상 허용에도 불구하고 특정 제조사·모델·유통사 표기를 기준으로 삼고, 대체 메인보드의 필수 기능이나 비교 방법을 제시하지 않는다.",
+     "excerpt": "구 분: MainBoard(메인보드) | 기준사양: ASUS TUF Gaming B850M-PLUS 인텍앤컴퍼니",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "MainBoard(메인보드) | ASUS TUF Gaming B850M-PLUS 인텍앤컴퍼니",
+       "offset": 3923,
+       "length": 51,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: MainBoard(메인보드) | 기준사양: ASUS TUF Gaming B850M-PLUS 인텍앤컴퍼니"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-9",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하면서 특정 제조사를 기준으로 제시한다. 다만 메모리 규격·속도·용량이 함께 적혀 있어 타사 제품의 동등성 판단이 가능할 수 있으므로 약한 후보이다.",
+     "excerpt": "구 분: Memory | 기준사양: 삼성전자 DDR5-5600(32GB 2)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "Memory | 삼성전자 DDR5-5600(32GB 2)",
+       "offset": 3979,
+       "length": 31,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: Memory | 기준사양: 삼성전자 DDR5-5600(32GB 2)"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T2-10",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하지만 특정 SSD 모델을 기준으로 삼는다. 인터페이스와 용량은 제시되어 있으나 읽기·쓰기 성능 등 동등성 판단 기준은 명시하지 않아 확인이 필요하다.",
+     "excerpt": "구 분: SSD / HDD | 기준사양: 삼성전자 990PRO M.2 NVMe (1TB)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "SSD / HDD | 삼성전자 990PRO M.2 NVMe (1TB)",
+       "offset": 4015,
+       "length": 38,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: SSD / HDD | 기준사양: 삼성전자 990PRO M.2 NVMe (1TB)"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T2-11",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하지만 특정 제조사의 세부 그래픽카드 모델을 기준으로 삼는다. 메모리 용량 등의 표기는 있으나 대체 제품의 동등 성능 판정 기준은 없다.",
+     "excerpt": "구 분: Graphics | 기준사양: GIGABYTE AORUS 지포스 RTX 5080 MASTER D7 16GB",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "Graphics | GIGABYTE AORUS 지포스 RTX 5080 MASTER D7 16GB",
+       "offset": 4058,
+       "length": 53,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: Graphics | 기준사양: GIGABYTE AORUS 지포스 RTX 5080 MASTER D7 16GB"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-12",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하지만 특정 전원공급장치 모델을 제시한다. 모델명에 포함된 규격 표기 외에 동등 제품 판정에 필요한 출력·효율·보호기능 등의 기준이 별도로 정리되어 있지 않다.",
+     "excerpt": "구 분: Power | 기준사양: SuperFlower SF-1000F14GE LEADEX III GOLD UP ATX3.1",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "Power | SuperFlower SF-1000F14GE LEADEX III GOLD UP ATX3.1",
+       "offset": 4116,
+       "length": 58,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: Power | 기준사양: SuperFlower SF-1000F14GE LEADEX III GOLD UP ATX3.1"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T2-13",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하지만 특정 케이스 모델을 기준으로 삼고, 호환성·확장성·냉각 등 동등성을 판단할 기준을 제시하지 않는다.",
+     "excerpt": "구 분: CASE | 기준사양: darkFlash DK1000 MESH 강화유리(블랙)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "CASE | darkFlash DK1000 MESH 강화유리(블랙)",
+       "offset": 4179,
+       "length": 37,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: CASE | 기준사양: darkFlash DK1000 MESH 강화유리(블랙)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-14",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC 1 절의 동일 사양 이상 허용 문구는 있으나 특정 운영체제 제품·에디션만 제시하고 대체 제품의 동등성이나 필수 호환 기능을 정하지 않는다.",
+     "excerpt": "구 분: 윈도우 | 기준사양: Microsoft Windows 11 Pro",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "윈도우 | Microsoft Windows 11 Pro",
+       "offset": 4221,
+       "length": 30,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: 윈도우 | 기준사양: Microsoft Windows 11 Pro"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-15",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하는 절에서 FY라는 상표로 보이는 표기를 사용한다. 치수 등의 기재만으로 대체 제품을 허용하는지, 특정 제품을 기준으로 하는지 불명확해 확인이 필요하다.",
+     "excerpt": "구 분: 추가 구성품 | 기준사양: FY 7800mm300mm*3mm 오버로크 장패드 GRY",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "추가 구성품 | FY 7800mm300mm*3mm 오버로크 장패드 GRY",
+       "offset": 4256,
+       "length": 40,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: 추가 구성품 | 기준사양: FY 7800mm300mm*3mm 오버로크 장패드 GRY"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-16",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "장패드의 외형 치수와 색상을 고정해 제품을 좁힐 가능성이 있다. 다만 소수점 지정은 아니며 치수 표기에 오기 가능성도 있어, 실제 요구 치수와 복수 제품 충족 여부를 확인해야 하는 약한 후보이다.",
+     "excerpt": "구 분: 추가 구성품 | 기준사양: FY 7800mm300mm*3mm 오버로크 장패드 GRY",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "추가 구성품 | FY 7800mm300mm*3mm 오버로크 장패드 GRY",
+       "offset": 4256,
+       "length": 40,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: 추가 구성품 | 기준사양: FY 7800mm300mm*3mm 오버로크 장패드 GRY"
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T2-17",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC 2 절 제목에서 동일 사양 이상을 허용하지만 특정 CPU 모델을 기준으로 삼고, 다른 제품의 동등 성능을 판단할 수치나 시험 방법을 제시하지 않는다.",
+     "excerpt": "구 분: CPU(프로세서) | 기준사양: 인텔 코어 울트라9 시리즈2 285K (애로우레이크)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "CPU(프로세서) | 인텔 코어 울트라9 시리즈2 285K (애로우레이크)",
+       "offset": 4412,
+       "length": 41,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: CPU(프로세서) | 기준사양: 인텔 코어 울트라9 시리즈2 285K (애로우레이크)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-18",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하면서도 특정 제조사 완제품의 기본 쿨러를 기준으로 삼고 상세 사양은 없다고 명시하여, 대체 제품의 비교 기준이 불명확하다.",
+     "excerpt": "구 분: COOLER(쿨러) | 기준사양: 상세 내역 없음 (DELL 완제품 기본 쿨러)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "COOLER(쿨러) | 상세 내역 없음 (DELL 완제품 기본 쿨러)",
+       "offset": 4458,
+       "length": 38,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: COOLER(쿨러) | 기준사양: 상세 내역 없음 (DELL 완제품 기본 쿨러)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-19",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하면서도 특정 제조사 완제품의 기본 메인보드를 기준으로 삼고 상세 사양은 없다고 명시하여, 대체 제품의 비교 기준이 불명확하다.",
+     "excerpt": "구 분: MainBoard(메인보드) | 기준사양: 상세 내역 없음 (DELL 완제품 기본 메인보드)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "MainBoard(메인보드) | 상세 내역 없음 (DELL 완제품 기본 메인보드)",
+       "offset": 4501,
+       "length": 45,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: MainBoard(메인보드) | 기준사양: 상세 내역 없음 (DELL 완제품 기본 메인보드)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-20",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하지만 특정 그래픽카드 모델을 비교 대상으로 삼는다. 메모리 용량은 명시되어 있으나 다른 제품의 동등 연산·그래픽 성능을 판정할 기준은 없다.",
+     "excerpt": "구 분: Graphics | 기준사양: NVIDIA RTX 5090 (그래픽 메모리: 32GB)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "Graphics | NVIDIA RTX 5090 (그래픽 메모리: 32GB)",
+       "offset": 4599,
+       "length": 42,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: Graphics | 기준사양: NVIDIA RTX 5090 (그래픽 메모리: 32GB)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-21",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "동일 사양 이상을 허용하지만 특정 제조사의 완제품 모델을 기준으로 제시한다. 미들타워라는 형태 외에 다른 완제품이나 케이스의 동등성을 판단할 기준이 없다.",
+     "excerpt": "구 분: CASE | 기준사양: 미들타워 (DELL 에일리언웨어 AREA-51 DAWARR8-WP04KR)",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "CASE | 미들타워 (DELL 에일리언웨어 AREA-51 DAWARR8-WP04KR)",
+       "offset": 4671,
+       "length": 48,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: CASE | 기준사양: 미들타워 (DELL 에일리언웨어 AREA-51 DAWARR8-WP04KR)"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T2-22",
+     "title": "'동등' 문구는 있으나 비교 기준이 없거나 한쪽만 구체적임",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "PC 2 절의 동일 사양 이상 허용 문구는 있으나 특정 운영체제 제품·에디션만 제시하고 대체 제품의 동등성이나 필수 호환 기능을 정하지 않는다.",
+     "excerpt": "구 분: 윈도우 | 기준사양: Microsoft Windows 11 Pro",
+     "typeCode": "T2",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임2. 구입내역 및 제품사양서_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+       "quote": "윈도우 | Microsoft Windows 11 Pro",
+       "offset": 4221,
+       "length": 30,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구 분: 윈도우 | 기준사양: Microsoft Windows 11 Pro"
+      }
+     ],
+     "confidence": "medium"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "가능",
+  "llmConfidence": 0.85,
+  "ruleVerdict": "가능",
+  "ruleWhy": [],
+  "conditions": [
+   {
+    "label": "나라장터 경쟁입찰참가자격 등록과 세부품명 4321150701 등록(제조 또는 공급). 입찰참가자격등록 마감은 2026-11-10 18:00",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+      "quote": "○ 국가종합전자조달시스템(나라장터) 입찰서 제출마감일 전일까지 세부품명번호 10자리(데스크톱컴퓨터: 4321150701)를 제조 또는 공급물품으로 입찰참가 등록을 마친 업체",
+      "offset": 1505,
+      "length": 96,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "부정당업자 제재와 국세·지방세 체납이 없어야 한다",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+      "quote": "○ 「국가를 당사자로 하는 계약에 관한 법률 시행령」 제76조에 따른 부정당업자 입찰참가자격 제한을 받지 아니한 업체",
+      "offset": 1607,
+      "length": 65,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+      "quote": "○ 국세 및 지방세 체납 사실이 없는 업체",
+      "offset": 1678,
+      "length": 23,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "낙찰 뒤 할 일: 제조사 정품 공급 및 기술지원 확약서 제출과 계약이행보증보험증권 제출",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+      "quote": "④ 제조사 정품 공급 및 기술지원 확약서(또는 공인 파트너 증명원) 각 1부",
+      "offset": 2041,
+      "length": 42,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_붙임1. (재공고)전자입찰공문_[앵커] 2026학년도 조기취업형 계약학과 기자재(PC 및 모니터 등) 구입.hwp",
+      "quote": "○ 낙찰자는 계약 체결 시 계약금액의 10% 이상에 해당하는 계약이행보증보험증권을 제출하여야 합니다.",
+      "offset": 2696,
+      "length": 56,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "공급 포함",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "계약 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "OK",
+  "reportable": true,
+  "gate_reasons": []
+ },
+ "usage": {
+  "inputTokens": 18978,
+  "outputTokens": 4866,
+  "costUsdEstimate": 0.0651656,
+  "elapsedMs": 58375
+ }
+}

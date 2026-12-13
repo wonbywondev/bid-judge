@@ -1,0 +1,320 @@
+{
+ "bidNtceNo": "R26BK01776590",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "기타자격(처리 기간 모름)"
+   ],
+   "matches": []
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 6건",
+   "findings": [
+    {
+     "id": "T8-1",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "단독으로는 성능 하한이지만, 문서의 96GB ECC 메모리·FP4 4 PFLOPS·수동 냉각·듀얼 슬롯·600W 이하 조건과 결합하면 특정 GPU 제품군으로 좁혀질 가능성이 있다. 여러 제조사 제품이 전체 조건을 충족하는지 시장 확인이 필요하다.",
+     "excerpt": "3) Single Precision (FP32) Performance : 120 TFLOPS 이상",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 용도설명서 및 상세규격서.hwp",
+       "quote": "3) Single Precision (FP32) Performance : 120 TFLOPS 이상",
+       "offset": 9628,
+       "length": 54,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-2",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "FP4 지원 및 높은 처리량을 다른 메모리·전력·냉각 조건과 동시에 요구해 특정 제품군에 유리할 가능성이 있다. 희소성 적용 여부 등 성능 측정 조건과 복수 제품의 충족 가능성을 확인해야 한다.",
+     "excerpt": "4) AI 연산 성능 : FP4 기준 4 PFLOPS 이상",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 용도설명서 및 상세규격서.hwp",
+       "quote": "4) AI 연산 성능 : FP4 기준 4 PFLOPS 이상",
+       "offset": 9686,
+       "length": 32,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-3",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "상세규격서에 반복된 조건이다. 96GB ECC 메모리·FP4 성능·수동 냉각·듀얼 슬롯·소비전력 조건을 모두 결합할 때 특정 제품만 남는지 확인이 필요하다. 이 수치만으로는 제품 제한을 단정할 수 없다.",
+     "excerpt": "3. Single Precision (FP32) Performance : 120 TFLOPS 이상",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 용도설명서 및 상세규격서.hwp",
+       "quote": "3. Single Precision (FP32) Performance : 120 TFLOPS 이상",
+       "offset": 10496,
+       "length": 54,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T8-4",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "상세규격서에 반복된 조건이다. 다른 필수 사양과의 조합으로 제품 선택이 좁아질 가능성이 있으나, 실제 충족 제품 수와 FP4 성능 산정 방식에 대한 사람 확인이 필요하다.",
+     "excerpt": "4. AI 연산 성능 : FP4 기준 4 PFLOPS 이상",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 용도설명서 및 상세규격서.hwp",
+       "quote": "4. AI 연산 성능 : FP4 기준 4 PFLOPS 이상",
+       "offset": 10554,
+       "length": 32,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T1-5",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "구축 환경에 Ubuntu OS와 Docker라는 특정 소프트웨어 명칭을 지정한다. 앞 항목의 '정품 또는 동등 이상의 성능을 갖춘 제품'이 이 구축 환경에도 적용되는지 불명확하고, 해당 항목 자체에는 대체 운영체제나 컨테이너 도구 허용 문구가 없다. 기존 환경과의 호환 필요성 및 대체 허용 범위를 확인할 후보이다.",
+     "excerpt": "2. GPU 연산 개발환경 및 컨테이너 실행환경 구축- Ubuntu OS / GPU Driver / 병렬 연산 개발환경 / 딥러닝 가속 라이브러리 / 다중 GPU 통신 라이브러리 / Docker",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 용도설명서 및 상세규격서.hwp",
+       "quote": "2. GPU 연산 개발환경 및 컨테이너 실행환경 구축- Ubuntu OS / GPU Driver / 병렬 연산 개발환경 / 딥러닝 가속 라이브러리 / 다중 GPU 통신 라이브러리 / Docker",
+       "offset": 10784,
+       "length": 108,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T5-6",
+     "title": "제조사 확약서를 입찰 자격으로 요구함",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "공급확약서 제출을 요구하지만 제출 시점과 발급 주체가 명확하지 않다. 제조사 발급 서류를 입찰 참가 단계에서 요구하는 경우인지 확인할 후보이다. 공급사 자체 확약이거나 낙찰 후 제출 조건이라면 T5에 해당하지 않는다.",
+     "excerpt": "2. 공급사 정품공급확약서 1부 제출",
+     "typeCode": "T5",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 용도설명서 및 상세규격서.hwp",
+       "quote": "2. 공급사 정품공급확약서 1부 제출",
+       "offset": 10930,
+       "length": 20,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "low"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "사람 확인",
+  "llmConfidence": 0.7,
+  "ruleVerdict": "사람 확인",
+  "ruleWhy": [
+   "기타자격(처리 기간 모름)"
+  ],
+  "conditions": [
+   {
+    "label": "소프트웨어사업자(컴퓨터관련서비스사업, 업종코드 1468) 입찰참가자격 등록. 전자입찰서 제출마감일 전일까지 등록해야 하며, 처리 기간 확인 필요(공고일부터 등록 마감까지 9일).",
+    "kind": "사람 확인",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 공고문.hwp",
+      "quote": "바. 국가종합전자조달시스템 입찰참가자격등록규정에 의하여 전자입찰서 제출마감일 전일까지 소프트웨어사업자(컴퓨터관련서비스사업) (업종코드: 1468)으로 입찰참가자격을 모두 등록한 업체이어야 합니다.",
+      "offset": 2038,
+      "length": 109,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "중소기업확인서 유효. 전자입찰서 제출마감일 전일까지 발급되어 유효기간 내여야 함.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 공고문.hwp",
+      "quote": "(단, 중소기업확인서는 전자입찰서 제출마감일 전일까지 발급된 것으로 유효기간 내에 있어야 함)",
+      "offset": 1854,
+      "length": 52,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "조달청 전자입찰 참가자격 등록과 세부품명 4320149701 등록(제조 또는 공급).",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 공고문.hwp",
+      "quote": "나. 조달청 전자입찰 참가자격 등록업체이어야 합니다.",
+      "offset": 1408,
+      "length": 29,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 공고문.hwp",
+      "quote": "마. 국가종합전자조달시스템 입찰참가자격등록규정에 의하여 반드시 개찰일 전일까지 G2B시스템에 AI연산용카드(세부품명번호 10자리 4320149701)를 제조 또는 공급물품으로 입찰참가자격을 등록한 업체이어야 합니다.",
+      "offset": 1912,
+      "length": 120,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "계약 체결 전 국세·지방세 체납 없음과 부정당업자 제재 등 결격 없음.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 공고문.hwp",
+      "quote": "사. 계약체결일 전일까지 국세 및 지방세의 체납사실이 없어야 합니다.",
+      "offset": 2153,
+      "length": 38,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "01_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 공고문.hwp",
+      "quote": "가. 본원 계약업무요령 제15조 및 국가를당사자로하는계약에관한법률 시행령 제12조 규정에 의한 유자격자로서 동법 시행령 제76조 규정에 의해 제한받지 아니한 자이어야 합니다.",
+      "offset": 1305,
+      "length": 97,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "낙찰 뒤 할 일: 계약체결 전에 정품공급확약서를 포함한 납품규격 확인서를 제출함. 판정에는 영향 없음.",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "01_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 공고문.hwp",
+      "quote": "마. 수요부서 연구책임자의 납품규격 확인서 (제조사(또는 공식공급사의) 정품공급확약서 포함) 1부바.",
+      "offset": 3508,
+      "length": 56,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "중소기업자",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "공급 포함",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "언급 없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "계약 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "PROVISIONAL",
+  "reportable": true,
+  "gate_reasons": [
+   "규칙이 사람 확인을 냄",
+   "LLM 확신도 낮음"
+  ]
+ },
+ "usage": {
+  "inputTokens": 20944,
+  "outputTokens": 4082,
+  "costUsdEstimate": 0.056359599999999996,
+  "elapsedMs": 38934
+ }
+}

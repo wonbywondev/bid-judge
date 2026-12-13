@@ -1,0 +1,69 @@
+[
+ {
+  "id": "u0024",
+  "file": "01_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 공고문.hwp",
+  "kind": "제목",
+  "path": [
+   "3. 견적서 제출 참가자격"
+  ],
+  "text": "바. 국가종합전자조달시스템 입찰참가자격등록규정에 의하여 전자입찰서 제출마감일 전일까지 소프트웨어사업자(컴퓨터관련서비스사업) (업종코드: 1468)으로 입찰참가자격을 모두 등록한 업체이어야 합니다.",
+  "raw": [
+   "바. 국가종합전자조달시스템 입찰참가자격등록규정에 의하여 전자입찰서 제출마감일 전일까지 소프트웨어사업자(컴퓨터관련서비스사업) (업종코드: 1468)으로 입찰참가자격을 모두 등록한 업체이어야 합니다."
+  ]
+ },
+ {
+  "id": "u0101",
+  "file": "03_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 용도설명서 및 상세규격서.hwp",
+  "kind": "표행",
+  "path": [
+   "[별지 제2호] 용도설명서"
+  ],
+  "text": " 2. 규격(성능 및 사양) :\n1) GPU Memory : 96 GB 이상, ECC 지원\n2) 메모리 대역폭 : 1.5 TB/s 이상\n3) Single Precision (FP32) Performance : 120 TFLOPS 이상\n4) AI 연산 성능 : FP4 기준 4 PFLOPS 이상\n5) Graphics Bus : PCI Express 5.0 x16 이상\n6) GPU 자원 분할 및 다중 인스턴스 운영 기능 지원\n7) Thermal Solution : Passive\n8) Form Factor : Dual Slot\n9) 최대소비전력 : 600W 이하",
+  "raw": [
+   " 2. 규격(성능 및 사양) :",
+   "1) GPU Memory : 96 GB 이상, ECC 지원",
+   "2) 메모리 대역폭 : 1.5 TB/s 이상",
+   "3) Single Precision (FP32) Performance : 120 TFLOPS 이상",
+   "4) AI 연산 성능 : FP4 기준 4 PFLOPS 이상",
+   "5) Graphics Bus : PCI Express 5.0 x16 이상",
+   "6) GPU 자원 분할 및 다중 인스턴스 운영 기능 지원",
+   "7) Thermal Solution : Passive",
+   "8) Form Factor : Dual Slot",
+   "9) 최대소비전력 : 600W 이하"
+  ]
+ },
+ {
+  "id": "u0108",
+  "file": "03_내자 2026-222 96GB ECC 메모리 기반 고성능 AI 연산용 그래픽 처리장치 - 용도설명서 및 상세규격서.hwp",
+  "kind": "표행",
+  "path": [
+   "[별지 3-1] 상세규격서 <개정 2020. 04. 06>"
+  ],
+  "text": " ① Feature\n ② Specification\n ③ Other\n ④ 보증기간\n    납품기한 등 | 의료 데이터 분석과 대규모 인공지능 모델의 학습·미세조정·추론을 위한 96GB ECC GPU 메모리 기반 서버용 고성능 그래픽처리장치\n1. GPU Memory : 96 GB 이상, ECC 지원\n2. 메모리 대역폭 : 1.5 TB/s 이상\n3. Single Precision (FP32) Performance : 120 TFLOPS 이상\n4. AI 연산 성능 : FP4 기준 4 PFLOPS 이상\n5. Graphics Bus : PCI Express 5.0 x16 이상\n6. GPU 자원 분할 및 다중 인스턴스 운영 기능 지원\n7. Thermal Solution : Passive\n8. Form Factor : Dual Slot\n9. 최대소비전력 : 600W 이하\n1. 정품 또는 동등 이상의 성능을 갖춘 제품\n2. GPU 연산 개발환경 및 컨테이너 실행환경 구축- Ubuntu OS / GPU Driver / 병렬 연산 개발환경 / 딥러닝 가속 라이브러리 / 다중 GPU 통신 라이브러리 / Docker\n1. (기관) 내 사용자 지정 장소 납품 후 검수\n2. 공급사 정품공급확약서 1부 제출\n3. 납품일로부터 3년 무상보증 확약서 제출\n1. 보증 기간: 제품의 보증기간은 납품일로부터 무상 3년\n2. 납품 기한: 계약 완료 후 4주 이내 | 1",
+  "raw": [
+   " ① Feature",
+   " ② Specification",
+   " ③ Other",
+   " ④ 보증기간",
+   "    납품기한 등",
+   "의료 데이터 분석과 대규모 인공지능 모델의 학습·미세조정·추론을 위한 96GB ECC GPU 메모리 기반 서버용 고성능 그래픽처리장치",
+   "1. GPU Memory : 96 GB 이상, ECC 지원",
+   "2. 메모리 대역폭 : 1.5 TB/s 이상",
+   "3. Single Precision (FP32) Performance : 120 TFLOPS 이상",
+   "4. AI 연산 성능 : FP4 기준 4 PFLOPS 이상",
+   "5. Graphics Bus : PCI Express 5.0 x16 이상",
+   "6. GPU 자원 분할 및 다중 인스턴스 운영 기능 지원",
+   "7. Thermal Solution : Passive",
+   "8. Form Factor : Dual Slot",
+   "9. 최대소비전력 : 600W 이하",
+   "1. 정품 또는 동등 이상의 성능을 갖춘 제품",
+   "2. GPU 연산 개발환경 및 컨테이너 실행환경 구축- Ubuntu OS / GPU Driver / 병렬 연산 개발환경 / 딥러닝 가속 라이브러리 / 다중 GPU 통신 라이브러리 / Docker",
+   "1. (기관) 내 사용자 지정 장소 납품 후 검수",
+   "2. 공급사 정품공급확약서 1부 제출",
+   "3. 납품일로부터 3년 무상보증 확약서 제출",
+   "1. 보증 기간: 제품의 보증기간은 납품일로부터 무상 3년",
+   "2. 납품 기한: 계약 완료 후 4주 이내",
+   "1"
+  ]
+ }
+]

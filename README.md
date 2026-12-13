@@ -68,6 +68,7 @@
 - `data/notices.csv`: 고른 60건 목록과 고른 방법(`data/README.md`). 첨부 원본(`data/raw/`)은 저장소에 넣지 않았습니다.
 - `data/gold/`, `data/gold-reviewed/`, `data/gold-snapshots/`: 성일 정답 10건(처음 정답, 검토 반영판, 고정 사본).
 - `data/reference-ai/`: 다른 AI 에이전트가 같은 판정 기준서로 만든 참고 답 30건(개발과 회귀 확인용, 독립된 정답이 아님).
+- `data/results/20261214/`: 보고서 30건의 실행 결과 사본입니다. 공고 문서 전문은 넣지 않았고(읽기 글 `read.md`는 빼고, 판정 단위는 인용이 걸친 것만 남김), 전화번호와 메일 주소는 가렸습니다. `bid-judge eval data/results/20261214`가 보고서와 같은 숫자를 냅니다. 읽기 글이 없어 `export`는 이 사본으로 돌릴 수 없습니다. 사본은 `scripts/publish_runs.py`로 만듭니다.
 - `data/sets.json`: 평가 묶음(개발용, 확인용, 추가, 성일 정답)과 묶음마다 쓸 정답 폴더.
 - `data/external/prespec_pairs.jsonl`: 사전규격 의견을 받아 발주기관이 규격을 고친 공고 51건(고치기 전 규격서와 고친 본공고). 독소조항의 바깥 정답입니다.
 

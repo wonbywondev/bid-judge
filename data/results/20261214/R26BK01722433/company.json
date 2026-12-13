@@ -1,0 +1,279 @@
+{
+ "bidNtceNo": "R26BK01722433",
+ "bidNtceOrd": "000",
+ "source": "auto-file",
+ "llmModel": "claude-sonnet-5-5@claude-p",
+ "promptVersion": "bid-judge-3e85e6fba79a-claude-sonnet-5-5@claude-p",
+ "degraded": false,
+ "degradedReasons": [],
+ "documentSignals": {
+  "documentTags": [
+   "공고문",
+   "규격서",
+   "제안요청서·과업지시서"
+  ],
+  "bidBlockingClauses": {
+   "excluded": false,
+   "reasons": [
+    "강원특별자치도 내 본점(법인등기부등본상) 또는 사업장 소재 업체만 참가 가능(공고일 전일~입찰일, 낙찰자는 계약체결일까지)",
+    "공동도급 불허로 타 지역 업체와 공동수급 불가"
+   ],
+   "matches": [
+    {
+     "reason": "강원특별자치도 내 본점(법인등기부등본상) 또는 사업장 소재 업체만 참가 가능(공고일 전일~입찰일, 낙찰자는 계약체결일까지)",
+     "excerpt": "2) 입찰공고일 전일부터 입찰일(낙찰자는 계약체결일)까지 법인등기부등본상 본점 소재지 또는 개인사업자의 사업장 소재지가 강원특별자치도 내에 있는 업체"
+    },
+    {
+     "reason": "공동도급 불허로 타 지역 업체와 공동수급 불가",
+     "excerpt": "마. 공동도급을 허용하지 않습니다."
+    }
+   ]
+  },
+  "legalAssessment": {
+   "verdict": "review_needed",
+   "engine": "bid-judge",
+   "model": "claude-sonnet-5-5@claude-p",
+   "summary": "경쟁 제한 후보 4건",
+   "findings": [
+    {
+     "id": "T8-1",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "medium",
+     "verdict": "review_needed",
+     "reason": "‘최신 세대’라는 시점 조건으로 제품을 좁히는 후보이다. 최신 세대의 기준일이나 범위가 없으며, 코어 수·AI 가속 조건과 결합해 실제로 어떤 제품들이 충족하는지 사람 확인이 필요하다.",
+     "excerpt": "구분: 노트북 | 구분: CPU | 사양: 최신 세대 x86 계열 프로세서로서, 16코어급 이상의 멀티코어 성능을 제공하고 AI연산을 지원하는 NPU 또는 동등 이상의 AI가속 기능을 포함 할 것",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "02_붙임2. 사양서.hwp",
+       "quote": "노트북 | CPU | 최신 세대 x86 계열 프로세서로서, 16코어급 이상의 멀티코어 성능을 제공하고 AI연산을 지원하는 NPU 또는 동등 이상의 AI가속 기능을 포함 할 것",
+       "offset": 1824,
+       "length": 97,
+       "quoteExact": true,
+       "quoteCompat": true,
+       "llmQuote": "구분: 노트북 | 구분: CPU | 사양: 최신 세대 x86 계열 프로세서로서, 16코어급 이상의 멀티코어 성능을 제공하고 AI연산을 지원하는 NPU 또는 동등 이상의 AI가속 기능을 포함 할 것"
+      }
+     ],
+     "confidence": "medium"
+    },
+    {
+     "id": "T8-2",
+     "title": "한 제품에만 맞는 수치·조건",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "화면 크기·화면비·해상도·주사율·밝기·패널·터치 조건의 조합이 특정 제품군으로 선택지를 좁히는지 확인할 후보이다. 다만 범위와 동등 허용 문구가 있고, 한 제품만 충족한다거나 지침보다 과도한 사양이라는 사실은 문서만으로 확인되지 않는다.",
+     "excerpt": "구분: 노트북 | 구분: 디스플레이 | 사양: 16인치급 이상, 16:10급 화면비, 해상도 2880×1800급 이상, 주사율 120Hz급 이상, 밝기 500nit급 이상, 저반사 기능지원, OLED 계열 또는 동등 이상의 화질, 터치스크린 지원",
+     "typeCode": "T8",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "구분: 노트북 | 구분: 디스플레이 | 사양: 16인치급 이상, 16:10급 화면비, 해상도 2880×1800급 이상, 주사율 120Hz급 이상, 밝기 500nit급 이상, 저반사 기능지원, OLED 계열 또는 동등 이상의 화질, 터치스크린 지원",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T1-3",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "low",
+     "verdict": "review_needed",
+     "reason": "특정 운영체제 상표와 버전을 지정하고 해당 행에는 다른 운영체제의 동등성을 허용하는 문구가 없다. 다만 세부규격에 포괄적인 ‘동등 이상의 제품’ 허용 문구가 있어, 이것이 운영체제에도 적용되는지 확인이 필요한 약한 후보이다.",
+     "excerpt": "구분: 노트북 | 구분: 운영체제 | 사양: Windows 11 64bit 이상",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": null,
+       "quote": "구분: 노트북 | 구분: 운영체제 | 사양: Windows 11 64bit 이상",
+       "offset": null,
+       "length": null,
+       "quoteExact": false,
+       "quoteCompat": false
+      }
+     ],
+     "confidence": "low"
+    },
+    {
+     "id": "T1-4",
+     "title": "상표·모델 지정에 '동등' 문구가 없음",
+     "category": "competition_or_unfair_term",
+     "severity": "high",
+     "verdict": "review_needed",
+     "reason": "계약조건에서 특정 운영체제 상표와 버전을 요구하며, 같은 문장이나 해당 계약조건 절에 다른 운영체제의 동등성을 허용하는 문구가 없다. ‘이상’은 버전 하한으로, 대체 운영체제 허용과는 구별된다. 교육용 프로그램과의 호환성 때문에 필요한 지정인지는 별도 확인이 필요하다.",
+     "excerpt": "사. 운영체제는 Windows11 64bit 이상으로 하며, 발주기관이 제공하는 교육용 프로그램 또는 문서 작성 프로그램 등의 설치가 필요한 경우 발주기관과 협의하여 설치 또는 설치를 지원하여야 한다.",
+     "typeCode": "T1",
+     "axis": "competition",
+     "evidence": [
+      {
+       "documentName": "03_붙임3. 과업지시서.hwpx",
+       "quote": "사. 운영체제는 Windows11 64bit 이상으로 하며, 발주기관이 제공하는 교육용 프로그램 또는 문서 작성 프로그램 등의 설치가 필요한 경우 발주기관과 협의하여 설치 또는 설치를 지원하여야 한다.",
+       "offset": 3842,
+       "length": 112,
+       "quoteExact": true,
+       "quoteCompat": true
+      }
+     ],
+     "confidence": "high"
+    }
+   ],
+   "disclaimer": "독소조항 후보이며 위법 여부를 단정하지 않습니다"
+  }
+ },
+ "eligibility": {
+  "verdict": "불가",
+  "llmConfidence": 0.95,
+  "ruleVerdict": "불가",
+  "ruleWhy": [
+   "지역"
+  ],
+  "conditions": [
+   {
+    "label": "강원특별자치도 내 본점(법인등기부등본상) 또는 사업장 소재 업체만 참가 가능(공고일 전일~입찰일, 낙찰자는 계약체결일까지)",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "04_붙임1. 공고문.hwpx",
+      "quote": "2) 입찰공고일 전일부터 입찰일(낙찰자는 계약체결일)까지 법인등기부등본상 본점 소재지 또는 개인사업자의 사업장 소재지가 강원특별자치도 내에 있는 업체",
+      "offset": 11937,
+      "length": 83,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "공동도급 불허로 타 지역 업체와 공동수급 불가",
+    "kind": "불가",
+    "evidence": [
+     {
+      "documentName": "04_붙임1. 공고문.hwpx",
+      "quote": "마. 공동도급을 허용하지 않습니다.",
+      "offset": 11653,
+      "length": 19,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "나라장터 입찰참가자격 등록과 세부품명 4321150301(노트북컴퓨터) 제조 또는 공급 등록, 2026-10-01 18:00까지",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "04_붙임1. 공고문.hwpx",
+      "quote": "※ 입찰 참가 자격 등록은 2026. 10. 1. 18:00까지 완료하여야 합니다.",
+      "offset": 11359,
+      "length": 46,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "조세포탈 등 결격 없음, 부정당업자 제재 없음",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "04_붙임1. 공고문.hwpx",
+      "quote": "다. ｢지방자치단체를 당사자로 하는 계약에 관한 법률｣ 제31조의5 및 같은 법 시행령 제93조에 따라‘조세포탈 등을 한 자’로서 유죄판결이 확정된 날부터 2년이 지나지 아니한 자는 입찰에 참여할 수 없습니다.",
+      "offset": 12069,
+      "length": 117,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   },
+   {
+    "label": "정품공급확약서·기술지원확약서는 납품 완료 후 검수 시 제출(낙찰 뒤 할 일)",
+    "kind": "기본요건",
+    "evidence": [
+     {
+      "documentName": "03_붙임3. 과업지시서.hwpx",
+      "quote": "2) 정품공급확약서 [붙임3] 1부",
+      "offset": 5564,
+      "length": 19,
+      "quoteExact": true,
+      "quoteCompat": true
+     },
+     {
+      "documentName": "03_붙임3. 과업지시서.hwpx",
+      "quote": "3) 기술지원 확약서 [붙임4] 1부",
+      "offset": 5590,
+      "length": 20,
+      "quoteExact": true,
+      "quoteCompat": true
+     }
+    ]
+   }
+  ],
+  "fields": {
+   "규모제한": {
+    "value": "없음",
+    "measured_accuracy": 0.95,
+    "label": "높음"
+   },
+   "직접생산확인": {
+    "value": "요구 안 함",
+    "measured_accuracy": 0.98,
+    "label": "높음"
+   },
+   "제조공급": {
+    "value": "공급 포함",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "지역": {
+    "value": "있음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "실적": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "인증": {
+    "value": "없음",
+    "measured_accuracy": 0.92,
+    "label": "높음"
+   },
+   "기타자격": {
+    "value": "없음",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "공동수급": {
+    "value": "불허",
+    "measured_accuracy": 1.0,
+    "label": "높음"
+   },
+   "확약서": {
+    "value": "계약 때",
+    "measured_accuracy": 0.73,
+    "label": "낮음"
+   }
+  }
+ },
+ "review": {
+  "gate": "BLOCKED",
+  "reportable": false,
+  "gate_reasons": [
+   "인용 검사 실패"
+  ]
+ },
+ "usage": {
+  "inputTokens": 33583,
+  "outputTokens": 3051,
+  "costUsdEstimate": 0.0521145,
+  "elapsedMs": 29660
+ }
+}
