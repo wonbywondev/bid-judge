@@ -1,0 +1,141 @@
+{
+ "notice": "pair-R26BD00298229-after",
+ "qualifications": {
+  "규모제한": {
+   "value": "없음",
+   "detail": "",
+   "evidence": [],
+   "note": ""
+  },
+  "직접생산확인": {
+   "value": "요구 안 함",
+   "detail": "",
+   "evidence": [],
+   "note": ""
+  },
+  "제조공급": {
+   "value": "공급 포함",
+   "detail": "",
+   "evidence": [],
+   "note": ""
+  },
+  "지역": {
+   "value": "없음",
+   "detail": "",
+   "evidence": [],
+   "note": ""
+  },
+  "실적": {
+   "value": "없음",
+   "detail": "",
+   "evidence": [],
+   "note": ""
+  },
+  "인증": {
+   "value": "없음",
+   "detail": "",
+   "evidence": [],
+   "note": ""
+  },
+  "기타자격": {
+   "value": "있음",
+   "detail": "",
+   "evidence": [
+    {
+     "file": "1_공고서_(기관) GPU 공동 활용 서비스 고도화.pdf",
+     "quote": "○국가종합전자조달시스템 입찰참가자격등록규정에 따라 반드시 전자입찰서 제출 마감일 전일까지 나라장터(G2B시스템)에 아\n래의 사항을 모두 입찰참가자격으로 등록한 자\n- 「소프트웨어사업자(컴퓨터관련서비스사업, 업종코드: 1468)로 입찰참가자격을 등록한 업체",
+     "main": true
+    }
+   ],
+   "note": ""
+  },
+  "공동수급": {
+   "value": "불허",
+   "detail": "",
+   "evidence": [
+    {
+     "file": "1_공고서_(기관) GPU 공동 활용 서비스 고도화.pdf",
+     "quote": "○공동계약 및 구성방식: 불가",
+     "main": true
+    }
+   ],
+   "note": ""
+  },
+  "확약서": {
+   "value": "",
+   "detail": "",
+   "evidence": [
+    {
+     "file": "3_규격서_(기관) GPU 공동 활용 서비스 고도화.hwp",
+     "quote": "- 제조사공급증명원 및 기술지원확약서 제출",
+     "main": true
+    },
+    {
+     "file": "3_규격서_(기관) GPU 공동 활용 서비스 고도화.hwp",
+     "quote": "- 제조사공급증명원 및 기술지원확약서 제출",
+     "main": false
+    }
+   ],
+   "note": ""
+  }
+ },
+ "deadlines": {
+  "공고일": "2026-11-19",
+  "입찰참가등록마감": "2026-12-01 18:00",
+  "증명서기준일": "2026-12-01",
+  "입찰서제출마감": "2026-12-02 15:00",
+  "evidence": []
+ },
+ "verdict": {
+  "label": "사람 확인",
+  "confidence": "중간",
+  "reason": "",
+  "conditions": [],
+  "review_reason": "소프트웨어사업자(1468) 등록은 처리 기간을 모르는 조건이다. 협상에 의한 계약이고 제안요청서가 첨부에 없다"
+ },
+ "toxic": [
+  {
+   "type": "",
+   "file": "3_규격서_(기관) GPU 공동 활용 서비스 고도화.hwp",
+   "quote": "- 제조사공급증명원 및 기술지원확약서 제출",
+   "why": "",
+   "confidence": ""
+  },
+  {
+   "type": "",
+   "file": "3_규격서_(기관) GPU 공동 활용 서비스 고도화.hwp",
+   "quote": "- 제조사공급증명원 및 기술지원확약서 제출",
+   "why": "",
+   "confidence": ""
+  },
+  {
+   "type": "T1",
+   "file": "",
+   "quote": "AI서버, Nvidia, (US)DGX B300, Intel Xeon 6776P",
+   "why": "동등 문구 없이 모델을 지정한다",
+   "confidence": "높음",
+   "added_by": "review"
+  },
+  {
+   "type": "T1",
+   "file": "",
+   "quote": "- NVIDIA RTX PRO 6000 Blackwell 서버 에디션 96GB PCIe 8개 제공",
+   "why": "동등 문구 없이 모델을 지정한다",
+   "confidence": "높음",
+   "added_by": "review"
+  }
+ ],
+ "human_review": [
+  "H10",
+  "H3",
+  "H2"
+ ],
+ "unreadable": [],
+ "note": "",
+ "by": "성일",
+ "saved_at": "2026-12-14T03:25:31",
+ "reviewed": {
+  "from": "data/gold-snapshots/2026-12-14-0333-before-review",
+  "decided": "bj-261214-45, bj-261214-48"
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "_about": "채점 묶음. answers는 정답 폴더 이름(bid-judge eval --answers 이름=폴더). primary는 공고마다 gate별 틀린 판정을 셀 때 쓸 정답의 순서다. 출처: research/2026-12-12-selector/split.json, gold_set.json(2026-12-14).",
+ "groups": {
+  "dev": {
+   "label": "AI 참고 답, 개발용",
+   "answers": "reference-ai",
+   "notices": [
+    "R26BK01779838",
+    "R26BK01802443",
+    "R26BK01785952",
+    "R26BK01788858",
+    "R26BK01789103",
+    "R26BK01751804",
+    "R26BK01781357",
+    "R26BK01716642",
+    "R26BK01751665",
+    "R26BK01708358"
+   ]
+  },
+  "confirm": {
+   "label": "AI 참고 답, 확인용",
+   "answers": "reference-ai",
+   "notices": [
+    "R26BK01728676",
+    "R26BK01813319",
+    "R26BK01768180",
+    "R26BK01776394",
+    "R26BK01765813",
+    "R26BK01740197",
+    "R26BK01776590",
+    "R26BK01774857",
+    "R26BK01716675",
+    "R26BK01784553"
+   ]
+  },
+  "extra": {
+   "label": "AI 참고 답, 추가",
+   "answers": "reference-ai",
+   "notices": [
+    "R26BK01723365",
+    "R26BK01840177",
+    "R26BK01830041"
+   ]
+  },
+  "gold-before": {
+   "label": "성일 정답, 검토 전",
+   "answers": "gold-before",
+   "notices": [
+    "R26BK01740438",
+    "R26BK01722433",
+    "R26BK01754309",
+    "R26BK01730719",
+    "R26BK01766765",
+    "R26BK01813778",
+    "R26BK01719366",
+    "pair-R26BD00267722-before",
+    "pair-R26BD00209122-before",
+    "pair-R26BD00298229-after"
+   ]
+  },
+  "gold-reviewed": {
+   "label": "성일 정답, 검토 반영판",
+   "answers": "gold-reviewed",
+   "notices": [
+    "R26BK01740438",
+    "R26BK01722433",
+    "R26BK01754309",
+    "R26BK01730719",
+    "R26BK01766765",
+    "R26BK01813778",
+    "R26BK01719366",
+    "pair-R26BD00267722-before",
+    "pair-R26BD00209122-before",
+    "pair-R26BD00298229-after"
+   ]
+  },
+  "gold-reviewed-uninformed": {
+   "label": "성일 정답, 검토 반영판(외부 기록을 본 정답 뺌)",
+   "answers": "gold-reviewed",
+   "notices": [
+    "R26BK01740438",
+    "R26BK01722433",
+    "R26BK01754309",
+    "R26BK01730719",
+    "R26BK01766765",
+    "R26BK01813778",
+    "R26BK01719366",
+    "pair-R26BD00267722-before",
+    "pair-R26BD00209122-before"
+   ]
+  }
+ },
+ "informed": {
+  "pair-R26BD00298229-after": "성일이 정답을 만들기 전에 외부 기록(업체 의견과 기관 답)을 봄"
+ },
+ "primary": [
+  "gold-reviewed",
+  "dev",
+  "confirm",
+  "extra"
+ ],
+ "answers": {
+  "gold-before": "data/gold-snapshots/2026-12-14-0333-before-review",
+  "gold-reviewed": "data/gold-reviewed",
+  "reference-ai": "data/reference-ai"
+ }
+}
