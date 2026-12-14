@@ -22,213 +22,24 @@ DEMO_READ = Path("/private/tmp/claude-501/-Users-won-dev-projects-bid-judge/3e19
 OUT = ROOT / "docs/demo.html"
 
 sys.path.insert(0, str(ROOT / "src"))
-from bid_judge.evaluate import FIELDS, filled, same, squash  # noqa: E402
+from bid_judge.evaluate import squash  # noqa: E402
+from bid_judge.view import Masker, answers_for, notice_view  # noqa: E402
 
-FIELD_NAMES = {"규모제한": "규모 제한", "직접생산확인": "직접생산확인", "제조공급": "제조·공급", "지역": "지역", "실적": "실적",
-               "인증": "인증", "기타자격": "기타 자격", "공동수급": "공동수급", "확약서": "제조사 확약서"}
-SIGNALS = [("인용 검사 실패", "인용이 원문에 없음"), ("LLM 판정과 코드 판정이 다름", "AI 판정과 규칙 판정이 다름"),
-           ("규칙이 사람 확인을 냄", "규칙이 '사람 확인'을 냄"), ("LLM 확신도 낮음", "AI 확신이 0.8 미만"),
-           ("판정 모델 확신 낮음", "판정 모델의 가장 높은 확률이 0.5 미만")]
-ANSWER_KIND = {"reference-ai": "AI 참고 답", "gold-before": "직접 만든 정답", "gold-reviewed": "직접 만든 정답"}
-ANSWER_LABEL = {"dev": "AI 참고 답(개발용)", "confirm": "AI 참고 답(확인용)", "extra": "AI 참고 답(추가)",
-                "gold-before": "직접 만든 정답(검토 전)", "gold-reviewed": "직접 만든 정답(검토 반영)"}
 e = H.escape
 
 # ---------- 가리기 ----------
 results = {f.parent.name: json.loads(f.read_text()) for f in sorted(RESULTS.glob("*/result.json"))}
 companies = {no: json.loads((RESULTS / no / "company.json").read_text()) for no in results}
 ORGS = sorted({r["notice"]["org"] for r in results.values()}, key=len, reverse=True)
+mask = Masker(ORGS, MASK)
 
-
-def org_kind(org):
-    for key, kind in [("산학협력단", "한 대학 산학협력단"), ("대학", "한 대학"), ("연구", "한 연구기관"), ("과학기술원", "한 연구기관"),
-                      ("병원", "한 병원"), ("공사", "한 공기업"), ("공단", "한 공공기관"), ("교육청", "한 교육청"), ("재단", "한 재단")]:
-        if key in org:
-            return kind
-    if re.search(r"(시|군|구|도)(청)?$", org):
-        return "한 지방자치단체"
-    return "한 공공기관"
-
-
-# 공고 문서가 영문 약칭이나 다른 이름으로 기관을 부르는 경우(결과를 훑어 찾은 것)
-ALIASES = {"(기관)": ["KAIST"], "(기관)": ["GIST"], "(기관)": ["POSTECH", "포스텍", "포항공대"],
-           "(기관)": ["SH"], "(기관)": ["KIOST", "kiost"], "(기관)": ["KASI"], "(기관)": ["KDN"]}
-# 여러 기관이 함께 쓰는 상위 이름은 가리지 않는다(법령·규정 이름에 들어 있어 내용이 사라진다)
-KEEP = {"조달청", "국방부", "기후에너지환경부", "산학협력단"}
-SUFFIX = ["산학협력단", "대학교", "대학", "고등학교", "교육청", "교육원", "의료원", "과학기술원", "연구원", "연구소", "조달청",
-          "공사", "협회", "본부", "관리단", "통제소", "대"]
-
-
-def variants(org):
-    base = org.replace("(주)", "").strip()
-    parts = {base, base.replace(" ", "")} | set(base.split())
-    out = set()
-    for v in parts:
-        v = v.strip()
-        if v in KEEP:
-            continue
-        out.add(v)
-        out.add(v.replace("산학협력단", "").strip())
-        m = re.match(r"(.+?)대학교", v)
-        if m:
-            out |= {m.group(1) + "대학교", m.group(1) + "대"}
-        m = re.match(r"(.+?)대학$", v)
-        if m:
-            out |= {v, m.group(1) + "대"}
-        m = re.match(r"(.+?)(병원|연구원|과학기술원|공사|공단|의료원)", v)
-        if m:
-            out.add(m.group(0))
-    return sorted({v for v in out if len(v) >= 3 and v not in KEEP}, key=len, reverse=True)
-
-
-def rep_for(v):
-    for suf in SUFFIX:
-        if v.endswith(suf):
-            return "○○" + suf if suf != "산학협력단" else "○○대학교 산학협력단"
-    return "○○기관"
-
-
-NAME_LIST = sorted({v for o in ORGS for v in variants(o)}, key=len, reverse=True)
-ALIAS_LIST = sorted({a for o in ORGS for a in ALIASES.get(o, [])}, key=len, reverse=True)
-
-
-def mask(s):
-    if not MASK or not isinstance(s, str):
-        return s
-    for v in NAME_LIST:
-        if v in s:
-            s = s.replace(v, rep_for(v))
-    for al in ALIAS_LIST:
-        s = re.sub(r"(?<![A-Za-z])" + re.escape(al) + r"(?![A-Za-z])", "○○", s)
-    s = re.sub(r"[가-힣]{2,}대학교", "○○대학교", s)
-    s = re.sub(r"[가-힣]{2,}(고등학교|도서관|교육원)", r"○○\1", s)
-    s = re.sub(r"(?:www\.)?[a-z0-9-]+\.(?:ac|re)\.kr", "○○.ac.kr", s)
-    s = re.sub(r"\(?0\d{1,2}\)?[-. ]?\d{3,4}[-. ]\d{4}", "○○○-○○○○-○○○○", s)
-    s = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "○○@○○", s)
-    s = re.sub(r"(담당자?|문의)\s*[:：]?\s*[가-힣]{2,4}(?=\s|$|\(|,)", r"\1 ○○○", s)
-    return s
-
-
-def mask_all(x):
-    if isinstance(x, str):
-        return mask(x)
-    if isinstance(x, list):
-        return [mask_all(v) for v in x]
-    if isinstance(x, dict):
-        return {k: mask_all(v) for k, v in x.items() if k != "org"}
-    return x
-
-
-# ---------- 정답 ----------
+# ---------- 정답과 공고마다 데이터 ----------
 sets = json.loads((ROOT / "data/sets.json").read_text())
-answer_dirs = {k: ROOT / v for k, v in sets["answers"].items()}
-
-
-def answers_for(no, r):
-    out = []
-    for gname, grp in sets["groups"].items():
-        if gname not in ANSWER_LABEL or no not in grp["notices"]:
-            continue
-        p = answer_dirs[grp["answers"]] / f"{no}.json"
-        if not p.exists():
-            continue
-        g = json.loads(p.read_text())
-        diffs, ok, n = [], 0, 0
-        for f in FIELDS:
-            gv = g["qualifications"][f]["value"]
-            if not filled(gv):
-                continue
-            n += 1
-            if same(gv, r["qualifications"][f]["value"]):
-                ok += 1
-            else:
-                diffs.append({"field": FIELD_NAMES[f], "gold": " 또는 ".join(gv) if isinstance(gv, list) else gv,
-                              "tool": r["qualifications"][f]["value"]})
-        gl = g["verdict"]["label"]
-        out.append({"set": gname, "label": ANSWER_LABEL[gname], "kind": ANSWER_KIND[grp["answers"]],
-                    "gold": gl or "", "same": (gl == final(r)) if filled(gl) else None, "ok": ok, "n": n, "diffs": diffs})
-    return out
-
-
-def final(r):
-    return r["verdict"].get("final") or r["verdict"]["llm"]["label"]
-
-
-# ---------- 공고마다 데이터 ----------
-def evidence_index(c):
-    idx = []
-    for cond in c.get("eligibility", {}).get("conditions", []):
-        idx += cond.get("evidence", [])
-    for f in c.get("documentSignals", {}).get("legalAssessment", {}).get("findings", []):
-        idx += f.get("evidence", [])
-    return idx
-
-
-def locate(q, idx):
-    sq = squash(q)
-    for ev in idx:
-        for k in ("llmQuote", "quote"):
-            t = squash(ev.get(k) or "")
-            if t and sq and (t == sq or (len(t) >= 12 and (t in sq or sq in t))):
-                return {"doc": ev.get("documentName"), "offset": ev.get("offset"), "length": ev.get("length"),
-                        "exact": ev.get("quoteExact")}
-    return None
 
 
 def notice_data(no):
-    r, c = results[no], companies[no]
-    idx = evidence_index(c)
-    stage = {}
-    for u in r["usage"]:
-        st = u.get("stage", "?")
-        s = stage.setdefault(st, {"model": u["model"].replace("@claude-p", ""), "in": 0, "out": 0, "sec": 0.0, "usd": 0.0, "paid": u.get("usd_paid")})
-        s["in"] += u.get("input_tokens", 0)
-        s["out"] += u.get("output_tokens", 0)
-        s["sec"] += u.get("seconds", 0)
-        s["usd"] += u.get("usd_est") or 0
-    sig_on = {s["signal"]: s.get("detail") for s in r["review"]["signals"]}
-    find_by_quote = {}
-    for f in c.get("documentSignals", {}).get("legalAssessment", {}).get("findings", []):
-        find_by_quote[squash(f.get("excerpt", ""))] = f
-    toxic = []
-    for t in r["toxic"]:
-        f = find_by_quote.get(squash(t["quote"]), {})
-        ev = (f.get("evidence") or [{}])[0]
-        toxic.append({"type": t["type"], "title": f.get("title", ""), "quote": t["quote"], "why": t.get("why", ""),
-                      "conf": t.get("confidence", ""), "rule": t.get("source") == "rule",
-                      "loc": {"doc": ev.get("documentName"), "offset": ev.get("offset"), "length": ev.get("length"),
-                              "exact": ev.get("quoteExact")} if ev else None})
-    fields = []
-    for f in FIELDS:
-        q = r["qualifications"][f]
-        fc = r["field_confidence"][f]
-        d = r.get("decided", {}).get(f)
-        fields.append({"name": FIELD_NAMES[f], "value": q["value"], "detail": q.get("detail", ""),
-                       "acc": fc.get("measured_accuracy"), "label": fc.get("label"),
-                       "decide": {"choice": d["choice"], "p": max(d["probabilities"].values())} if d else None,
-                       "quotes": [{"text": qq, "loc": locate(qq, idx)} for qq in q.get("quotes", [])]})
-    conds = [{"kind": x["kind"], "what": x["what"], "quotes": [{"text": qq, "loc": locate(qq, idx)} for qq in x.get("quotes", [])]}
-             for x in r["verdict"]["llm"].get("conditions", [])]
-    bb = c["documentSignals"]["bidBlockingClauses"]
-    n = r["notice"]
-    d = {"no": no, "title": n["title"], "kind": org_kind(n["org"]), "method": n.get("method"),
-         "price": int(n["presumed_price"]) if str(n.get("presumed_price") or "").isdigit() else None,
-         "posted": (n.get("posted") or "")[:10], "deadline": n.get("qual_deadline"),
-         "final": final(r), "llm": {"label": r["verdict"]["llm"]["label"], "conf": r["verdict"]["llm"].get("confidence"),
-                                   "reason": r["verdict"]["llm"].get("reason", "")},
-         "code": {"label": r["verdict"]["code"]["label"], "why": r["verdict"]["code"].get("why", [])},
-         "conds": conds, "fields": fields, "toxic": toxic,
-         "signals": [{"name": lab, "on": key in sig_on, "detail": sig_on.get(key)} for key, lab in SIGNALS],
-         "gate": c["review"]["gate"], "excluded": bb["excluded"], "excludedWhy": bb.get("reasons", []),
-         "quotes": {"n": len(r["quote_check"]), "found": sum(q["found"] for q in r["quote_check"])},
-         "sec": round(sum(r["seconds"].values()), 1), "stages": stage,
-         "tokens": {"in": c["usage"]["inputTokens"], "out": c["usage"]["outputTokens"]},
-         "usd": c["usage"].get("costUsdEstimate"),
-         "answers": answers_for(no, r), "company": c}
-    prim = next((a for a in sorted(d["answers"], key=lambda a: sets["primary"].index(a["set"]) if a["set"] in sets["primary"] else 99)
-                 if a["same"] is not None), None)
-    d["primary"] = {"label": prim["label"], "same": prim["same"]} if prim else None
-    return mask_all(d)
+    r = results[no]
+    return notice_view(r, companies[no], mask, answers_for(no, r, sets, ROOT), sets["primary"])
 
 
 NOTICES = [notice_data(no) for no in results]
@@ -351,11 +162,26 @@ main { padding: 18px 24px 40px; }
 details summary { cursor: pointer; font-weight: 700; }
 pre.x-json { background: #1e2127; color: #e6e6e6; border-radius: 8px; padding: 12px; font-size: 12px; line-height: 1.5; overflow: auto; max-height: 480px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .x-empty { color: var(--muted); }
+.x-run { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.x-run input { font: inherit; font-size: 17px; font-family: Menlo, Consolas, monospace; padding: 6px 10px; border: 1.5px solid var(--ink2); border-radius: 8px; width: 15em; max-width: 100%; }
+.x-static { background: #fbfaf7; border: 1px dashed #c9c4b8; border-radius: 8px; padding: 4px 12px; }
+.x-static code, #rlive code { font-size: 13px; }
+.x-rhead { margin: 10px 0 6px; }
+.x-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.x-steps li { border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 13.5px; display: flex; flex-direction: column; color: var(--muted); }
+.x-steps li .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); margin-bottom: 3px; }
+.x-steps li .t { font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.x-steps li.on { border-color: var(--blue); color: var(--ink); font-weight: 700; }
+.x-steps li.on .dot { background: var(--blue); animation: xblink 1s infinite; }
+.x-steps li.done { color: var(--ink); }
+.x-steps li.done .dot { background: var(--green); }
+@keyframes xblink { 50% { opacity: .25; } }
 .x-small { display: none; }
 @media (max-width: 860px) {
   .x-explore { grid-template-columns: minmax(0, 1fr); }
   .x-list { max-height: 300px; }
   .x-small { display: block; }
+  .x-steps { grid-template-columns: minmax(0, 1fr); }
   header.x-top, main { padding-left: 14px; padding-right: 14px; }
   .x-tbl.fields thead { display: none; }
   .x-tbl.fields tr { display: block; border-bottom: 1px solid #e4e1da; padding: 6px 0; }
@@ -377,7 +203,7 @@ function showTab(id) {
   tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.pane === id));
   document.querySelectorAll('.x-pane').forEach(p => p.hidden = p.id !== id);
   if (id === 'pane-walk') fit();
-  history.replaceState(null, '', '#' + (id === 'pane-walk' ? 'walk' : 'explore'));
+  history.replaceState(null, '', '#' + id.slice(5));
 }
 tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.pane)));
 
@@ -433,19 +259,17 @@ function loc(l) {
   return `<div class="x-loc">${esc(l.doc)} · offset ${l.offset} · 길이 ${l.length}${l.exact ? ' · 원문과 글자 그대로 같음' : ''}</div>`;
 }
 const quotes = qs => qs.map(q => `<div class="x-quote">${esc(q.text)}${loc(q.loc)}</div>`).join('');
-function select(no, scroll) {
-  sel = no; renderList();
-  const n = D.notices.find(x => x.no === no);
+function detailHTML(n, withExcerpt) {
   const ans = n.answers.length ? n.answers.map(a => `<tr><td>${esc(a.label)}</td><td>${a.gold ? esc(a.gold) : '비어 있음'}</td>
      <td>${a.same == null ? '셈에서 뺌' : (a.same ? '같음' : '<b style="color:var(--red)">다름</b>')}</td><td>${a.ok}/${a.n}</td>
      <td>${a.diffs.map(d => `${esc(d.field)}: 정답 ${esc(d.gold)} / 도구 ${esc(d.tool)}`).join('<br>') || '-'}</td></tr>`).join('') : '';
   const st = n.stages, sec = k => st[k] ? st[k].sec.toFixed(1) + '초' : '-';
   const openai = Object.values(st).filter(s => !s.model.startsWith('claude')).reduce((a, s) => a + s.usd, 0);
   const claude = Object.values(st).filter(s => s.model.startsWith('claude')).reduce((a, s) => a + s.usd, 0);
-  const ex = (n.no === D.demoNo && D.excerpt) ? `<div class="x-card"><h2>원문에서 인용 찾기(데모 공고만)</h2>
+  const ex = (withExcerpt && n.no === D.demoNo && D.excerpt) ? `<div class="x-card"><h2>원문에서 인용 찾기(데모 공고만)</h2>
      <p class="x-note">저장소의 결과 사본에는 공고 원문 전문을 넣지 않았습니다. 데모 공고 한 건만 입찰참가자격 절을 넣고, 인용이 걸린 줄을 칠했습니다.</p>
      <div class="x-note">${esc(D.excerpt.doc)}</div><div class="x-src">${D.excerpt.lines.map(l => `<div><span class="ln">${l.n}</span><span class="${l.hl ? 'hl' : ''}">${esc(l.text)}</span></div>`).join('')}</div></div>` : '';
-  document.getElementById('xdetail').innerHTML = `
+  return `
   <div class="x-card x-head"><div class="x-loc">${esc(n.no)}</div><div class="tt">${esc(n.title)}</div>
     <div class="sub">${esc(n.kind)} · ${esc(n.method || '')} · 추정가격 ${won(n.price)} · 공고 ${esc(n.posted)} · 참가 등록 마감 ${esc(n.deadline || '-')}</div></div>
   <div class="x-card"><h2>③ 소기업 참여 판정</h2>
@@ -477,6 +301,10 @@ function select(no, scroll) {
   <div class="x-card"><h2>정답과 비교</h2>${ans ? `<div class="x-scroll"><table class="x-tbl"><thead><tr><th>정답</th><th>정답 판정</th><th>도구 판정과</th><th>항목 맞음</th><th>다른 항목</th></tr></thead><tbody>${ans}</tbody></table></div>` : '<div class="x-empty">이 공고에는 정답이 없습니다.</div>'}
     <p class="x-note">AI 참고 답은 다른 AI가 같은 판정 기준서로 만든 답이라 도구와 독립이 아닙니다. 직접 만든 정답은 제가 도구 결과를 보기 전에 만든 답입니다.</p></div>
   <div class="x-card"><details><summary>company.json 원문 보기</summary><pre class="x-json">${esc(JSON.stringify(n.company, null, 2))}</pre></details></div>`;
+}
+function select(no, scroll) {
+  sel = no; renderList();
+  document.getElementById('xdetail').innerHTML = detailHTML(D.notices.find(x => x.no === no), true);
   if (scroll && window.innerWidth <= 860) document.getElementById('xdetail').scrollIntoView({behavior: 'smooth'});
 }
 document.querySelectorAll('.x-chip[data-gate]').forEach(b => b.onclick = () => {
@@ -485,7 +313,54 @@ document.querySelectorAll('.x-chip[data-gate]').forEach(b => b.onclick = () => {
 document.getElementById('xdiff').onclick = ev => { diffOnly = !diffOnly; ev.currentTarget.setAttribute('aria-pressed', diffOnly); renderList(); };
 
 go(0); renderList(); select(D.demoNo in Object.fromEntries(D.notices.map(n => [n.no, 1])) ? D.demoNo : D.notices[0].no, false);
-showTab(location.hash === '#explore' ? 'pane-explore' : 'pane-walk');
+showTab({'#walk': 'pane-walk', '#explore': 'pane-explore'}[location.hash] || 'pane-run');
+
+// 실행하기: bid-judge serve로 띄운 곳에서만 실제로 돌린다. 정적으로 연 페이지는 안내만 한다
+const STEPS = [['collect', '받기'], ['extract', '글자 뽑기'], ['judge_qual', '① 참가자격과 ③ 판정'], ['judge_toxic', '② 독소 후보'], ['check', '④ 판정 모델과 다시 검사']];
+const rbtn = document.getElementById('rgo'), rno = document.getElementById('rno'), rmsg = document.getElementById('rmsg');
+let server = false, poll = null;
+function steps(j) {
+  document.getElementById('rsteps').innerHTML = STEPS.map(([k, lab]) => {
+    const s = j.stages[k], on = j.stage === k, done = s && s.end != null;
+    const t = s ? ((done ? s.end : j.elapsed) - s.start).toFixed(1) + '초' : (k === 'collect' && j.stages.extract ? '받아 둔 첨부를 씀' : '');
+    return `<li class="${on ? 'on' : done ? 'done' : ''}"><span class="dot"></span><span>${lab}</span><span class="t">${t}</span></li>`;
+  }).join('');
+}
+function showRun(j) {
+  steps(j);
+  const head = document.getElementById('rhead');
+  if (j.status === 'running') head.innerHTML = `<b>${esc(j.notice)}</b> 실행 중 · <span class="x-count">${j.elapsed.toFixed(1)}초</span>`;
+  if (j.status === 'error') head.innerHTML = `<b style="color:var(--red)">실패</b> · ${esc(j.error)} <span class="x-note">(${j.elapsed.toFixed(1)}초)</span>`;
+  if (j.status === 'done') {
+    const n = j.result;
+    const oa = Object.values(n.stages).filter(s => !s.model.startsWith('claude')).reduce((a, s) => a + s.usd, 0);
+    const cl = Object.values(n.stages).filter(s => s.model.startsWith('claude')).reduce((a, s) => a + s.usd, 0);
+    head.innerHTML = `<b>${esc(j.notice)}</b> 끝 · 이번 실행 <b>${j.elapsed.toFixed(1)}초</b>(판정 ${n.sec}초) · 인용 <b>${n.quotes.found}/${n.quotes.n}개</b>가 원문에 있음 · gate <b>${esc(n.gate)}</b><br>
+      비용(추정): OpenAI 몫 <b>${oa.toFixed(3)}달러</b>, Claude 몫 ${cl.toFixed(3)}달러는 구독으로 돌려 실제로 낸 돈 0 · 결과 폴더 <span class="x-loc">${esc(j.out)}</span>`;
+    document.getElementById('rdetail').innerHTML = detailHTML(n, false);
+  }
+  if (j.status !== 'running') { clearInterval(poll); poll = null; rbtn.disabled = false; }
+}
+async function runIt(ev) {
+  ev.preventDefault();
+  const no = rno.value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6,24}$/.test(no)) { rmsg.textContent = '공고번호는 영문 대문자와 숫자 6~24자입니다(예: R26BK01723365).'; return; }
+  rmsg.textContent = ''; rbtn.disabled = true; document.getElementById('rdetail').innerHTML = '';
+  document.getElementById('rprog').hidden = false;
+  const r = await fetch('/api/run', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({notice: no})});
+  const j = await r.json();
+  if (!r.ok) { rmsg.textContent = j.error; rbtn.disabled = false; return; }
+  const tick = async () => { const s = await (await fetch('/api/run/' + j.id)).json(); showRun(s); };
+  poll = setInterval(tick, 700); tick();
+}
+document.getElementById('rform').addEventListener('submit', runIt);
+document.getElementById('rwalk').onclick = () => showTab('pane-walk');
+fetch('/api/health').then(r => r.ok ? r.json() : null).catch(() => null).then(h => {
+  server = !!(h && h.ok);
+  document.getElementById(server ? 'rlive' : 'rstatic').hidden = false;
+  rbtn.disabled = !server;
+  if (server && h.busy) rmsg.textContent = '다른 실행이 진행 중입니다.';
+});
 """
 
 
@@ -506,11 +381,29 @@ def page():
 <h1>bid-judge 시연</h1>
 <p>나라장터 IT 장비 공고를 읽고 참가자격, 독소조항 후보, 소기업 판정, 신뢰도를 낸 결과입니다. 2026-12-14에 실제로 돌린 결과를 이 페이지 안에 넣어 두어서, 서버나 키 없이 열립니다. 발주기관 이름과 연락처는 가렸습니다. 자동 제외가 켜진 3건은 이 30건을 보고 고친 규칙(이미 '불가'이면 '처리 기간 모름' 신호를 뺌)으로 켜졌으므로, 새 공고에서 다시 재기 전까지는 낙관적인 결과입니다.</p>
 <div class="x-tabs" role="tablist">
-<button type="button" class="x-tab" role="tab" data-pane="pane-walk" aria-selected="true">따라 보기</button>
+<button type="button" class="x-tab" role="tab" data-pane="pane-run" aria-selected="true">실행하기</button>
+<button type="button" class="x-tab" role="tab" data-pane="pane-walk" aria-selected="false">따라 보기</button>
 <button type="button" class="x-tab" role="tab" data-pane="pane-explore" aria-selected="false">직접 보기(공고 30건)</button>
 </div></div></header>
 <main class="x-wrap">
-<section id="pane-walk" class="x-pane" role="tabpanel">
+<section id="pane-run" class="x-pane" role="tabpanel">
+<div class="x-card">
+<h2>공고 한 건 실행하기</h2>
+<form id="rform" class="x-run"><label for="rno" class="x-note">나라장터 공고번호</label>
+<input id="rno" name="notice" value="{DEMO_NO}" autocomplete="off" spellcheck="false" inputmode="latin" maxlength="24">
+<button type="submit" class="x-btn primary" id="rgo" disabled>실행</button></form>
+<p class="x-note">샘플 공고번호가 들어 있습니다. 다른 IT 장비 공고번호를 넣어도 됩니다. 한 건에 1분쯤 걸리고, OpenAI 추정 비용 상한은 0.3달러입니다.</p>
+<p class="x-note" id="rmsg" role="status" style="color:var(--red)"></p>
+<div id="rlive" hidden class="x-note">이 페이지는 <code>bid-judge serve</code>로 띄운 서버에서 열렸습니다. '실행'을 누르면 이 서버가 공고를 받아 실제로 판정합니다.</div>
+<div id="rstatic" hidden class="x-static">
+<p>이 페이지는 서버 없이 열려서 여기서는 실행하지 않습니다. 실제 실행은 저장소를 받아 <code>uv sync</code> 뒤 <code>.env</code>에 키(<code>DATA_GO_KR_KEY</code>, <code>OPENAI_API_KEY</code>)를 넣고 <code>.venv/bin/bid-judge serve</code>로 띄운 다음 <code>http://127.0.0.1:8765/demo.html</code>에서 하면 됩니다. ①③은 Claude Code(<code>claude -p</code>)로 돌리므로 로그인된 Claude Code도 필요합니다.</p>
+<p>같은 샘플 공고를 실제로 돌린 기록은 '따라 보기'에서 볼 수 있습니다. <button type="button" class="x-btn" id="rwalk">따라 보기로 가기</button></p>
+</div>
+<div id="rprog" hidden><div id="rhead" class="x-rhead"></div><ol class="x-steps" id="rsteps"></ol></div>
+</div>
+<div id="rdetail"></div>
+</section>
+<section id="pane-walk" class="x-pane" role="tabpanel" hidden>
 <div id="walkwrap"><div id="walk">{walk}</div></div>
 <div class="x-ctl"><button type="button" class="x-btn" id="wprev">이전</button><button type="button" class="x-btn primary" id="wnext">다음</button>
 <button type="button" class="x-btn" id="wplay">자동 재생</button><span class="x-count" id="wcount"></span>
@@ -533,16 +426,9 @@ def page():
 
 def check_names(html):
     """demo-v3를 만들 때 쓴 이름 검사를 넓힌 것. 하나라도 남으면 파일을 쓰지 않고 멈춘다."""
-    if not MASK:
-        return
-    left = [v for v in NAME_LIST if v in html]
-    left += [a for a in ALIAS_LIST if re.search(r"(?<![A-Za-z])" + re.escape(a) + r"(?![A-Za-z])", html)]
-    left += [m for m in set(re.findall(r"[가-힣]{2,}(?:대학교|고등학교|도서관|교육원)", html))]
+    left = mask.leftovers(html)
     if left:
-        sys.exit(f"기관 이름이 남았습니다(가리기 목록을 늘리세요): {sorted(set(left))[:20]}")
-    phones = re.findall(r"0\d{1,2}-\d{3,4}-\d{4}", html)
-    if phones:
-        sys.exit(f"전화번호가 남았습니다: {phones[:5]}")
+        sys.exit(f"기관 이름이나 전화번호가 남았습니다(가리기 목록을 늘리세요): {left[:20]}")
 
 
 if __name__ == "__main__":

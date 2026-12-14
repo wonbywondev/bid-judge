@@ -4,7 +4,9 @@ bid-judge eval <결과 폴더>... [--sets data/sets.json] [--answers 이름=폴�
                                           결과를 정답과 대 보고 정확도·gate별 틀린 판정·건당 시간과 비용을 낸다
 bid-judge run <공고번호>... [--backend claude|openai|local] [--toxic-backend 같은 선택지] [--decide] [--model M] [--base-url URL]
                                           [--max-usd 1.0] [--out data/runs/<시각>]
-                                          받아 둔 첨부로 판정해 결과를 쓴다"""
+                                          받아 둔 첨부로 판정해 결과를 쓴다
+bid-judge serve [--host 127.0.0.1] [--port 8765]
+                                          docs/를 보여 주고, 시연 페이지(/demo.html)의 '실행하기'로 공고 한 건을 판정한다"""
 import argparse
 import datetime as dt
 import json
@@ -18,10 +20,13 @@ from . import RUNS, company, confidence, docs as D, judge as J, llm, report, sel
 class Clock:
     """단계마다 걸린 초를 모은다."""
 
-    def __init__(self):
+    def __init__(self, on_start=None):
         self.seconds = {}
+        self.on_start = on_start
 
     def __call__(self, stage, fn, *a, **kw):
+        if self.on_start:
+            self.on_start(stage)
         t = time.perf_counter()
         try:
             return fn(*a, **kw)
@@ -29,8 +34,8 @@ class Clock:
             self.seconds[stage] = round(self.seconds.get(stage, 0.0) + time.perf_counter() - t, 3)
 
 
-def run_notice(no, backend, out_dir, toxic_backend=None, use_decide=False):
-    clock = Clock()
+def run_notice(no, backend, out_dir, toxic_backend=None, use_decide=False, on_stage=None):
+    clock = Clock(on_stage)
     folder = D.notice_folder(no)
     docs = clock("docs", D.notice_docs, no, folder)
     units, unit_errors = clock("units", U.notice_units, docs, "E1")
@@ -53,6 +58,8 @@ def run_notice(no, backend, out_dir, toxic_backend=None, use_decide=False):
         decided, sec, u = clock("decide", J.decide_check, units, qual_ids, folder)
         usage.append({**u, "seconds": round(sec, 3), "stage": "decide"})
 
+    if on_stage:
+        on_stage("confidence")
     t = time.perf_counter()
     code = J.code_check(answer)
     quotes = J.check_quotes(answer, toxic, read, units)
@@ -97,9 +104,11 @@ def cmd_run(a):
               "decide": a.decide,
               "notices": {}}
     results = []
+    # serve가 이 줄로 시연 화면의 단계 막대를 움직인다
+    on_stage = (lambda st: print(f"@stage {st}", flush=True)) if a.progress else None
     for no in a.notices:
         try:
-            r = run_notice(no, backend, run_dir / no, toxic_backend, a.decide)
+            r = run_notice(no, backend, run_dir / no, toxic_backend, a.decide, on_stage)
         except llm.BudgetExceeded as e:
             results.append({"no": no, "error": f"멈춤: {e}"})
             print(f"{no}: 멈춤 {e}", flush=True)
@@ -179,6 +188,11 @@ def cmd_collect(a):
     return 0
 
 
+def cmd_serve(a):
+    from .serve import serve
+    return serve(a.host, a.port)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="bid-judge", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -195,6 +209,7 @@ def main(argv=None):
     r.add_argument("--base-url", help="local 서버 주소(기본 http://localhost:8000/v1)")
     r.add_argument("--max-usd", type=float, default=1.0, help="openai 백엔드의 이번 실행 추정 달러 상한")
     r.add_argument("--out", help="결과 폴더(기본 data/runs/<시각>)")
+    r.add_argument("--progress", action="store_true", help="단계가 시작할 때마다 '@stage <단계>' 줄을 찍는다(serve가 쓴다)")
     e = sub.add_parser("export", help="인용 검사·재검토 신호 다시 내기와 회사 칸 이름(company.json) 쓰기")
     e.add_argument("run_dir")
     v = sub.add_parser("eval", help="결과를 정답과 대 보기(정확도, gate별 틀린 판정, 건당 시간·비용)")
@@ -202,8 +217,11 @@ def main(argv=None):
     v.add_argument("--sets", default="data/sets.json", help="채점 묶음과 정답 폴더")
     v.add_argument("--answers", action="append", help="정답 폴더 바꾸기: 이름=폴더(예: reference-ai=<폴더>)")
     v.add_argument("--out", help="JSON 결과 파일(기본 data/eval/<마지막 결과 폴더 이름>.json)")
+    s = sub.add_parser("serve", help="docs/를 보여 주고 시연 페이지의 '실행하기'에 공고 한 건 판정을 연다")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8765)
     a = ap.parse_args(argv)
-    return {"run": cmd_run, "collect": cmd_collect, "export": cmd_export, "eval": cmd_eval}[a.cmd](a)
+    return {"run": cmd_run, "collect": cmd_collect, "export": cmd_export, "eval": cmd_eval, "serve": cmd_serve}[a.cmd](a)
 
 
 if __name__ == "__main__":
