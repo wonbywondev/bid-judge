@@ -363,6 +363,8 @@ def index(pages):
         for f, t, m in [("eval.md", "평가", "회차 표, 틀린 사례, 숫자를 다시 내는 명령"),
                         ("decisions.md", "갈림길과 버린 안", "고른 안마다 버린 안이 실패하는 모습"),
                         ("toxic-cases.md", "독소조항 실사례 모음", "사례 114건, 기관·업체 이름은 뺌")])
+    cards += ('<div class="card"><h3><a href="demo.html">시연 페이지: 직접 써 보기</a></h3>'
+              '<div class="meta">공고 한 건을 실제로 돌린 기록을 따라 보고, 공고 30건의 결과를 골라 봄</div></div>')
     cards = f'<div class="cards">{cards}</div>'
     md = fill((ROOT / "docs/overview.md").read_text().replace("{{cards}}", cards))
     title = md.splitlines()[0].lstrip("# ").strip()
