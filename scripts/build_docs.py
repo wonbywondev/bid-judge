@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/wonbywondev/bid-judge"
 DOCS = [("report.md", "결과 보고서", "과제 1 · A4 3장 이내"),
         ("task2-gpu.md", "사내 GPU를 이렇게 쓰자", "과제 2 · A4 1~2장"),
-        ("task3-sales.md", "첫 유료 고객 10곳", "과제 3 · A4 1장")]
+        ("task3-sales.md", "첫 유료 고객 10곳", "과제 3 · A4 1장"),
+        ("judge-model.md", "판정 모델 부록", "판정 모델 실험과 단계별 LoRA 학습")]
 
 # 인쇄 모양은 분량을 잰 기존 PDF 모양 그대로 둔다. 화면 모양만 따로 키운다.
 CSS = """
