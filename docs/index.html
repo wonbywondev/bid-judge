@@ -101,6 +101,15 @@ a { color: #1d5fbf; }
   .c1 { background: #6b7280; } .c2 { background: #8a919c; } .c3 { background: #a7adb6; } .c4, .c5, .c6 { background: #c9cdd3; }
   .note { font-size: 13px; color: #666; margin: 2px 0 0; }
   .tsvg { width: 100%; height: auto; max-width: 760px; display: block; }
+  .fig { margin: 14px 0 6px; } .flow-svg { width: 100%; height: auto; display: block; }
+  .figcap { font-size: 13.5px; color: #555; margin: 2px 0 12px; }
+}
+@media print {
+  .screen-only { display: none; }
+  .fig { margin: 5pt 0 2pt; } .flow-svg { width: 100%; height: auto; display: block; }
+  .figcap { font-size: 8pt; color: #555; margin: 0 0 4pt; }
+  td:first-child, th:first-child { min-width: 5.2em; }
+  tr { break-inside: avoid; }
 }
 </style></head><body><nav><a href="index.html" class=on>처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html">사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html">첫 유료 고객 10곳</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a></nav><main><h1>입찰 공고 판정 도구: 과제 제출</h1>
 <p class="byline">원성일 · 2026-12-14 · 일렉테리어 AI 프로블럼 솔버 과제</p>
@@ -299,16 +308,11 @@ a { color: #1d5fbf; }
 </tbody>
 </table>
 <p>공고 원본 파일은 저장소에 넣지 않았습니다. 30건의 실행 결과는 공고 문서 전문을 빼고 연락처를 가린 사본으로 넣었습니다(<code>data/results/20261214</code>).</p>
-<h2 id="s6">6. 도구가 하는 일: 여섯 단계를 거쳐 회사 칸 모양의 결과를 냅니다</h2>
+<h2 id="s6">6. 도구가 하는 일: AI가 읽고 판정하면, 코드가 다시 검사해 회사 칸 모양으로 냅니다</h2>
 
-<div class="flow">
-<div class="step"><b>받기</b><span>공고번호로 API 값과 첨부를 받음</span></div>
-<div class="step"><b>글자 뽑기</b><span>HWP·HWPX·PDF. 표는 행마다 머리글을 붙임</span></div>
-<div class="step"><b>고르기</b><span>참가자격 근거가 있을 덩어리, 독소조항이 몰리는 구역</span></div>
-<div class="step"><b>①③ 판정</b><span>Claude Sonnet 5.5가 9칸을 인용과 함께 채우고 판정. 규칙 판정을 나란히 냄</span></div>
-<div class="step"><b>② 독소 후보</b><span>gpt-6.1-sol이 규격서와 장비·조건 절을 통째로 읽고 12유형 후보를 냄</span></div>
-<div class="step"><b>④ 신뢰도</b><span>인용 검사, 칸별 신뢰도, 판정 모델 확률, 재검토 신호, gate</span></div>
-</div>
+<div class="fig"><svg class="flow-svg" viewBox="0 0 750 214" role="img" aria-label="도구 흐름: 받기, 읽기, 판정, 검사, 결과" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker></defs><text x="49" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">받기</text><text x="179" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">읽기</text><text x="379" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">판정</text><text x="550" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">검사</text><text x="697" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">결과</text><path d="M98,104.0 C110.0,104.0 110.0,104.0 121,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M236,104.0 C270.0,104.0 270.0,49.0 303,49.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><rect x="242.0" y="67.5" width="56.0" height="16" rx="4" fill="#fff"/><text x="270.0" y="79.5" font-size="10" fill="#5f6b77" text-anchor="middle">근거 부분</text><path d="M236,104.0 C270.0,104.0 270.0,159.0 303,159.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><rect x="242.0" y="122.5" width="56.0" height="16" rx="4" fill="#fff"/><text x="270.0" y="134.5" font-size="10" fill="#5f6b77" text-anchor="middle">독소 구역</text><path d="M379.0,76 L379.0,82" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M454,49.0 C469.0,49.0 469.0,104.0 483,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M454,104.0 C469.0,104.0 469.0,104.0 483,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M454,159.0 C469.0,159.0 469.0,104.0 483,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M616,104.0 C630.0,104.0 630.0,104.0 643,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><rect x="0" y="77.0" width="98" height="54" rx="9" fill="#f3f4f6" stroke="#d0d5db" stroke-width="1"/><text x="49.0" y="94.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">공고번호</text><text x="49.0" y="109.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">나라장터 API로</text><text x="49.0" y="124.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">공고 값·첨부 받기</text><rect x="122" y="77.0" width="114" height="54" rx="9" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/><text x="179.0" y="94.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">글자 뽑기</text><text x="179.0" y="109.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">HWP·HWPX·PDF</text><text x="179.0" y="124.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">표는 행마다 머리글</text><rect x="304" y="22" width="150" height="54" rx="9" fill="#fff" stroke="#8a94a0" stroke-width="1.3"/><text x="379.0" y="39.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">① 참가자격 9칸</text><text x="379.0" y="54.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">③ 판정과 원문 인용</text><text x="379.0" y="69.1" font-size="11" font-weight="400" fill="#5f6b77" text-anchor="middle">AI · Claude Sonnet 5.5</text><rect x="304" y="83" width="150" height="42" rx="9" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/><text x="379.0" y="101.6" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">③ 규칙 판정</text><text x="379.0" y="116.9" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">법령 조문을 옮긴 규칙</text><rect x="304" y="132" width="150" height="54" rx="9" fill="#fff" stroke="#8a94a0" stroke-width="1.3"/><text x="379.0" y="149.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">② 독소 후보 12유형</text><text x="379.0" y="164.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">원문 인용과 이유</text><text x="379.0" y="179.1" font-size="11" font-weight="400" fill="#5f6b77" text-anchor="middle">AI · gpt-6.1-sol</text><rect x="484" y="36" width="132" height="136" rx="9" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/><text x="550.0" y="72.6" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">④ 다시 검사</text><text x="550.0" y="87.8" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">인용을 원문과 대조</text><text x="550.0" y="102.3" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">LLM·규칙 판정 비교</text><text x="550.0" y="116.9" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">판정 모델 확률</text><text x="550.0" y="131.4" font-size="11" font-weight="400" fill="#5f6b77" text-anchor="middle">AI · gpt-decision</text><text x="550.0" y="145.9" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">재검토 신호 5가지</text><rect x="644" y="62" width="106" height="84" rx="9" fill="#f3f4f6" stroke="#d0d5db" stroke-width="1"/><text x="697.0" y="79.8" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">company.json</text><text x="697.0" y="95.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">gate</text><text x="697.0" y="109.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">OK·PROVISIONAL</text><text x="697.0" y="124.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">·BLOCKED</text><text x="697.0" y="138.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">자동 제외 여부</text><rect x="488" y="195" width="14" height="12" rx="3" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.4"/><text x="507" y="205" font-size="11" fill="#3d4650">코드가 하는 일</text><rect x="600" y="195" width="14" height="12" rx="3" fill="#fff" stroke="#8a94a0" stroke-width="1.3"/><text x="619" y="205" font-size="11" fill="#3d4650">AI(LLM)가 하는 일</text></svg></div>
+
+<p class="figcap">공고번호를 넣으면 코드가 글자를 뽑고 근거가 있을 부분과 독소조항이 몰리는 구역을 고릅니다. AI가 읽고 판정하면, 코드가 법령 규칙과 원문 대조로 다시 검사합니다.</p>
 
 <ul>
 <li><strong>참가자격 9칸</strong>: 규모 제한, 직접생산확인, 제조·공급, 지역, 실적, 인증, 기타 자격, 공동수급, 제조사 확약서입니다. 칸마다 원문 인용이 붙습니다.</li>
@@ -433,7 +437,7 @@ a { color: #1d5fbf; }
 <li>인용 23개가 모두 원문에 글자 그대로 있었고, 재검토 신호는 없었습니다. 그래서 <code>gate</code>는 OK입니다.</li>
 <li>LLM과 규칙이 모두 불가이고 신호와 인용 실패가 없어 <code>bidBlockingClauses.excluded</code>가 켜졌습니다. 30건 가운데 이렇게 켜진 3건은 모두 정답도 불가였습니다.</li>
 <li>확약서 칸은 잰 정확도가 0.73이라 '낮음'으로 표시해, 사람이 근거를 먼저 보게 합니다.</li>
-<li>처리 시간은 47.7초(①③ 22.6초, ② 24.5초)였습니다. 비용은 공개 가격으로 셈하면 0.25달러이고, Claude는 구독으로 돌려 실제로 낸 돈은 OpenAI 몫 0.035달러였습니다.</li>
+<li>처리 시간은 47.7초(①③ 22.6초, ② 24.5초)였습니다. 비용은 응답의 토큰 수에 공개 가격을 곱하면 0.25달러(추정)입니다. 그 가운데 Claude 몫은 구독으로 돌려 실제로 낸 돈이 0이고, OpenAI 몫은 0.035달러(추정)입니다.</li>
 </ul>
 </div>
 <div class="sample warn">
@@ -458,7 +462,7 @@ a { color: #1d5fbf; }
 </div>
 
 <ul>
-<li><strong>성일 정답 10건 비교</strong>: 위 막대는 최종 도구로 공고 30건을 돌린 결과라, 성일 정답 가운데 공고 7건만 들어 있습니다. 사전규격 짝 3건까지 10건 전체는 같은 Claude Sonnet으로 두 번씩 돌린 모델 비교 실험에서 비교했습니다. 칸 정확도는 처음 정답 기준 0.84·0.82, 검토 반영 정답 기준 0.99·0.98이었고, 판정은 처음 정답과 0/10, 검토 반영 정답과 9/10이 같았습니다.</li>
+<li><strong>성일 정답 10건 비교</strong>: 위 막대는 최종 도구로 공고 30건을 돌린 결과라, 성일 정답 가운데 공고 7건만 들어 있습니다. 사전규격 짝 3건까지 10건 전체는 같은 Claude Sonnet으로 두 번씩 돌린 모델 비교 실험에서 비교했습니다. 칸 정확도는 처음 정답 기준 0.84·0.82, 검토 반영 정답 기준 0.99·0.98이었고, 판정은 처음 정답과 0/8(정답 판정이 비어 있는 2건 뺌), 검토 반영 정답과 9/10이 같았습니다.</li>
 <li><strong>처음 정답과 판정이 하나도 맞지 않은 까닭</strong>: 성일이 처음 적은 판정은, 성일이 직접 적은 칸 값에 성일이 정한 판정 규칙을 적용한 결과와도 맞지 않았습니다. 그래서 이 숫자는 도구보다 사람의 직관과 규칙 사이의 차이를 잽니다. 판정을 규칙으로 코드에 두고 LLM 판정과 나란히 보이는 까닭입니다.</li>
 </ul>
 <p class="cap">독소조항: 고친 문장을 짚기는 하지만, 고친 뒤 규격서에서도 같은 자리를 짚습니다</p>
@@ -474,7 +478,7 @@ a { color: #1d5fbf; }
 <p><svg class="tsvg" viewBox="0 0 760 112" role="img" aria-label="공고 30건의 처리 시간"><line x1="30" y1="88" x2="730" y2="88" stroke="#bbb"/><line x1="30.0" y1="88" x2="30.0" y2="92" stroke="#999"/><text x="30.0" y="106" font-size="12" text-anchor="middle" fill="#666">0초</text><line x1="146.7" y1="88" x2="146.7" y2="92" stroke="#999"/><text x="146.7" y="106" font-size="12" text-anchor="middle" fill="#666">20초</text><line x1="263.3" y1="88" x2="263.3" y2="92" stroke="#999"/><text x="263.3" y="106" font-size="12" text-anchor="middle" fill="#666">40초</text><line x1="380.0" y1="88" x2="380.0" y2="92" stroke="#999"/><text x="380.0" y="106" font-size="12" text-anchor="middle" fill="#666">60초</text><line x1="496.7" y1="88" x2="496.7" y2="92" stroke="#999"/><text x="496.7" y="106" font-size="12" text-anchor="middle" fill="#666">80초</text><line x1="613.3" y1="88" x2="613.3" y2="92" stroke="#999"/><text x="613.3" y="106" font-size="12" text-anchor="middle" fill="#666">100초</text><line x1="730.0" y1="88" x2="730.0" y2="92" stroke="#999"/><text x="730.0" y="106" font-size="12" text-anchor="middle" fill="#666">120초</text><line x1="280.5" y1="20" x2="280.5" y2="88" stroke="#1d5fbf" stroke-width="1.5"/><text x="285.5" y="22" font-size="12.5" fill="#1d5fbf">중앙값 43초</text><line x1="613.3" y1="20" x2="613.3" y2="88" stroke="#1f2933" stroke-dasharray="4 3"/><text x="608.3" y="22" font-size="12.5" fill="#1f2933" text-anchor="end">100초</text><circle cx="178.8" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01768180 · 25.5초</title></circle><circle cx="180.5" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01708358 · 25.8초</title></circle><circle cx="182.8" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01813778 · 26.2초</title></circle><circle cx="184.0" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01751665 · 26.4초</title></circle><circle cx="200.9" cy="52" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01716642 · 29.3초</title></circle><circle cx="203.2" cy="39" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01722433 · 29.7초</title></circle><circle cx="205.6" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01751804 · 30.1초</title></circle><circle cx="209.7" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01728676 · 30.8초</title></circle><circle cx="214.9" cy="52" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01830041 · 31.7초</title></circle><circle cx="229.5" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01716675 · 34.2초</title></circle><circle cx="238.8" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01779838 · 35.8초</title></circle><circle cx="256.9" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01776590 · 38.9초</title></circle><circle cx="271.5" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01766765 · 41.4초</title></circle><circle cx="272.7" cy="52" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01788858 · 41.6초</title></circle><circle cx="279.1" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01719366 · 42.7초</title></circle><circle cx="282.0" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01774857 · 43.2초</title></circle><circle cx="307.7" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01785952 · 47.6초</title></circle><circle cx="308.2" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01723365 · 47.7초</title></circle><circle cx="312.9" cy="52" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01730719 · 48.5초</title></circle><circle cx="316.4" cy="39" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01802443 · 49.1초</title></circle><circle cx="322.8" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01784553 · 50.2초</title></circle><circle cx="334.5" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01789103 · 52.2초</title></circle><circle cx="336.8" cy="52" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01754309 · 52.6초</title></circle><circle cx="360.2" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01765813 · 56.6초</title></circle><circle cx="361.9" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01781357 · 56.9초</title></circle><circle cx="370.7" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01813319 · 58.4초</title></circle><circle cx="426.1" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01776394 · 67.9초</title></circle><circle cx="433.7" cy="65" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01740438 · 69.2초</title></circle><circle cx="528.8" cy="78" r="5.5" fill="#a9bfdf" stroke="#fff" stroke-width="1.5"><title>R26BK01840177 · 85.5초</title></circle><circle cx="662.3" cy="78" r="5.5" fill="#1f2933" stroke="#fff" stroke-width="1.5"><title>R26BK01740197 · 108.4초</title></circle></svg></p>
 <ul>
 <li>30건을 3개씩 동시에 돌렸고, 건당 시간은 중앙값 43초였습니다. 100초를 넘은 1건은 입력이 26.6만 토큰인 가장 큰 공고였습니다.</li>
-<li>비용은 OpenAI 몫(②와 판정 모델)이 0.034달러/건입니다. Claude(①③)는 구독으로 돌려 실제로 낸 돈은 0이고, 공개 가격으로 셈하면 0.092달러/건입니다.</li>
+<li>비용은 응답의 토큰 수에 공개 가격을 곱한 추정으로, OpenAI 몫(②와 판정 모델)이 0.034달러/건입니다. Claude(①③)는 구독으로 돌려 실제로 낸 돈은 0이고, 공개 가격으로 셈하면 0.092달러/건입니다.</li>
 </ul>
 <p class="cap">틀린 사례와 원인</p>
 
@@ -592,13 +596,13 @@ a { color: #1d5fbf; }
 </table>
 <h2 id="s10">10. AI와 일한 방식: 결정은 성일이, 실행과 검증은 Claude Code가 맡고, 모든 결정을 기록했습니다</h2>
 
-<p>이 과제는 처음부터 끝까지 Claude Code(Claude Opus 5.5)와 함께 했습니다. Claude Code가 조사, 코드, 실험, 채점, 문서 초안을 맡았고, 성일은 방향과 기준을 정하고 결과를 검토했습니다. 닷새 동안의 결정과 지적, 실행과 실수를 모두 작업 로그에 남겼고, 실수마다 다음에 지킬 교훈을 적었습니다. 이 절은 그 기록에서 뽑았습니다.</p>
+<p>이 과제는 처음부터 끝까지 Claude Code(Claude Opus 5.5)와 함께 했습니다. Claude Code가 조사, 코드, 실험, 채점, 문서 초안을 맡았고, 성일은 방향과 기준을 정하고 결과를 검토했습니다. 엿새 동안의 결정과 지적, 실행과 실수를 모두 작업 로그에 남겼고, 실수마다 다음에 지킬 교훈을 적었습니다. 이 절은 그 기록에서 뽑았습니다.</p>
 <p class="cap">작업 로그 308건: 누가 무엇을 했나</p>
 
 <div class="stack">
 <div class="srow"><span class="sl">성일 54건</span><span class="st"><span class="sg s1" style="flex:42">결정 42</span><span class="sg s2" style="flex:10">지적 10</span><span class="sg s3" style="flex:2"></span></span></div>
 <div class="srow"><span class="sl">Claude Code 253건</span><span class="st"><span class="sg c1" style="flex:105">계획 105</span><span class="sg c2" style="flex:87">실행·정리 87</span><span class="sg c3" style="flex:32">측정 32</span><span class="sg c4" style="flex:12"></span><span class="sg c5" style="flex:10"></span><span class="sg c6" style="flex:7"></span></span></div>
-<p class="note">Claude Code의 나머지는 깨달음 12건, 실수 기록 10건, 성일이 맡긴 결정 7건입니다. 성일의 나머지 2건은 실행 1건과 좋았던 발상 기록 1건입니다.</p>
+<p class="note">Claude Code의 나머지는 깨달음 12건, 실수 기록 10건, 성일이 맡긴 결정 7건입니다. 성일의 나머지 2건은 실행 1건과 좋았던 발상 기록 1건이고, 그 밖에 자동으로 적힌 기록이 1건 있습니다.</p>
 </div>
 
 <p><strong>일한 방식</strong></p>
@@ -721,7 +725,7 @@ a { color: #1d5fbf; }
 <li>판정 모델이 숫자만 낸다는 한계를 짚어 판정마다 원문 근거를 내게 했고, 독소조항이 몰리는 절을 통째로 AI에 넣어 보자고 제안했습니다.</li>
 <li>공고 제목 구조를 나누는 규칙을 실제 공고를 보며 정했습니다. 계약 위험 조항은 다음 단계로 미뤘고, 실험마다 비용 상한을 정했습니다.</li>
 </ul>
-<h2 id="s11">11. 진행 과정: 닷새 동안 조사, 수집, 근거, 실험, 정답, 평가 순서로 했습니다</h2>
+<h2 id="s11">11. 진행 과정: 엿새 동안 조사, 수집, 근거, 실험, 정답, 평가 순서로 했습니다</h2>
 
 <table>
 <thead>
@@ -762,7 +766,7 @@ a { color: #1d5fbf; }
 <ul>
 <li><strong>G2B Masters의 빈자리를 바로 채웁니다.</strong> 결과가 회사 칸 이름으로 나오고, 인용마다 문서 이름, 위치(<code>offset</code>), 길이가 붙습니다. 회사 백엔드의 인용 검사 방식으로도 통과 여부를 함께 냅니다.</li>
 <li><strong>사람이 볼 곳을 좁힙니다.</strong> 30건 가운데 14건은 재검토 신호 없이 확정됐고, 그 가운데 13건이 정답과 같았습니다. 나머지는 왜 다시 봐야 하는지(신호 이름)와 근거 원문이 함께 나옵니다.</li>
-<li><strong>"입찰 불가" 자동 제외를 안전하게 켭니다.</strong> 켜진 3건은 모두 정답도 불가였고, 공고 안의 모순처럼 잘못 제외될 뻔한 건은 재검토로 넘어갔습니다.</li>
+<li><strong>"입찰 불가" 자동 제외를 좁게 켭니다.</strong> 켜진 3건은 모두 정답(AI 참고 답 2건, 성일 검토 반영 정답 1건)도 불가였고, 공고 안의 모순처럼 잘못 제외될 뻔한 건은 재검토로 넘어갔습니다. 다만 3건이 켜진 것은 결과를 본 뒤 고친 규칙 때문이라, 새 공고에서 다시 재기 전까지는 낙관적인 값입니다.</li>
 <li><strong>판정마다 근거 조문과 사례가 있어 고객에게 설명할 수 있습니다.</strong> "왜 불가인가"에 법령 조문과 원문 인용으로 답합니다.</li>
 <li><strong>독소조항을 근거와 함께 짚습니다.</strong> 조사한 범위에서는 물품 규격서의 독소조항을 짚어 주는 민간 서비스를 찾지 못했습니다. 과제 3은 이 기능을 앞세웁니다.</li>
 <li><strong>운영비가 작습니다.</strong> 건당 약 0.13달러(공개 가격 기준)라, 3개월 동안 나온 IT 장비 공고 1,538건을 모두 돌려도 약 194달러입니다[추정: 건당 0.126달러 × 1,538건].</li>

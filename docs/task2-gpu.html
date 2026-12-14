@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>과제 2. 사내 GPU(RTX PRO 6000 Blackwell 96GB 1장)를 이렇게 쓰자</title><style>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>과제 2. 사내 GPU에는 판정 모델을 올리고, 남는 시간에 학습시킵니다</title><style>
 @page { size: A4; margin: 16mm 16mm 15mm 16mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #888; } }
 body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; color: #111; }
 table { border-collapse: collapse; width: 100%; }
@@ -101,9 +101,18 @@ a { color: #1d5fbf; }
   .c1 { background: #6b7280; } .c2 { background: #8a919c; } .c3 { background: #a7adb6; } .c4, .c5, .c6 { background: #c9cdd3; }
   .note { font-size: 13px; color: #666; margin: 2px 0 0; }
   .tsvg { width: 100%; height: auto; max-width: 760px; display: block; }
+  .fig { margin: 14px 0 6px; } .flow-svg { width: 100%; height: auto; display: block; }
+  .figcap { font-size: 13.5px; color: #555; margin: 2px 0 12px; }
 }
-</style></head><body><nav><a href="index.html">처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html" class=on>사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html">첫 유료 고객 10곳</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a><a href="task2-gpu.pdf">PDF</a></nav><main><h1>과제 2. 사내 GPU(RTX PRO 6000 Blackwell 96GB 1장)를 이렇게 쓰자</h1>
-<p>원성일 · 2026-12-14 · [실측]은 제가 직접 잰 값, [원문]은 출처를 열어 확인한 값, [추정]은 그 둘로 계산한 값, [가정]은 회사 사정을 몰라 둔 값입니다.</p>
+@media print {
+  .screen-only { display: none; }
+  .fig { margin: 5pt 0 2pt; } .flow-svg { width: 100%; height: auto; display: block; }
+  .figcap { font-size: 8pt; color: #555; margin: 0 0 4pt; }
+  td:first-child, th:first-child { min-width: 5.2em; }
+  tr { break-inside: avoid; }
+}
+</style></head><body><nav><a href="index.html">처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html" class=on>사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html">첫 유료 고객 10곳</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a><a href="task2-gpu.pdf">PDF</a></nav><main><h1>과제 2. 사내 GPU에는 판정 모델을 올리고, 남는 시간에 학습시킵니다</h1>
+<p>원성일 · 2026-12-14 · [실측]은 제가 직접 잰 값, [원문]은 출처를 열어 확인한 값, [추정]은 그 둘로 계산한 값, [가정]은 회사 사정을 몰라 둔 값입니다. <strong>판정 모델</strong>은 글을 쓰지 않고 선택지마다 확률만 내는 작은 모델, <strong>생성형 LLM</strong>은 답과 인용을 글로 쓰는 모델, <strong>칸</strong>은 참가자격 9항목, <strong>L4</strong>는 실험에 빌린 클라우드 GPU(24GB)입니다.</p>
 <table>
 <thead>
 <tr>
@@ -114,186 +123,137 @@ a { color: #1d5fbf; }
 <tbody>
 <tr>
 <td>오픈 모델</td>
-<td>kanana-2-v-decide-3b(카카오, 3.67B 판정 모델). GPU를 통째로 쓸 수 있을 때만 생성형 Qwen3.8-27B</td>
+<td>칸 판정은 새로 올리는 판정 모델 kanana-2-v-decide-3b(카카오, 3.67B)가 맡고, 근거 인용과 독소 후보처럼 글을 쓰는 일은 회사가 LM Studio로 이미 돌리는 생성형 LLM과 나눠 씁니다. GPU를 통째로 쓸 수 있으면 글 쓰는 몫을 Qwen3.8-27B로 옮깁니다</td>
 </tr>
 <tr>
 <td>양자화</td>
-<td>kanana는 하지 않습니다(BF16, 가중치 7.3GB). Qwen3.8-27B는 FP8</td>
+<td>kanana는 작아서 하지 않습니다(BF16, 가중치 7.3GB). Qwen3.8-27B는 공식 FP8(가중치 30.9GB[원문])</td>
 </tr>
 <tr>
 <td>필요한 메모리</td>
-<td>kanana 최대 9.6GB[실측], Qwen3.8-27B FP8 52~57GB[추정]</td>
+<td>kanana 최대 9.6GB[실측]. Qwen3.8-27B FP8은 동시 처리와 문맥을 더해 52~57GB[추정]</td>
 </tr>
 <tr>
 <td>예상 처리 속도</td>
-<td>kanana는 L4에서 공고 1건 9칸 중앙 7.1초[실측]. RTX PRO 6000은 L4보다 큰 카드라 이보다 빠르다고 봅니다[추정]</td>
+<td>kanana는 L4에서 공고 1건 9칸을 중앙 7.1초, 가장 긴 공고도 63초에 판정했습니다[실측]. RTX PRO 6000에서는 첫날 같은 33건으로 다시 잽니다</td>
 </tr>
 <tr>
 <td>API보다 얼마나 떨어지나</td>
-<td>칸 정확도 0.84 대 0.93~0.99[실측]. 확률 0.9 이상 칸만 맡기면 차이가 0~0.01[실측]. 확인하는 법은 5절</td>
+<td>칸 정확도 kanana 0.84, API 생성형 0.93~0.99[실측]. 확률 0.9 이상 칸만 kanana 값으로 바꾸면 LLM만 쓸 때와 ±0.01 안[실측]. 확인은 과제 1의 정답과 채점기에 모델만 바꿔 셉니다(5절)</td>
+</tr>
+<tr>
+<td>직접 돌려 본 결과</td>
+<td>kanana(정답 33건, 고친 규격 짝 32건)와 Qwen3.5-4B(정답 7건)를 L4에서 돌렸습니다(2·3절)</td>
 </tr>
 </tbody>
 </table>
-<h2>1. 회사가 얻는 것</h2>
+<h2>1. 결론: 9.6GB짜리 판정 모델로 공고마다 사람이 다시 볼 칸이 3~4개 줄어듭니다</h2>
 <ul>
-<li><strong>전제: 96GB의 대부분은 이미 다른 일이 씁니다.</strong> 회사 LLM과 다른 기능이 70~80GB를 쓰고, 이 도구는 남은 16~26GB에 들어가야 한다고 두었습니다[가정]. 그러면 생성형 27B 모델(52~57GB)은 올릴 수 없습니다.</li>
-<li><strong>그래서 판정 모델(답을 쓰지 않고 선택지마다 확률을 내는 작은 모델)을 중심에 둡니다.</strong> kanana는 남은 자리에 들어가고, 확률 0.9 이상을 낸 칸(35~44%)은 정확도가 0.94~1.00이라, 그 칸을 맡겨도 전체 정확도가 LLM만 쓸 때와 같았습니다[실측].</li>
-<li><strong>남는 GPU 시간은 판정 모델 학습에 투자하자고 제안합니다.</strong> 낮에는 남은 자리에서 판정을 돌리고, 밤에는 96GB를 통째로 학습에 씁니다. 계산 자원과 시간은 충분하고, 병목은 정답 데이터입니다(4절).</li>
+<li><strong>판정 모델 kanana는 남은 자리에 들어갑니다.</strong> 회사 LLM과 다른 기능이 70~80GB를 쓴다고 두면[가정] 남는 자리는 16~26GB입니다. kanana는 가장 긴 공고에서도 9.6GB를 썼고[실측], 생성형 Qwen3.8-27B는 가중치만 30.9GB라 들어가지 않습니다[원문].</li>
+<li><strong>공고마다 9칸 가운데 3~4칸은 사람이 다시 보지 않아도 됩니다[추정].</strong> kanana가 확률 0.9 이상을 낸 칸은 전체의 35~44%이고, 그 칸은 0.94~1.00이 맞았습니다. 그 칸의 값을 kanana 것으로 바꿔도 전체 칸 정확도는 LLM만 쓸 때와 ±0.01 안이었습니다[실측].</li>
+<li><strong>남는 GPU 시간에는 판정 모델을 학습시키자고 제안합니다(4절).</strong></li>
 </ul>
-<h2>2. 남은 자리에 무엇을 올리나</h2>
-<table>
-<thead>
-<tr>
-<th>후보</th>
-<th>필요한 메모리</th>
-<th>남은 16~26GB</th>
-<th>맡는 일</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>kanana 판정 모델</td>
-<td>최대 9.6GB<a href="가중치 7.3GB 포함">실측</a></td>
-<td>들어감</td>
-<td>칸 판정, 재검토 신호, 근거 덩어리 고르기</td>
-</tr>
-<tr>
-<td>생성형 LLM 몫</td>
-<td>새로 0GB</td>
-<td>해당 없음</td>
-<td>근거 인용과 독소 후보. 회사에 이미 올라 있는 LLM을 함께 쓰거나(1안), 지금처럼 외부 API(2안, 공고당 약 0.13달러)</td>
-</tr>
-<tr>
-<td>Qwen3.8-27B FP8 + vLLM</td>
-<td>52~57GB[추정]</td>
-<td>안 들어감</td>
-<td>GPU를 통째로 쓸 수 있을 때의 안</td>
-</tr>
-</tbody>
-</table>
+<h2>2. 남은 자리에는 kanana가 들어가고, 생성형 27B는 넘칩니다</h2>
+<div class="fig"><svg class="flow-svg" viewBox="0 0 750 120" role="img" aria-label="96GB GPU 안의 자리" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="0" y="29" font-size="12" font-weight="700" fill="#15191e">낮: 판정 모델</text><text x="0" y="43" font-size="10.5" fill="#5f6b77">남는 16~26GB에 9.6GB</text><rect x="128.0" y="18" width="381.5" height="26" rx="4" fill="#d9dde2" stroke="#fff"/><rect x="509.5" y="18" width="54.5" height="26" rx="4" fill="#eceef1" stroke="#fff"/><rect x="564.0" y="18" width="52.3" height="26" rx="4" fill="#1d5fbf" stroke="#fff"/><rect x="616.3" y="18" width="34.9" height="26" rx="4" fill="#fff" stroke="#c9d0d8"/><text x="0" y="63" font-size="12" font-weight="700" fill="#15191e">낮: 생성형 27B</text><text x="0" y="77" font-size="10.5" fill="#5f6b77">가중치만으로 넘침</text><rect x="128.0" y="52" width="381.5" height="26" rx="4" fill="#d9dde2" stroke="#fff"/><rect x="509.5" y="52" width="54.5" height="26" rx="4" fill="#eceef1" stroke="#fff"/><rect x="564.0" y="52" width="168.4" height="26" rx="4" fill="#fff" stroke="#8a94a0"/><text x="0" y="97" font-size="12" font-weight="700" fill="#15191e">밤: 학습</text><text x="0" y="111" font-size="10.5" fill="#5f6b77">96GB를 통째로 쓸 때</text><rect x="128.0" y="86" width="354.2" height="26" rx="4" fill="#fff" stroke="#1d5fbf"/><line x1="651.2" y1="10" x2="651.2" y2="116" stroke="#15191e" stroke-width="1.4" stroke-dasharray="4 3"/><text x="318.8" y="35" font-size="11" text-anchor="middle" fill="#d9dde2" stroke="#d9dde2" stroke-width="4" stroke-linejoin="round">회사 LLM·다른 기능 70GB [가정]</text><text x="318.8" y="35" font-size="11" text-anchor="middle" fill="#3d4650">회사 LLM·다른 기능 70GB [가정]</text><text x="536.8" y="35" font-size="11" text-anchor="middle" fill="#eceef1" stroke="#eceef1" stroke-width="4" stroke-linejoin="round">~80</text><text x="536.8" y="35" font-size="11" text-anchor="middle" fill="#5f6b77">~80</text><text x="590.2" y="35" font-size="11" text-anchor="middle" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="4" stroke-linejoin="round">kanana</text><text x="590.2" y="35" font-size="11" text-anchor="middle" fill="#fff">kanana</text><text x="318.8" y="69" font-size="11" text-anchor="middle" fill="#d9dde2" stroke="#d9dde2" stroke-width="4" stroke-linejoin="round">회사 LLM·다른 기능 70GB [가정]</text><text x="318.8" y="69" font-size="11" text-anchor="middle" fill="#3d4650">회사 LLM·다른 기능 70GB [가정]</text><text x="536.8" y="69" font-size="11" text-anchor="middle" fill="#eceef1" stroke="#eceef1" stroke-width="4" stroke-linejoin="round">~80</text><text x="536.8" y="69" font-size="11" text-anchor="middle" fill="#5f6b77">~80</text><text x="648.2" y="69" font-size="11" text-anchor="middle" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round">Qwen3.8-27B 가중치 30.9GB</text><text x="648.2" y="69" font-size="11" text-anchor="middle" fill="#3d4650">Qwen3.8-27B 가중치 30.9GB</text><text x="305.1" y="103" font-size="11" text-anchor="middle" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round">판정 모델 전체 학습 60~65GB [추정]</text><text x="305.1" y="103" font-size="11" text-anchor="middle" fill="#1d5fbf">판정 모델 전체 학습 60~65GB [추정]</text><text x="647.2" y="8" font-size="11" font-weight="700" fill="#15191e" text-anchor="end">96GB</text></svg></div>
+
 <ul>
-<li>kanana 메모리는 L4에서 한 번에 1건씩, 가장 긴 입력(칸마다 20,480토큰에서 자름)으로 쟀습니다(nvidia-smi). 올린 직후 7.6GB, 칸 9개 판정 중 최대 9.6GB, 독소 줄 20개 판정 중 최대 7.9GB였습니다. 여러 건을 함께 돌리면 건마다 약 1.6GB씩 늘어난다고 봅니다[추정].</li>
-<li>작은 생성형 LLM으로는 대신하기 어렵습니다. L4에서 Qwen3.5-4B로 성일 정답 7건을 돌리니 칸 정확도 0.885(Claude 0.984), 인용의 69%만 원문 그대로, 공고 1건 69.7초였습니다[실측]. 틀린 판정 6건은 인용 검사와 재검토 신호가 모두 잡았습니다.</li>
-<li>생성형 몫을 회사 LLM으로 돌릴 때 LM Studio에서 vLLM으로 옮기면 동시 처리와 처리 지표를 얻습니다. vLLM은 연결이 끊긴 요청을 멈춰서(L4에서 확인[실측]) 지금 꺼 둔 재시도를 다시 켤 수 있습니다.</li>
+<li>kanana 메모리는 L4에서 가장 긴 입력(칸마다 20,480토큰에서 자름)을 1건씩 넣어, 올린 직후 7.6GB, 판정 중 최대 9.6GB였습니다[실측]. 동시 4건이면 약 14GB로 봅니다[추정].</li>
+<li>속도도 넉넉합니다. L4에서 33건을 차례로 판정하는 데 508초(건당 평균 15초)가 걸렸습니다[실측]. IT 장비 공고는 3개월에 1,538건, 평일 하루 약 24건이라 L4로도 하루치를 6분 안에 판정합니다[추정].</li>
+<li>작은 생성형 LLM으로는 글 쓰는 몫을 대신하기 어렵습니다. L4에서 Qwen3.5-4B로 성일 검토 반영 정답 7건을 돌리니 칸 정확도 0.885(Claude Sonnet 0.984), 원문 그대로인 인용 69%, 공고 1건 평균 69.7초였습니다[실측].</li>
+<li>글 쓰는 몫을 회사 LLM으로 돌릴 때 LM Studio 대신 vLLM을 쓰면 여러 공고를 한꺼번에 처리하고, 연결이 끊긴 요청을 바로 멈춥니다(L4에서 확인[실측]).</li>
 </ul>
-<h2>3. 판정 모델 실험 결과</h2>
+<h2>3. 실험 결과: kanana는 자신 있는 칸만 믿을 만하고, 독소 줄은 거의 못 잡습니다</h2>
 <table>
 <thead>
 <tr>
 <th>일</th>
-<th>kanana(사내 GPU)</th>
-<th>gpt-decision(API)</th>
+<th>kanana(사내 GPU에 올릴 모델)</th>
+<th>gpt-decision(API 판정 모델)</th>
 <th>생성형 LLM(API)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>참가자격 칸 정확도(성일 정답 반영판, 86칸)</td>
+<td>참가자격 칸 정확도(성일 검토 반영 정답 10건, 86칸)</td>
 <td>0.84</td>
 <td>0.86</td>
-<td>0.93~0.99</td>
+<td>gpt-6.1-sol 0.93, Claude Sonnet 0.99</td>
 </tr>
 <tr>
-<td>확률 0.9 이상 칸의 비율과 그 정확도</td>
+<td>확률 0.9 이상 칸의 비율과 그 칸의 정확도</td>
 <td>35~44%, 0.94~1.00</td>
 <td>79~90%, 0.86~0.93</td>
 <td></td>
 </tr>
 <tr>
-<td>0.9 이상 칸만 판정 모델, 나머지는 LLM</td>
-<td>LLM만 쓸 때와 같거나 0.01 차이</td>
-<td>0.06~0.09 떨어짐</td>
+<td>0.9 이상 칸만 판정 모델 값으로 바꾼 칸 정확도</td>
+<td>LLM만 쓸 때와 ±0.01 안</td>
+<td>0.04~0.09 떨어짐</td>
 <td></td>
 </tr>
 <tr>
-<td>독소 줄: 발주기관이 고친 문장(58개) 짚음</td>
-<td>0.34(구역의 12% 표시)</td>
-<td>0.83(구역의 4%)</td>
+<td>독소 줄: 발주기관이 고친 문장 58개 가운데 후보로 낸 비율</td>
+<td>0.34(살펴본 줄의 12%를 후보로 냄)</td>
+<td>0.83(4%)</td>
 <td>0.88</td>
-</tr>
-<tr>
-<td>참가자격 근거 덩어리 고르기(AUC)</td>
-<td>0.91</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>공고 1건 처리(L4)</td>
-<td>9칸 중앙 7.1초</td>
-<td></td>
-<td>Qwen3.5-4B 69.7초</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>kanana는 자신 있는 칸을 맡길 만큼 정확하지만, 모든 칸을 맡기에는 모자라고 독소 줄은 거의 잡지 못합니다. 9칸이 모두 0.9를 넘은 공고는 없어서, 지금 줄어드는 것은 LLM 호출이 아니라 사람이 다시 볼 칸입니다.</li>
-<li>판정 모델로도 독소 줄을 잡을 수 있다는 것은 gpt-decision이 보였습니다. kanana와의 차이가 모델 크기 때문인지 학습 때문인지는 아직 모릅니다.</li>
-<li>판정 모델은 원문 줄을 고르므로, 인용이 늘 원문과 글자까지 같습니다.</li>
+<li>9칸이 모두 0.9를 넘은 공고는 없어서, 지금 줄어드는 것은 LLM 호출이 아니라 사람이 다시 볼 칸입니다. gpt-decision은 판정 모델로도 독소 후보를 좁힐 수 있음을 보였고, kanana와의 차이가 모델 크기 때문인지 학습 때문인지는 아직 모릅니다.</li>
 </ul>
-<h2>4. 제안: 판정 모델을 직접 만들어 학습시키는 데 GPU를 쓰자</h2>
-<p>학습시킬 것은 두 가지입니다. 하나는 칸 판정으로, 확률 0.9 이상 칸의 비율을 올려 사람이 볼 칸을 줄입니다. 다른 하나는 독소 줄 판정으로, gpt-decision 수준(0.83)을 사내 GPU에서 내는 것입니다.</p>
+<h2>4. 제안: 남는 GPU 시간에 판정 모델을 학습시키고, 먼저 정답을 쌓습니다</h2>
+<p>학습 목표는 칸 판정에서 확률 0.9 이상 칸의 비율을 올리는 것과, 독소 줄 판정을 gpt-decision 수준(0.83)으로 올리는 것입니다.</p>
 <table>
 <thead>
 <tr>
 <th>따질 것</th>
-<th>계산</th>
-<th>판단</th>
+<th>계산과 판단</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>메모리</td>
-<td>일부만 학습(LoRA)은 약 12~16GB라 낮에도 남은 자리에서 됩니다. 전체 학습은 가중치·기울기·옵티마이저 상태로 약 60~65GB라 밤에 96GB를 통째로 씁니다[추정]</td>
-<td>됨</td>
+<td>메모리: 됨</td>
+<td>일부만 학습하는 방법(LoRA)은 약 12~16GB입니다. 판정(9.6GB)과 함께 돌리면 22~26GB라, 판정이 없는 밤에 돌립니다. 전체 학습은 가중치·기울기·옵티마이저 상태로 약 60~65GB라, 밤에 회사 LLM을 내릴 수 있을 때만 됩니다[추정, 가정]</td>
 </tr>
 <tr>
-<td>시간</td>
-<td>L4에서 33건 판정에 508초가 걸렸습니다[실측]. 학습을 판정의 3~4배로 보면 공고 2,000건 한 바퀴에 L4로 26~34시간이고, 더 큰 카드인 RTX PRO 6000에서는 이보다 짧습니다. 주말 이틀 밤이면 됩니다[추정]</td>
-<td>됨</td>
+<td>시간: 됨</td>
+<td>L4에서 33건 판정에 508초가 걸렸습니다[실측]. 학습을 판정의 3~4배로 보면 공고 2,000건을 한 번씩 학습하는 데 L4로 26~34시간이고, RTX PRO 6000에서는 이보다 짧아 주말 이틀 밤이면 됩니다[추정]</td>
 </tr>
 <tr>
-<td>데이터</td>
-<td>사람 정답은 10건뿐입니다. IT 장비 공고는 3개월에 1,538건이라[실측] 외부 LLM으로 라벨을 달 수 있고, 2,000건에 약 250달러입니다(공개 가격)[추정]. 독소의 바깥 정답(발주기관이 고친 짝)은 IT만으로 35개월에 51건입니다[실측]</td>
-<td>병목</td>
+<td>데이터: 병목</td>
+<td>사람 정답은 10건뿐입니다. IT 장비 공고는 3개월에 1,538건이라[실측] 외부 LLM으로 라벨을 달 수 있고, 2,000건에 약 250달러입니다(공개 가격)[추정]. 독소조항의 바깥 정답(발주기관이 제조사·모델 의견을 받아들여 고친 규격 짝)은 IT 물품에서 35개월에 32짝뿐입니다[실측]</td>
 </tr>
 <tr>
-<td>평가</td>
+<td>평가: 사람이 만듦</td>
 <td>학습 전후 차이를 가리려면 학습에 쓰지 않는 사람 정답이 50~100건 필요합니다[추정]</td>
-<td>사람 손</td>
 </tr>
 <tr>
-<td>라이선스</td>
-<td>kanana를 학습시킨 모델은 파생물입니다. 회사 자체 서비스에 쓰는 것은 되지만 "Powered by Kanana" 표기가 따르고, 제3자에게 API·SI·온프레미스로 팔면 카카오의 별도 계약이 필요합니다[원문: 라이선스 3.1·4.1·4.2]. kanana의 방식(선택지 확률, 보정)을 본떠 Apache-2.0 모델 위에 직접 만들면 이 제약이 없습니다. kanana 출력으로 라벨을 만들면 그것도 파생물입니다</td>
-<td>길을 고름</td>
+<td>라이선스: 바탕 모델을 고름</td>
+<td>kanana를 학습시킨 모델은 파생물입니다. 회사 자체 서비스에는 따로 계약 없이 쓸 수 있지만(4.2) 'Powered by Kanana'를 표시해야 하고(3.1), 제3자에게 API·SI·온프레미스로 팔려면 카카오의 별도 상업 계약이 필요합니다(4.1·4.3)[원문]. kanana 출력으로 학습한 모델도 파생물입니다(1절 정의). kanana의 가중치·출력·코드를 쓰지 않고 Apache-2.0 모델 위에 선택지 확률 방식을 직접 만들면 이 제약을 피할 수 있다고 보지만, 라이선스가 알고리즘과 구조도 보호한다고 적고 있어(9.5) 법무 확인이 필요합니다</td>
 </tr>
 <tr>
-<td>외부 LLM 라벨</td>
+<td>라벨 약관: 확인 필요</td>
 <td>Anthropic·OpenAI 약관의 "경쟁 모델 학습 금지"에 좁은 판정 모델이 해당하는지 확인해야 합니다</td>
-<td>확인 필요</td>
 </tr>
 <tr>
-<td>사람</td>
-<td>개발자 1명이 첫 판(데이터 흐름, 학습, 평가)에 2~4주[추정]</td>
-<td></td>
+<td>사람: 2~4주</td>
+<td>개발자 1명이 첫 버전(데이터 흐름, 학습, 평가)을 만드는 데 2~4주[추정]</td>
 </tr>
 </tbody>
 </table>
-<p>진행 순서는 이렇게 제안합니다.</p>
-<ol>
-<li><strong>지금(GPU 없이)</strong>: 고객이 칸을 고치거나 독소 후보를 확인한 기록을 정답으로 쌓고, 사전규격 짝을 매주 자동으로 모읍니다(수집 스크립트는 과제 1에 있음).</li>
-<li><strong>1~2주</strong>: 사람 정답 50건, LLM 라벨 1,500건으로 kanana를 LoRA로 학습해, 확률 0.9 이상 칸의 비율이 오르는지 봅니다. 합격 기준은 학습 전에 정합니다.</li>
-<li><strong>오르면</strong>: 독소 줄을 학습하고, Apache-2.0 바탕의 자체 판정 모델로 옮겨 라이선스 제약을 없앱니다. 전체 학습은 밤에 96GB로 돌립니다.</li>
-</ol>
-<p><strong>판단</strong>: 계산 자원과 시간으로는 현실적입니다. 성패는 정답 데이터가 쌓이느냐에 달려 있어서, 첫 투자는 GPU 시간보다 정답을 쌓는 장치입니다.</p>
-<h2>5. 정확도를 확인하는 법</h2>
+<div class="fig"><svg class="flow-svg" viewBox="0 0 750 94" role="img" aria-label="학습 진행 순서" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker></defs><text x="113.7" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">지금, GPU 없이</text><text x="375.0" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">1~2주</text><text x="636.3" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">오르면</text><path d="M227.3,53.0 C244.3,53.0 244.3,53.0 260.3,53.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M488.6,53.0 C505.65000000000003,53.0 505.65000000000003,53.0 521.7,53.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><rect x="0.0" y="18" width="227.3" height="70" rx="9" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/><text x="113.65" y="43.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">정답 쌓기</text><text x="113.65" y="58.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">고객이 고친 칸·확인한 후보 저장</text><text x="113.65" y="73.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">고친 규격 짝을 매주 수집</text><rect x="261.3" y="18" width="227.3" height="70" rx="9" fill="#f3f4f6" stroke="#d0d5db" stroke-width="1"/><text x="374.95000000000005" y="43.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">kanana 일부 학습</text><text x="374.95000000000005" y="58.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">약관 확인 뒤 LLM 라벨 1,500건</text><text x="374.95000000000005" y="73.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">학습에 안 쓴 사람 정답 50건으로 비교</text><rect x="522.7" y="18" width="227.3" height="70" rx="9" fill="#f3f4f6" stroke="#d0d5db" stroke-width="1"/><text x="636.35" y="43.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">자체 판정 모델</text><text x="636.35" y="58.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">독소 줄도 학습</text><text x="636.35" y="73.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">Apache-2.0 바탕으로 옮김</text></svg></div>
+
+<p><strong>판단</strong>: 계산 자원과 시간으로는 현실적이고, 첫 투자는 GPU 시간보다 정답을 쌓는 장치입니다.</p>
+<h2>5. 정확도는 같은 정답과 채점기에 모델만 바꿔 잽니다</h2>
 <ul>
-<li>과제 1의 정답(성일 정답과 AI 참고 답 33건, 발주기관이 고친 짝 32건)과 채점을 그대로 두고 모델만 바꿉니다. <code>bid-judge run &lt;공고번호&gt; --backend local --base-url &lt;서버&gt;/v1</code>로 돌리고 <code>bid-judge eval &lt;결과 폴더&gt;</code>로 셉니다. 채점에 LLM을 쓰지 않습니다.</li>
-<li>기준선은 칸 정확도 Claude Sonnet 0.957, gpt-6.1-sol 0.930입니다[실측]. 같은 모델을 두 번 돌려도 칸의 2~3%가 바뀌므로, 같은 공고끼리 짝지어 비교하고(McNemar 검정) 3%p보다 작은 차이는 잡음으로 봅니다.</li>
+<li>과제 1의 정답(성일 정답 10건과 AI 참고 답 23건, 고친 규격 짝 32건)과 채점을 두고 모델만 바꿉니다. <code>bid-judge run &lt;공고번호&gt; --backend local --base-url &lt;서버&gt;/v1</code>로 돌리고 <code>bid-judge eval</code>로 셉니다.</li>
+<li>기준선은 같은 33건을 두 번씩 돌린 칸 정확도 Claude Sonnet 0.957, gpt-6.1-sol 0.930입니다[실측]. 같은 모델을 두 번 돌려도 칸의 2~3%가 바뀝니다. 그래서 같은 칸끼리 짝지어 한쪽만 맞힌 칸의 수로 차이를 가리고(McNemar 검정), 3%p보다 작은 차이는 잡음으로 봅니다.</li>
 <li>회사가 놓치면 안 되는 "불가를 가능으로" 본 오류는 따로 세고, 0건이어야 합니다.</li>
 </ul>
 <h2>6. 한계</h2>
 <ul>
-<li>기존 작업이 70~80GB를 쓴다는 것은 회사 사용량을 몰라 둔 값입니다. kanana 판정 메모리는 한 번에 1건만 잰 값입니다. 학습 메모리·시간은 계산한 값이고, 학습은 해 보지 않았습니다.</li>
-<li>판정 모델 결과는 정답 33건, 짝 32건으로 잰 작은 표본입니다. 0.9라는 기준은 결과를 보고 고른 값입니다(미리 정한 0.95는 확인용 묶음에서 0.94로 넘지 못함).</li>
-<li>생성형 몫을 회사 LLM으로 돌렸을 때의 정확도는 재지 않았습니다.</li>
+<li>기존 작업 70~80GB와 밤에 96GB를 통째로 쓸 수 있다는 것은 가정이고, kanana 메모리는 한 번에 1건만 잰 값, 학습 메모리·시간은 계산한 값입니다.</li>
+<li>확률 0.9는 미리 정한 값이지만, 미리 정한 합격선(그 칸의 정확도 0.95 이상)은 확인용 묶음에서 0.94로 넘지 못했습니다. 그래서 과제 1 도구에는 넣지 않았고, 다시 잴 후보로 제안합니다(정답 33건, 짝 32건의 작은 표본).</li>
+<li>도구는 아직 kanana를 부르지 않습니다. <code>--decide</code>는 gpt-decision을 부르고 재검토 기준(확률 0.5)도 그것으로 정했습니다. 글 쓰는 몫을 회사 LLM으로 돌린 정확도도 재지 않았습니다.</li>
 </ul></main><div class="foot">원성일 · 일렉테리어 AI 프로블럼 솔버 과제 · 2026-12-14</div></body></html>

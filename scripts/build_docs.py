@@ -119,6 +119,15 @@ a { color: #1d5fbf; }
   .c1 { background: #6b7280; } .c2 { background: #8a919c; } .c3 { background: #a7adb6; } .c4, .c5, .c6 { background: #c9cdd3; }
   .note { font-size: 13px; color: #666; margin: 2px 0 0; }
   .tsvg { width: 100%; height: auto; max-width: 760px; display: block; }
+  .fig { margin: 14px 0 6px; } .flow-svg { width: 100%; height: auto; display: block; }
+  .figcap { font-size: 13.5px; color: #555; margin: 2px 0 12px; }
+}
+@media print {
+  .screen-only { display: none; }
+  .fig { margin: 5pt 0 2pt; } .flow-svg { width: 100%; height: auto; display: block; }
+  .figcap { font-size: 8pt; color: #555; margin: 0 0 4pt; }
+  td:first-child, th:first-child { min-width: 5.2em; }
+  tr { break-inside: avoid; }
 }
 """
 
@@ -142,9 +151,9 @@ def page(title, body, current):
 
 
 def build(src):
-    md = src.read_text()
+    md = fill(src.read_text())
     title = md.splitlines()[0].lstrip("# ").strip()
-    doc = page(title, markdown.markdown(md, extensions=["tables"]), src.stem)
+    doc = page(title, markdown.markdown(md, extensions=["tables", "md_in_html"]), src.stem)
     src.with_suffix(".html").write_text(doc)
     pdf = weasyprint.HTML(string=doc, base_url=str(src.parent)).render()
     pdf.write_pdf(src.with_suffix(".pdf"))
@@ -198,6 +207,151 @@ def fig_time(rows):
             + "".join(pts) + '</svg>')
 
 
+# 흐름도는 mermaid 대신 직접 그린다. 칠은 "코드가 하는 일" 하나에만 두고 AI 단계는 테두리만 둔다
+# (샘플_ztd: 강조는 하나에만). weasyprint가 SVG를 그대로 그려서 HTML과 PDF가 같은 그림이 된다.
+KIND = {"code": ("#e8f0fc", "#1d5fbf", 1.6), "ai": ("#fff", "#8a94a0", 1.3), "io": ("#f3f4f6", "#d0d5db", 1)}
+
+
+def _box(n):
+    fill, stroke, sw = KIND[n["kind"]]
+    x, y, w, h = n["x"], n["y"], n["w"], n["h"]
+    lines = [(n["title"], 13.5, 700, "#15191e")] + [(s, 11, 400, "#5f6b77" if s.startswith("AI ·") else "#3d4650")
+                                                    for s in n.get("sub", [])]
+    total = sum(sz * 1.32 for _, sz, _, _ in lines)
+    ty = y + (h - total) / 2
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>']
+    for text, sz, wt, col in lines:
+        ty += sz * 1.32
+        out.append(f'<text x="{x + w / 2}" y="{ty - sz * 0.3:.1f}" font-size="{sz}" font-weight="{wt}" fill="{col}" '
+                   f'text-anchor="middle">{H.escape(text)}</text>')
+    return "".join(out)
+
+
+def svg_flow(nodes, edges, W, Hh, heads=(), legend=True, label="흐름도"):
+    """nodes: id, x, y, w, h, title, sub, kind. edges: (출발, 도착, 글). 오른쪽 가운데에서 왼쪽 가운데로 곡선을 잇는다."""
+    N = {n["id"]: n for n in nodes}
+    paths = []
+    for a, b, *lab in edges:
+        s, t = N[a], N[b]
+        if abs(s["x"] - t["x"]) < 5:   # 같은 열이면 아래로
+            x1, y1, x2, y2 = s["x"] + s["w"] / 2, s["y"] + s["h"], t["x"] + t["w"] / 2, t["y"]
+            d = f"M{x1},{y1} L{x2},{y2 - 1}"
+        else:
+            x1, y1, x2, y2 = s["x"] + s["w"], s["y"] + s["h"] / 2, t["x"], t["y"] + t["h"] / 2
+            dx = (x2 - x1) * 0.5
+            d = f"M{x1},{y1} C{x1 + dx},{y1} {x2 - dx},{y2} {x2 - 1},{y2}"
+        paths.append(f'<path d="{d}" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/>')
+        if lab and lab[0]:
+            lx, ly = (x1 + x2) / 2, (y1 + y2) / 2
+            tw = len(lab[0]) * 10 + 6
+            paths.append(f'<rect x="{lx - tw / 2:.1f}" y="{ly - 9:.1f}" width="{tw:.1f}" height="16" rx="4" fill="#fff"/>'
+                         f'<text x="{lx:.1f}" y="{ly + 3:.1f}" font-size="10" fill="#5f6b77" text-anchor="middle">'
+                         f'{H.escape(lab[0])}</text>')
+    hd = "".join(f'<text x="{x}" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">{H.escape(t)}</text>'
+                 for x, t in heads)
+    lg = ""
+    if legend:
+        y = Hh - 9
+        lg = (f'<rect x="{W - 262}" y="{y - 10}" width="14" height="12" rx="3" fill="{KIND["code"][0]}" stroke="{KIND["code"][1]}" stroke-width="1.4"/>'
+              f'<text x="{W - 243}" y="{y}" font-size="11" fill="#3d4650">코드가 하는 일</text>'
+              f'<rect x="{W - 150}" y="{y - 10}" width="14" height="12" rx="3" fill="#fff" stroke="{KIND["ai"][1]}" stroke-width="1.3"/>'
+              f'<text x="{W - 131}" y="{y}" font-size="11" fill="#3d4650">AI(LLM)가 하는 일</text>')
+    return (f'<div class="fig"><svg class="flow-svg" viewBox="0 0 {W} {Hh}" role="img" aria-label="{H.escape(label)}" '
+            f'font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" xmlns="http://www.w3.org/2000/svg">'
+            '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">'
+            '<path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker></defs>'
+            + hd + "".join(paths) + "".join(_box(n) for n in nodes) + lg + "</svg></div>")
+
+
+def fig_flow():
+    """보고서·첫 화면의 도구 흐름. 무엇을 AI가 하고 무엇을 코드가 다시 보는지."""
+    cy, bh = 104, 54
+    nodes = [
+        dict(id="A", x=0, y=cy - bh / 2, w=98, h=bh, kind="io", title="공고번호", sub=["나라장터 API로", "공고 값·첨부 받기"]),
+        dict(id="B", x=122, y=cy - bh / 2, w=114, h=bh, kind="code", title="글자 뽑기", sub=["HWP·HWPX·PDF", "표는 행마다 머리글"]),
+        dict(id="C", x=304, y=22, w=150, h=bh, kind="ai", title="① 참가자격 9칸", sub=["③ 판정과 원문 인용", "AI · Claude Sonnet 5.5"]),
+        dict(id="E", x=304, y=cy - 21, w=150, h=42, kind="code", title="③ 규칙 판정", sub=["법령 조문을 옮긴 규칙"]),
+        dict(id="D", x=304, y=132, w=150, h=bh, kind="ai", title="② 독소 후보 12유형", sub=["원문 인용과 이유", "AI · gpt-6.1-sol"]),
+        dict(id="F", x=484, y=36, w=132, h=136, kind="code", title="④ 다시 검사",
+             sub=["인용을 원문과 대조", "LLM·규칙 판정 비교", "판정 모델 확률", "AI · gpt-decision", "재검토 신호 5가지"]),
+        dict(id="G", x=644, y=cy - 42, w=106, h=84, kind="io", title="company.json",
+             sub=["gate", "OK·PROVISIONAL", "·BLOCKED", "자동 제외 여부"]),
+    ]
+    edges = [("A", "B"), ("B", "C", "근거 부분"), ("B", "D", "독소 구역"), ("C", "E"),
+             ("C", "F"), ("E", "F"), ("D", "F"), ("F", "G")]
+    heads = [(49, "받기"), (179, "읽기"), (379, "판정"), (550, "검사"), (697, "결과")]
+    return svg_flow(nodes, edges, 750, 214, heads, label="도구 흐름: 받기, 읽기, 판정, 검사, 결과")
+
+
+def fig_gpu():
+    """96GB 안에 무엇이 들어가나. kanana 조각 하나만 칠하고, 넘치는 것은 96GB 선 밖으로 나간 모양으로 보인다."""
+    W, L, scale = 750, 128, 5.45          # 1GB = 5.45px. 27B 막대(약 111GB)까지 들어가게
+    x96 = L + 96 * scale
+    def bar(y, segs, name, note):
+        out, x = [f'<text x="0" y="{y + 11}" font-size="12" font-weight="700" fill="#15191e">{name}</text>'
+                  f'<text x="0" y="{y + 25}" font-size="10.5" fill="#5f6b77">{note}</text>'], L
+        for gb, fill, stroke, txt, tcol in segs:
+            w = gb * scale
+            out.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="26" rx="4" fill="{fill}" stroke="{stroke}"/>')
+            if txt:   # 막대 색 테두리로 96GB 선이 글자를 가로지르지 않게 한다. weasyprint는 paint-order를 무시해 글자를 두 번 그린다
+                at = f'x="{x + w / 2:.1f}" y="{y + 17}" font-size="11" text-anchor="middle"'
+                texts.append(f'<text {at} fill="{fill}" stroke="{fill}" stroke-width="4" stroke-linejoin="round">{txt}</text>'
+                             f'<text {at} fill="{tcol}">{txt}</text>')
+            x += w
+        return "".join(out)
+    texts = []
+    rows = [
+        bar(18, [(70, "#d9dde2", "#fff", "회사 LLM·다른 기능 70GB [가정]", "#3d4650"), (10, "#eceef1", "#fff", "~80", "#5f6b77"),
+                 (9.6, "#1d5fbf", "#fff", "kanana", "#fff"), (6.4, "#fff", "#c9d0d8", "", "")],
+            "낮: 판정 모델", "남는 16~26GB에 9.6GB"),
+        bar(52, [(70, "#d9dde2", "#fff", "회사 LLM·다른 기능 70GB [가정]", "#3d4650"), (10, "#eceef1", "#fff", "~80", "#5f6b77"),
+                 (30.9, "#fff", "#8a94a0", "Qwen3.8-27B 가중치 30.9GB", "#3d4650")],
+            "낮: 생성형 27B", "가중치만으로 넘침"),
+        bar(86, [(65, "#fff", "#1d5fbf", "판정 모델 전체 학습 60~65GB [추정]", "#1d5fbf")],
+            "밤: 학습", "96GB를 통째로 쓸 때"),
+    ]
+    return (f'<div class="fig"><svg class="flow-svg" viewBox="0 0 {W} 120" role="img" aria-label="96GB GPU 안의 자리" '
+            f'font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" xmlns="http://www.w3.org/2000/svg">'
+            + "".join(rows) +
+            f'<line x1="{x96}" y1="10" x2="{x96}" y2="116" stroke="#15191e" stroke-width="1.4" stroke-dasharray="4 3"/>'
+            + "".join(texts) +
+            f'<text x="{x96 - 4}" y="8" font-size="11" font-weight="700" fill="#15191e" text-anchor="end">96GB</text></svg></div>')
+
+
+def fig_steps(steps, label, emph=0):
+    """왼쪽에서 오른쪽으로 이어지는 단계. steps: (머리, 제목, [설명 줄]). 칠은 emph 하나에만."""
+    n, W, gap = len(steps), 750, 34
+    w = (W - gap * (n - 1)) / n
+    hmax = 26 + 15 * max(len(s[2]) for s in steps) + 14
+    nodes = [dict(id=str(i), x=round(i * (w + gap), 1), y=18, w=round(w, 1), h=hmax, kind="code" if i == emph else "io",
+                  title=t, sub=sub) for i, (_, t, sub) in enumerate(steps)]
+    heads = [(round(i * (w + gap) + w / 2, 1), h) for i, (h, _, _) in enumerate(steps)]
+    edges = [(str(i), str(i + 1)) for i in range(n - 1)]
+    return svg_flow(nodes, edges, W, hmax + 24, heads, legend=False, label=label)
+
+
+def figures():
+    rows = json.loads((ROOT / "docs/figure_data.json").read_text())["notices"]
+    return {"{{fig_gate}}": fig_gate(rows), "{{fig_time}}": fig_time(rows), "{{fig_flow}}": fig_flow(),
+            "{{fig_gpu}}": fig_gpu(),
+            "{{fig_task2_steps}}": fig_steps([
+                ("지금, GPU 없이", "정답 쌓기", ["고객이 고친 칸·확인한 후보 저장", "고친 규격 짝을 매주 수집"]),
+                ("1~2주", "kanana 일부 학습", ["약관 확인 뒤 LLM 라벨 1,500건", "학습에 안 쓴 사람 정답 50건으로 비교"]),
+                ("오르면", "자체 판정 모델", ["독소 줄도 학습", "Apache-2.0 바탕으로 옮김"])],
+                "학습 진행 순서"),
+            "{{fig_task3_funnel}}": fig_steps([
+                ("2주 안", "무료 결과 30곳", ["알파 12곳과 베타 회사에", "공고 판정을 보냄"]),
+                ("2주 안 · 직접 만드는 숫자", "약정 12곳", ["낙찰 전 0원, 낙찰하면 수수료", "약정과 결제를 직접 해 봄"]),
+                ("그 뒤 한 달", "낙찰 정산 약 11곳", ["알파 평균 낙찰률로 셈 [추정]", "돈을 낸 곳만 유료로 셈"])],
+                "첫 유료 고객 10곳까지", emph=1)}
+
+
+def fill(md):
+    for k, v in figures().items():
+        md = md.replace(k, v)
+    return md
+
+
 def index(pages):
     """첫 화면은 분량 제한이 없는 과제 소개(docs/overview.md)다. 끝에 제출 문서 카드를 붙인다."""
     cards = "".join(
@@ -210,9 +364,7 @@ def index(pages):
                         ("decisions.md", "갈림길과 버린 안", "고른 안마다 버린 안이 실패하는 모습"),
                         ("toxic-cases.md", "독소조항 실사례 모음", "사례 114건, 기관·업체 이름은 뺌")])
     cards = f'<div class="cards">{cards}</div>'
-    rows = json.loads((ROOT / "docs/figure_data.json").read_text())["notices"]
-    md = ((ROOT / "docs/overview.md").read_text().replace("{{cards}}", cards)
-          .replace("{{fig_gate}}", fig_gate(rows)).replace("{{fig_time}}", fig_time(rows)))
+    md = fill((ROOT / "docs/overview.md").read_text().replace("{{cards}}", cards))
     title = md.splitlines()[0].lstrip("# ").strip()
     body = markdown.markdown(md, extensions=["tables", "md_in_html", "fenced_code"])
     (ROOT / "docs/index.html").write_text(page(title, body, "index"))
