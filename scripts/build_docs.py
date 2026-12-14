@@ -46,6 +46,7 @@ a { color: #1d5fbf; }
   h1 { font-size: 26px; line-height: 1.35; margin: 0 0 8px; }
   h2 { font-size: 19px; margin: 34px 0 8px; padding-bottom: 5px; border-bottom: 1px solid #e3e6ea; }
   main table { display: block; overflow-x: auto; font-size: 13.5px; line-height: 1.55; margin: 12px 0; }
+  main table { word-break: keep-all; } main th, main td { min-width: 3.4em; }
   th, td { padding: 6px 9px; border-color: #d5d9de; }
   code { font-size: 13px; background: #f3f4f6; padding: 1px 4px; border-radius: 4px; }
   li { margin: 4px 0; }
@@ -54,6 +55,33 @@ a { color: #1d5fbf; }
   .card { border: 1px solid #dde1e6; border-radius: 10px; padding: 16px 18px; }
   .card h3 { margin: 0 0 4px; font-size: 17px; } .card .meta { color: #666; font-size: 13px; }
   @media (max-width: 640px) { main { padding: 26px 20px; margin: 0; border-radius: 0; } }
+  pre { background: #f3f4f6; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  pre code { background: none; padding: 0; }
+  .byline { color: #666; font-size: 14px; margin: 0 0 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0; }
+  .tile { border: 1px solid #dde1e6; border-radius: 10px; padding: 14px 16px; }
+  .tile b { display: block; font-size: 22px; line-height: 1.3; margin-bottom: 4px; }
+  .tile span { display: block; font-size: 13px; line-height: 1.5; color: #555; }
+  .toc { background: #f6f7f9; border-radius: 10px; padding: 12px 16px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .toc b { width: 100%; } .toc a { text-decoration: none; }
+  h2[id] { scroll-margin-top: 60px; }
+  .funnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0; }
+  .funnel div { background: #eef3fb; border-radius: 8px; padding: 10px 12px; }
+  .funnel div:nth-child(2) { background: #e2ebf8; } .funnel div:nth-child(3) { background: #d5e3f6; }
+  .funnel div:nth-child(4) { background: #c7daf3; }
+  .funnel b, .flow b { display: block; font-size: 17px; } .funnel span, .flow span { font-size: 13px; line-height: 1.5; color: #444; }
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 14px 0; counter-reset: st; }
+  .flow .step { border: 1px solid #c9d6ea; border-top: 4px solid #1d5fbf; border-radius: 8px; padding: 10px 12px; }
+  .flow .step b { font-size: 15px; }
+  .sample { border: 1px solid #c9d6ea; border-radius: 12px; padding: 18px 22px; margin: 16px 0; background: #fbfcfe; }
+  .sample.warn { border-color: #e6cf9c; background: #fffcf4; }
+  .shead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .shead b { display: block; font-size: 17px; } .shead span { font-size: 13px; color: #666; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+  .pill { display: inline-block; font-size: 12.5px; padding: 2px 10px; border-radius: 999px; background: #eceff3; color: #333 !important; }
+  .pill.ok { background: #e3f4e8; color: #1e6b37 !important; } .pill.no { background: #fbe7e7; color: #9b2c2c !important; }
+  .pill.mid { background: #fdf1d8; color: #87560c !important; }
+  .cap { font-weight: 700; margin: 16px 0 4px; font-size: 14.5px; }
 }
 """
 
@@ -88,21 +116,21 @@ def build(src):
 
 
 def index(pages):
+    """첫 화면은 분량 제한이 없는 과제 소개(docs/overview.md)다. 끝에 제출 문서 카드를 붙인다."""
     cards = "".join(
         f'<div class="card"><h3><a href="{Path(md).stem}.html">{H.escape(t)}</a></h3>'
         f'<div class="meta">{H.escape(meta)} · 인쇄 {pages[md]}쪽 · <a href="{Path(md).stem}.pdf">PDF</a></div></div>'
         for md, t, meta in DOCS)
-    body = (
-        "<h1>입찰 공고 판정 도구</h1>"
-        "<p>나라장터 IT 장비 입찰 공고를 읽고 참가자격, 독소조항 후보, 소기업 참여 판정, 신뢰도와 재검토 여부를 내는 도구와, "
-        "그 결과를 정리한 과제 문서입니다.</p>"
-        f'<div class="cards">{cards}</div>'
-        "<h2>함께 보면 좋은 것</h2><ul>"
-        f'<li><a href="{REPO}">코드 저장소</a>: 사용법과 실행 명령(README)</li>'
-        f'<li><a href="{REPO}/blob/main/docs/eval.md">평가</a>: 회차 표, 틀린 사례, 숫자를 다시 내는 명령</li>'
-        f'<li><a href="{REPO}/blob/main/docs/decisions.md">갈림길과 버린 안</a></li>'
-        f'<li><a href="{REPO}/blob/main/docs/toxic-cases.md">독소조항 실사례 모음</a></li></ul>')
-    (ROOT / "docs/index.html").write_text(page("입찰 공고 판정 도구", body, "index"))
+    cards += "".join(
+        f'<div class="card"><h3><a href="{REPO}/blob/main/docs/{f}">{H.escape(t)}</a></h3><div class="meta">{H.escape(m)}</div></div>'
+        for f, t, m in [("eval.md", "평가", "회차 표, 틀린 사례, 숫자를 다시 내는 명령"),
+                        ("decisions.md", "갈림길과 버린 안", "고른 안마다 버린 안이 실패하는 모습"),
+                        ("toxic-cases.md", "독소조항 실사례 모음", "사례 114건, 기관·업체 이름은 뺌")])
+    cards = f'<div class="cards">{cards}</div>'
+    md = (ROOT / "docs/overview.md").read_text().replace("{{cards}}", cards)
+    title = md.splitlines()[0].lstrip("# ").strip()
+    body = markdown.markdown(md, extensions=["tables", "md_in_html", "fenced_code"])
+    (ROOT / "docs/index.html").write_text(page(title, body, "index"))
     print(ROOT / "docs/index.html")
 
 
