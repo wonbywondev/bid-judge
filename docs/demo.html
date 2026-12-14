@@ -137,7 +137,7 @@ pre.x-json { background: #1e2127; color: #e6e6e6; border-radius: 8px; padding: 1
 <body>
 <header class="x-top"><div class="x-wrap">
 <h1>bid-judge 시연</h1>
-<p>나라장터 IT 장비 공고를 읽고 참가자격, 독소조항 후보, 소기업 판정, 신뢰도를 낸 결과입니다. 2026-12-14에 실제로 돌린 결과를 이 페이지 안에 넣어 두어서, 서버나 키 없이 열립니다. 발주기관 이름과 연락처는 가렸습니다. 자동 제외가 켜진 3건은 이 30건을 보고 고친 규칙(이미 '불가'이면 '처리 기간 모름' 신호를 뺌)으로 켜졌으므로, 새 공고에서 다시 재기 전까지는 낙관적인 결과입니다.</p>
+<p>나라장터 IT 장비 공고를 읽고 참가자격, 독소조항 후보, 소기업 판정, 신뢰도를 낸 결과입니다. 이 도구는 확률만 내는 작은 판정 모델을 되도록 쓰고, 원문 인용처럼 판정 모델이 못 하거나 아직 덜 맞히는 일만 LLM에 맡깁니다. 2026-12-14에 실제로 돌린 결과를 이 페이지 안에 넣어 두어서, 서버나 키 없이 열립니다. 발주기관 이름과 연락처는 가렸습니다. 자동 제외가 켜진 3건은 이 30건을 보고 고친 규칙(이미 '불가'이면 '처리 기간 모름' 신호를 뺌)으로 켜졌으므로, 새 공고에서 다시 재기 전까지는 낙관적인 결과입니다.</p>
 <div class="x-tabs" role="tablist">
 <button type="button" class="x-tab" role="tab" data-pane="pane-run" aria-selected="true">실행하기</button>
 <button type="button" class="x-tab" role="tab" data-pane="pane-walk" aria-selected="false">따라 보기</button>
@@ -702,7 +702,7 @@ function detailHTML(n, withExcerpt) {
       <td data-l="신뢰도"><span class="x-pill ${f.label === '높음' ? 'ok' : 'prov'}">${esc(f.label)}</span> ${f.acc != null ? f.acc.toFixed(2) : '-'}</td>
       <td data-l="판정 모델">${f.decide ? esc(f.decide.choice) + ' ' + f.decide.p.toFixed(2) : '-'}</td>
       <td>${esc(f.detail)}${f.quotes.length ? `<details><summary>인용 ${f.quotes.length}개</summary>${quotes(f.quotes)}</details>` : ''}</td></tr>`).join('')}
-    </tbody></table></div><p class="x-note">신뢰도는 항목마다 정답 33건으로 잰 정확도이고, 0.9 미만은 '낮음'입니다. 판정 모델 열은 gpt-decision이 고른 값과 그 확률입니다.</p></div>
+    </tbody></table></div><p class="x-note">신뢰도는 항목마다 정답 33건으로 잰 정확도이고, 0.9 미만은 '낮음'입니다. 판정 모델 열은 gpt-decision이 같은 글에서 고른 값과 그 확률입니다(공고 1건 0.3초, 같은 글이면 늘 같은 값). 판정 항목에서 가장 높은 확률이 0.5 미만이면 재검토로 넘깁니다. 값 칸은 원문 인용이 필요해 LLM이 채웁니다.</p></div>
   ${ex}
   <div class="x-card"><h2>② 독소 후보 ${n.toxic.length}개</h2>
     ${n.toxic.map(t => `<div style="margin:10px 0"><span class="x-pill">${esc(t.type)}</span> <b>${esc(t.title)}</b> <span class="x-note">확신 ${esc(t.conf)}${t.rule ? ' · 코드 규칙' : ''}</span>
@@ -736,7 +736,8 @@ go(0); renderList(); select(D.demoNo in Object.fromEntries(D.notices.map(n => [n
 showTab({'#walk': 'pane-walk', '#explore': 'pane-explore'}[location.hash] || 'pane-run');
 
 // 실행하기: bid-judge serve로 띄운 곳에서만 실제로 돌린다. 정적으로 연 페이지는 안내만 한다
-const STEPS = [['collect', '받기'], ['extract', '글자 뽑기'], ['judge_qual', '① 참가자격과 ③ 판정'], ['judge_toxic', '② 독소 후보'], ['check', '④ 판정 모델과 다시 검사']];
+// 단계마다 누가 맡는지 보인다: 판정 모델을 되도록 쓰고, 원문 인용처럼 판정 모델이 못 하거나 덜 맞히는 일만 LLM에 맡긴다(2026-12-14 성일)
+const STEPS = [['collect', '받기 · 코드'], ['extract', '글자 뽑기와 근거 고르기 · 코드'], ['judge_qual', '① 참가자격과 ③ 판정 · LLM(원문 인용이 필요함)'], ['judge_toxic', '② 독소 후보 · LLM(판정 모델보다 잘 짚음)'], ['check', '④ 판정 모델 확률과 다시 검사 · 판정 모델과 코드']];
 const rbtn = document.getElementById('rgo'), rno = document.getElementById('rno'), rmsg = document.getElementById('rmsg');
 let server = false, poll = null;
 function steps(j) {

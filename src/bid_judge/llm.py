@@ -157,7 +157,8 @@ def _local(backend, prompt, schema, name):
         "usd_note": "로컬 서버: API 비용 없음(전기·장비 값은 셈하지 않음)"}
 
 
-# 출처: research/2026-12-12-selector/api.py (decide, 장부 대신 usage를 돌려주게 바꿈). 아직 쓰는 곳이 없다
+# 출처: research/2026-12-12-selector/api.py (decide, 장부 대신 usage를 돌려주게 바꿈). judge.decide_check(④ 재검토 신호)가 쓴다.
+# OpenAI 주소로 고정이라 --backend local로 바꿔 끼우지 않는다. 사내 GPU의 kanana로 바꾸는 것은 과제 2의 제안이다
 def decide(state, questions):
     """gpt-decision. questions = {이름: {"type": "choice", "instructions": …, "criteria": {값: 설명|None}} | {"type": "noul", …}}.
     돌려주는 것: ({이름: {"choice", "probabilities"} | {"noul"} | {"raw"}}, usage)."""
