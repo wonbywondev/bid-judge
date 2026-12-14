@@ -1,0 +1,356 @@
+{
+ "notices": [
+  {
+   "no": "R26BK01708358",
+   "gate": "PROVISIONAL",
+   "label": "불가",
+   "gold": "사람 확인",
+   "ok": false,
+   "excluded": false,
+   "seconds": 25.8,
+   "signals": [
+    "판정 모델 확신 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01716642",
+   "gate": "PROVISIONAL",
+   "label": "불가",
+   "gold": "불가",
+   "ok": true,
+   "excluded": false,
+   "seconds": 29.3,
+   "signals": [
+    "판정 모델 확신 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01716675",
+   "gate": "PROVISIONAL",
+   "label": "불가",
+   "gold": "불가",
+   "ok": true,
+   "excluded": false,
+   "seconds": 34.2,
+   "signals": [
+    "판정 모델 확신 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01719366",
+   "gate": "PROVISIONAL",
+   "label": "불가",
+   "gold": "사람 확인",
+   "ok": false,
+   "excluded": false,
+   "seconds": 42.7,
+   "signals": [
+    "판정 모델 확신 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01722433",
+   "gate": "BLOCKED",
+   "label": "불가",
+   "gold": "불가",
+   "ok": true,
+   "excluded": false,
+   "seconds": 29.7,
+   "signals": [
+    "인용 검사 실패"
+   ]
+  },
+  {
+   "no": "R26BK01723365",
+   "gate": "OK",
+   "label": "불가",
+   "gold": "불가",
+   "ok": true,
+   "excluded": true,
+   "seconds": 47.7,
+   "signals": []
+  },
+  {
+   "no": "R26BK01728676",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 30.8,
+   "signals": []
+  },
+  {
+   "no": "R26BK01730719",
+   "gate": "OK",
+   "label": "조건부",
+   "gold": "조건부",
+   "ok": true,
+   "excluded": false,
+   "seconds": 48.5,
+   "signals": []
+  },
+  {
+   "no": "R26BK01740197",
+   "gate": "BLOCKED",
+   "label": "사람 확인",
+   "gold": "사람 확인",
+   "ok": true,
+   "excluded": false,
+   "seconds": 108.4,
+   "signals": [
+    "인용 검사 실패",
+    "규칙이 사람 확인을 냄",
+    "LLM 확신도 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01740438",
+   "gate": "OK",
+   "label": "불가",
+   "gold": "불가",
+   "ok": true,
+   "excluded": true,
+   "seconds": 69.2,
+   "signals": []
+  },
+  {
+   "no": "R26BK01751665",
+   "gate": "PROVISIONAL",
+   "label": "조건부",
+   "gold": "조건부",
+   "ok": true,
+   "excluded": false,
+   "seconds": 26.4,
+   "signals": [
+    "LLM 판정과 코드 판정이 다름",
+    "규칙이 사람 확인을 냄",
+    "LLM 확신도 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01751804",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 30.1,
+   "signals": []
+  },
+  {
+   "no": "R26BK01754309",
+   "gate": "PROVISIONAL",
+   "label": "사람 확인",
+   "gold": "사람 확인",
+   "ok": true,
+   "excluded": false,
+   "seconds": 52.6,
+   "signals": [
+    "규칙이 사람 확인을 냄",
+    "판정 모델 확신 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01765813",
+   "gate": "PROVISIONAL",
+   "label": "사람 확인",
+   "gold": "사람 확인",
+   "ok": true,
+   "excluded": false,
+   "seconds": 56.6,
+   "signals": [
+    "LLM 판정과 코드 판정이 다름",
+    "규칙이 사람 확인을 냄",
+    "LLM 확신도 낮음",
+    "판정 모델 확신 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01766765",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 41.4,
+   "signals": []
+  },
+  {
+   "no": "R26BK01768180",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 25.5,
+   "signals": []
+  },
+  {
+   "no": "R26BK01774857",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 43.2,
+   "signals": []
+  },
+  {
+   "no": "R26BK01776394",
+   "gate": "BLOCKED",
+   "label": "사람 확인",
+   "gold": "사람 확인",
+   "ok": true,
+   "excluded": false,
+   "seconds": 67.9,
+   "signals": [
+    "인용 검사 실패",
+    "규칙이 사람 확인을 냄",
+    "LLM 확신도 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01776590",
+   "gate": "PROVISIONAL",
+   "label": "사람 확인",
+   "gold": "사람 확인",
+   "ok": true,
+   "excluded": false,
+   "seconds": 38.9,
+   "signals": [
+    "규칙이 사람 확인을 냄",
+    "LLM 확신도 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01779838",
+   "gate": "OK",
+   "label": "불가",
+   "gold": "불가",
+   "ok": true,
+   "excluded": true,
+   "seconds": 35.8,
+   "signals": []
+  },
+  {
+   "no": "R26BK01781357",
+   "gate": "PROVISIONAL",
+   "label": "사람 확인",
+   "gold": "사람 확인",
+   "ok": true,
+   "excluded": false,
+   "seconds": 56.9,
+   "signals": [
+    "LLM 판정과 코드 판정이 다름",
+    "규칙이 사람 확인을 냄",
+    "LLM 확신도 낮음",
+    "판정 모델 확신 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01784553",
+   "gate": "PROVISIONAL",
+   "label": "사람 확인",
+   "gold": "사람 확인",
+   "ok": true,
+   "excluded": false,
+   "seconds": 50.2,
+   "signals": [
+    "LLM 판정과 코드 판정이 다름",
+    "규칙이 사람 확인을 냄",
+    "LLM 확신도 낮음",
+    "판정 모델 확신 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01785952",
+   "gate": "BLOCKED",
+   "label": "불가",
+   "gold": "불가",
+   "ok": true,
+   "excluded": false,
+   "seconds": 47.6,
+   "signals": [
+    "인용 검사 실패"
+   ]
+  },
+  {
+   "no": "R26BK01788858",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 41.6,
+   "signals": []
+  },
+  {
+   "no": "R26BK01789103",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 52.2,
+   "signals": []
+  },
+  {
+   "no": "R26BK01802443",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "사람 확인",
+   "ok": false,
+   "excluded": false,
+   "seconds": 49.1,
+   "signals": []
+  },
+  {
+   "no": "R26BK01813319",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 58.4,
+   "signals": []
+  },
+  {
+   "no": "R26BK01813778",
+   "gate": "BLOCKED",
+   "label": "조건부",
+   "gold": "조건부",
+   "ok": true,
+   "excluded": false,
+   "seconds": 26.2,
+   "signals": [
+    "인용 검사 실패",
+    "LLM 확신도 낮음"
+   ]
+  },
+  {
+   "no": "R26BK01830041",
+   "gate": "OK",
+   "label": "가능",
+   "gold": "가능",
+   "ok": true,
+   "excluded": false,
+   "seconds": 31.7,
+   "signals": []
+  },
+  {
+   "no": "R26BK01840177",
+   "gate": "BLOCKED",
+   "label": "사람 확인",
+   "gold": "사람 확인",
+   "ok": true,
+   "excluded": false,
+   "seconds": 85.5,
+   "signals": [
+    "인용 검사 실패",
+    "규칙이 사람 확인을 냄",
+    "LLM 확신도 낮음"
+   ]
+  }
+ ]
+}

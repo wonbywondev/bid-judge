@@ -2,6 +2,7 @@
 인자가 없으면 제출 문서 셋과 첫 화면(docs/index.html)을 만든다.
   DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run --no-project --with weasyprint --with markdown python -I scripts/build_docs.py [docs/x.md ...]"""
 import html as H
+import json
 import sys
 from pathlib import Path
 
@@ -82,6 +83,42 @@ a { color: #1d5fbf; }
   .pill.ok { background: #e3f4e8; color: #1e6b37 !important; } .pill.no { background: #fbe7e7; color: #9b2c2c !important; }
   .pill.mid { background: #fdf1d8; color: #87560c !important; }
   .cap { font-weight: 700; margin: 16px 0 4px; font-size: 14.5px; }
+  .lead { font-size: 16.5px; line-height: 1.8; }
+  .hero { border: 1px solid #dde1e6; border-radius: 12px; padding: 18px 22px; margin: 20px 0; }
+  .claim { font-size: 19px; font-weight: 700; line-height: 1.6; margin: 0 0 14px; }
+  .tiles .tile b { font-size: 19px; } .tiles { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .gate { display: grid; gap: 12px; }
+  .grow { display: grid; grid-template-columns: 210px 1fr; gap: 12px; align-items: center; }
+  .grow .gl b { display: block; font-size: 15px; } .grow .gl span { font-size: 13px; color: #555; }
+  .cells { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cell { width: 26px; height: 26px; border-radius: 5px; border: 2px solid; box-sizing: border-box; display: flex;
+          align-items: center; justify-content: center; font-size: 16px; font-weight: 700; line-height: 1; }
+  .cell.OK { background: #e3f4e8; border-color: #8cc59f; } .cell.PROVISIONAL { background: #fdf1d8; border-color: #dfb565; }
+  .cell.BLOCKED { background: #fbe7e7; border-color: #e0a3a3; }
+  .cell.x { background: #1f2933; border-color: #1f2933; color: #fff; }
+  .gnote { font-size: 13px; color: #555; margin: 10px 0 0; }
+  .basis { display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr; gap: 6px; margin: 14px 0; align-items: stretch; }
+  .bcol { display: flex; flex-direction: column; gap: 8px; } .bh { font-weight: 700; margin: 0; font-size: 14px; color: #1d5fbf; }
+  .bcard { border: 1px solid #dde1e6; border-radius: 8px; padding: 9px 11px; flex: 1; }
+  .bcard b { display: block; font-size: 14.5px; } .bcard span { font-size: 12.5px; line-height: 1.5; color: #555; display: block; }
+  .barrow { align-self: center; text-align: center; color: #888; font-size: 20px; }
+  @media (max-width: 720px) { .basis { grid-template-columns: 1fr; } .barrow { transform: rotate(90deg); } .grow { grid-template-columns: 1fr; } }
+  .bars { margin: 8px 0 12px; display: grid; gap: 6px; }
+  .brow { display: grid; grid-template-columns: 250px 1fr 92px; gap: 10px; align-items: center; font-size: 14px; }
+  .brow i { font-style: normal; font-size: 12px; color: #777; margin-left: 4px; }
+  .bt { background: #eef0f3; border-radius: 4px; height: 14px; position: relative; overflow: hidden; }
+  .bf { position: absolute; left: 0; top: 0; bottom: 0; background: #a9bfdf; border-radius: 0 4px 4px 0; }
+  .brow.em .bf { background: #1d5fbf; } .brow.em .bl { font-weight: 700; }
+  .bv { font-variant-numeric: tabular-nums; } .bv small { color: #777; }
+  @media (max-width: 640px) { .brow { grid-template-columns: 1fr 70px; } .brow .bt { grid-column: 1 / -1; grid-row: 2; } }
+  .stack { margin: 8px 0 14px; display: grid; gap: 8px; }
+  .srow { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; font-size: 14px; }
+  .st { display: flex; height: 26px; border-radius: 5px; overflow: hidden; gap: 2px; }
+  .sg { display: flex; align-items: center; padding: 0 6px; font-size: 12.5px; white-space: nowrap; overflow: hidden; color: #fff; }
+  .s1 { background: #1d5fbf; } .s2 { background: #5b86c9; } .s3 { background: #a9bfdf; }
+  .c1 { background: #6b7280; } .c2 { background: #8a919c; } .c3 { background: #a7adb6; } .c4, .c5, .c6 { background: #c9cdd3; }
+  .note { font-size: 13px; color: #666; margin: 2px 0 0; }
+  .tsvg { width: 100%; height: auto; max-width: 760px; display: block; }
 }
 """
 
@@ -115,6 +152,52 @@ def build(src):
     return len(pdf.pages)
 
 
+
+GATES = [("OK", "OK", "재검토 신호 없이 확정"), ("PROVISIONAL", "PROVISIONAL", "재검토 신호가 있어 사람이 봄"),
+         ("BLOCKED", "BLOCKED", "인용이 원문과 어긋나 자동으로 쓰지 않음")]
+
+
+def fig_gate(rows):
+    """칸 하나가 공고 하나. 강조는 정답과 다른 판정(×) 하나에만 둔다(샘플_ztd에서 원칙판이 이긴 방식)."""
+    out = []
+    for key, name, what in GATES:
+        g = sorted((r for r in rows if r["gate"] == key), key=lambda r: r["ok"])
+        wrong = sum(not r["ok"] for r in g)
+        cells = "".join(
+            f'<span class="cell {key}{"" if r["ok"] else " x"}" title="{r["no"]} · 도구 {H.escape(r["label"])} · '
+            f'정답 {H.escape(r["gold"])} · {r["seconds"]}초">{"" if r["ok"] else "×"}</span>' for r in g)
+        out.append(f'<div class="grow"><div class="gl"><b>{name} {len(g)}건</b><span>{what} · 정답과 다름 {wrong}건</span></div>'
+                   f'<div class="cells">{cells}</div></div>')
+    return ('<div class="gate">' + "".join(out) + '</div><p class="gnote">칸 하나가 공고 하나입니다. '
+            '<b>×</b>는 도구 판정이 정답과 다른 공고이고, 칸에 마우스를 올리면 공고번호와 판정이 보입니다.</p>')
+
+
+def fig_time(rows):
+    """30건의 처리 시간을 점으로 찍고, 중앙값과 100초 기준선을 긋는다."""
+    W, L, R, top = 760, 30, 730, 20
+    x = lambda v: L + (R - L) * v / 120
+    pts, stacks = [], {}
+    for r in sorted(rows, key=lambda r: r["seconds"]):
+        b = round(r["seconds"] / 4)
+        k = stacks.get(b, 0); stacks[b] = k + 1
+        cy = 78 - k * 13
+        over = r["seconds"] > 100
+        pts.append(f'<circle cx="{x(r["seconds"]):.1f}" cy="{cy}" r="5.5" fill="{"#1f2933" if over else "#a9bfdf"}" '
+                   f'stroke="#fff" stroke-width="1.5"><title>{r["no"]} · {r["seconds"]}초</title></circle>')
+    med = sorted(r["seconds"] for r in rows)[len(rows) // 2 - 1: len(rows) // 2 + 1]
+    m = sum(med) / 2
+    ticks = "".join(f'<line x1="{x(t):.1f}" y1="88" x2="{x(t):.1f}" y2="92" stroke="#999"/>'
+                    f'<text x="{x(t):.1f}" y="106" font-size="12" text-anchor="middle" fill="#666">{t}초</text>'
+                    for t in range(0, 121, 20))
+    return (f'<svg class="tsvg" viewBox="0 0 {W} 112" role="img" aria-label="공고 30건의 처리 시간">'
+            f'<line x1="{L}" y1="88" x2="{R}" y2="88" stroke="#bbb"/>{ticks}'
+            f'<line x1="{x(m):.1f}" y1="{top}" x2="{x(m):.1f}" y2="88" stroke="#1d5fbf" stroke-width="1.5"/>'
+            f'<text x="{x(m) + 5:.1f}" y="{top + 2}" font-size="12.5" fill="#1d5fbf">중앙값 {m:.0f}초</text>'
+            f'<line x1="{x(100):.1f}" y1="{top}" x2="{x(100):.1f}" y2="88" stroke="#1f2933" stroke-dasharray="4 3"/>'
+            f'<text x="{x(100) - 5:.1f}" y="{top + 2}" font-size="12.5" fill="#1f2933" text-anchor="end">100초</text>'
+            + "".join(pts) + '</svg>')
+
+
 def index(pages):
     """첫 화면은 분량 제한이 없는 과제 소개(docs/overview.md)다. 끝에 제출 문서 카드를 붙인다."""
     cards = "".join(
@@ -127,7 +210,9 @@ def index(pages):
                         ("decisions.md", "갈림길과 버린 안", "고른 안마다 버린 안이 실패하는 모습"),
                         ("toxic-cases.md", "독소조항 실사례 모음", "사례 114건, 기관·업체 이름은 뺌")])
     cards = f'<div class="cards">{cards}</div>'
-    md = (ROOT / "docs/overview.md").read_text().replace("{{cards}}", cards)
+    rows = json.loads((ROOT / "docs/figure_data.json").read_text())["notices"]
+    md = ((ROOT / "docs/overview.md").read_text().replace("{{cards}}", cards)
+          .replace("{{fig_gate}}", fig_gate(rows)).replace("{{fig_time}}", fig_time(rows)))
     title = md.splitlines()[0].lstrip("# ").strip()
     body = markdown.markdown(md, extensions=["tables", "md_in_html", "fenced_code"])
     (ROOT / "docs/index.html").write_text(page(title, body, "index"))

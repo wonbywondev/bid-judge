@@ -65,6 +65,42 @@ a { color: #1d5fbf; }
   .pill.ok { background: #e3f4e8; color: #1e6b37 !important; } .pill.no { background: #fbe7e7; color: #9b2c2c !important; }
   .pill.mid { background: #fdf1d8; color: #87560c !important; }
   .cap { font-weight: 700; margin: 16px 0 4px; font-size: 14.5px; }
+  .lead { font-size: 16.5px; line-height: 1.8; }
+  .hero { border: 1px solid #dde1e6; border-radius: 12px; padding: 18px 22px; margin: 20px 0; }
+  .claim { font-size: 19px; font-weight: 700; line-height: 1.6; margin: 0 0 14px; }
+  .tiles .tile b { font-size: 19px; } .tiles { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .gate { display: grid; gap: 12px; }
+  .grow { display: grid; grid-template-columns: 210px 1fr; gap: 12px; align-items: center; }
+  .grow .gl b { display: block; font-size: 15px; } .grow .gl span { font-size: 13px; color: #555; }
+  .cells { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cell { width: 26px; height: 26px; border-radius: 5px; border: 2px solid; box-sizing: border-box; display: flex;
+          align-items: center; justify-content: center; font-size: 16px; font-weight: 700; line-height: 1; }
+  .cell.OK { background: #e3f4e8; border-color: #8cc59f; } .cell.PROVISIONAL { background: #fdf1d8; border-color: #dfb565; }
+  .cell.BLOCKED { background: #fbe7e7; border-color: #e0a3a3; }
+  .cell.x { background: #1f2933; border-color: #1f2933; color: #fff; }
+  .gnote { font-size: 13px; color: #555; margin: 10px 0 0; }
+  .basis { display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr; gap: 6px; margin: 14px 0; align-items: stretch; }
+  .bcol { display: flex; flex-direction: column; gap: 8px; } .bh { font-weight: 700; margin: 0; font-size: 14px; color: #1d5fbf; }
+  .bcard { border: 1px solid #dde1e6; border-radius: 8px; padding: 9px 11px; flex: 1; }
+  .bcard b { display: block; font-size: 14.5px; } .bcard span { font-size: 12.5px; line-height: 1.5; color: #555; display: block; }
+  .barrow { align-self: center; text-align: center; color: #888; font-size: 20px; }
+  @media (max-width: 720px) { .basis { grid-template-columns: 1fr; } .barrow { transform: rotate(90deg); } .grow { grid-template-columns: 1fr; } }
+  .bars { margin: 8px 0 12px; display: grid; gap: 6px; }
+  .brow { display: grid; grid-template-columns: 250px 1fr 92px; gap: 10px; align-items: center; font-size: 14px; }
+  .brow i { font-style: normal; font-size: 12px; color: #777; margin-left: 4px; }
+  .bt { background: #eef0f3; border-radius: 4px; height: 14px; position: relative; overflow: hidden; }
+  .bf { position: absolute; left: 0; top: 0; bottom: 0; background: #a9bfdf; border-radius: 0 4px 4px 0; }
+  .brow.em .bf { background: #1d5fbf; } .brow.em .bl { font-weight: 700; }
+  .bv { font-variant-numeric: tabular-nums; } .bv small { color: #777; }
+  @media (max-width: 640px) { .brow { grid-template-columns: 1fr 70px; } .brow .bt { grid-column: 1 / -1; grid-row: 2; } }
+  .stack { margin: 8px 0 14px; display: grid; gap: 8px; }
+  .srow { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; font-size: 14px; }
+  .st { display: flex; height: 26px; border-radius: 5px; overflow: hidden; gap: 2px; }
+  .sg { display: flex; align-items: center; padding: 0 6px; font-size: 12.5px; white-space: nowrap; overflow: hidden; color: #fff; }
+  .s1 { background: #1d5fbf; } .s2 { background: #5b86c9; } .s3 { background: #a9bfdf; }
+  .c1 { background: #6b7280; } .c2 { background: #8a919c; } .c3 { background: #a7adb6; } .c4, .c5, .c6 { background: #c9cdd3; }
+  .note { font-size: 13px; color: #666; margin: 2px 0 0; }
+  .tsvg { width: 100%; height: auto; max-width: 760px; display: block; }
 }
 </style></head><body><nav><a href="index.html">처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html">사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html" class=on>첫 유료 고객 10곳</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a><a href="task3-sales.pdf">PDF</a></nav><main><h1>과제 3. 첫 유료 고객 10곳을 얻는 계획</h1>
 <p>G2B Masters의 알파 12곳과 베타 회사에 참가자격 판정과 규격서의 독소조항 후보 수를 무료로 먼저 보이고, 회사가 내건 "낙찰 시까지 수수료 0원" 그대로 낙찰할 때 돈을 받습니다. 회사는 이미 모은 베타 명단에서 첫 수수료 매출을 얻습니다.</p>
