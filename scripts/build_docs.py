@@ -133,6 +133,17 @@ a { color: #1d5fbf; }
   .figcap { font-size: 13.5px; color: #555; margin: 2px 0 12px; }
 }
 @media print {
+  /* 막대 그림은 인쇄에도 보인다. 결과 보고서는 A4 3장에 맞추려고 글자와 간격을 조금 줄인다 */
+  body.report { font-size: 9.2pt; line-height: 1.4; } body.report .bars { break-inside: avoid; } body.report li { margin: 1pt 0; } body.report p { margin: 2pt 0; } body.report h2 { margin-top: 7pt; } body.report table { font-size: 8.4pt; }
+  .bars { margin: 3pt 0 2pt; }
+  .brow { display: flex; align-items: center; font-size: 8.4pt; line-height: 1.3; margin: 1.5pt 0; }
+  .brow .bl { width: 58mm; flex: none; } .brow i { font-style: normal; font-size: 7.6pt; color: #777; margin-left: 3pt; }
+  .brow .bt { flex: 1; height: 7pt; background: #eef0f3; border-radius: 2pt; position: relative; overflow: hidden; margin: 0 6pt; }
+  .brow .bf { position: absolute; left: 0; top: 0; bottom: 0; background: #a9bfdf; }
+  .brow.em .bf { background: #1d5fbf; } .brow.em .bl { font-weight: 700; }
+  .brow .bv { width: 20mm; flex: none; }
+}
+@media print {
   .screen-only { display: none; }
   .fig { margin: 5pt 0 2pt; } .flow-svg { width: 100%; height: auto; display: block; }
   .figcap { font-size: 8pt; color: #555; margin: 0 0 4pt; }
@@ -167,7 +178,7 @@ SPY = """<script>(() => {
 def page(title, body, current):
     return (f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{H.escape(title)}</title>'
-            f"<style>{CSS}</style></head><body>{nav(current)}<main>{body}</main>"
+            f"<style>{CSS}</style></head><body class='{current}'>{nav(current)}<main>{body}</main>"
             f'<div class="foot">원성일 · 일렉테리어 AI 프로블럼 솔버 과제 · 2026-12-14</div>{SPY if current == "index" else ""}</body></html>')
 
 

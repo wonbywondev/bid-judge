@@ -114,13 +114,24 @@ a { color: #1d5fbf; }
   .figcap { font-size: 13.5px; color: #555; margin: 2px 0 12px; }
 }
 @media print {
+  /* 막대 그림은 인쇄에도 보인다. 결과 보고서는 A4 3장에 맞추려고 글자와 간격을 조금 줄인다 */
+  body.report { font-size: 9.2pt; line-height: 1.4; } body.report .bars { break-inside: avoid; } body.report li { margin: 1pt 0; } body.report p { margin: 2pt 0; } body.report h2 { margin-top: 7pt; } body.report table { font-size: 8.4pt; }
+  .bars { margin: 3pt 0 2pt; }
+  .brow { display: flex; align-items: center; font-size: 8.4pt; line-height: 1.3; margin: 1.5pt 0; }
+  .brow .bl { width: 58mm; flex: none; } .brow i { font-style: normal; font-size: 7.6pt; color: #777; margin-left: 3pt; }
+  .brow .bt { flex: 1; height: 7pt; background: #eef0f3; border-radius: 2pt; position: relative; overflow: hidden; margin: 0 6pt; }
+  .brow .bf { position: absolute; left: 0; top: 0; bottom: 0; background: #a9bfdf; }
+  .brow.em .bf { background: #1d5fbf; } .brow.em .bl { font-weight: 700; }
+  .brow .bv { width: 20mm; flex: none; }
+}
+@media print {
   .screen-only { display: none; }
   .fig { margin: 5pt 0 2pt; } .flow-svg { width: 100%; height: auto; display: block; }
   .figcap { font-size: 8pt; color: #555; margin: 0 0 4pt; }
   td:first-child, th:first-child { min-width: 5.2em; }
   tr { break-inside: avoid; }
 }
-</style></head><body><nav><a href="index.html" class=on>처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html">사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html">첫 유료 고객 10곳</a><a href="judge-model.html">판정 모델 부록</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a></nav><main><h1>입찰 공고 판정 도구: 과제 제출</h1>
+</style></head><body class='index'><nav><a href="index.html" class=on>처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html">사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html">첫 유료 고객 10곳</a><a href="judge-model.html">판정 모델 부록</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a></nav><main><h1>입찰 공고 판정 도구: 과제 제출</h1>
 <p class="byline">원성일 · 2026-12-14 · 일렉테리어 AI 프로블럼 솔버 과제 · 저장소 <a href="https://github.com/wonbywondev/bid-judge">github.com/wonbywondev/bid-judge</a> · <a href="#try">직접 써 보기</a></p>
 
 <p class="lead">공고번호 하나를 넣으면 나라장터 공고문과 규격서를 읽고, 참가자격, 특정 제조사·모델에 유리한 조항(독소조항) 후보, 소기업 참여 판정을 근거 원문과 함께 냅니다. 판정마다 그대로 써도 되는지, 사람이 다시 봐야 하는지도 함께 알려 줍니다. 만들면서 지킨 방향은 하나입니다. 회사 GPU가 넉넉하지 않다고 보고, 글을 쓰지 않고 확률만 내는 작은 <b>판정 모델</b>을 쓸 수 있는 곳까지 최대한 쓰는 것입니다. 원문 근거 인용처럼 판정 모델이 할 수 없거나 아직 덜 맞히는 일만 LLM에 맡겼습니다.</p>
