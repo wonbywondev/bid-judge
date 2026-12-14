@@ -1,0 +1,73 @@
+{
+ "what": "A 선별: 덩어리에 참가자격 핵심 근거가 들었나. 점수=1-P(없음)",
+ "note": "학습=개발 덩어리 392(양성 31, 양성 무게 10.0), 평가=확인+정답 덩어리 1451",
+ "run": {
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "n_train": 392,
+  "n_eval": 1451,
+  "cfg": {
+   "r": 8,
+   "alpha": 16,
+   "lr": 0.0001,
+   "epochs": 2,
+   "accum": 4,
+   "seed": 20261214,
+   "max_train_seconds": 1500,
+   "max_train_tokens": 20480,
+   "base_runs": 0
+  },
+  "train_log": [
+   {
+    "epoch": 0,
+    "mean_loss": 1.9830074121055077,
+    "examples": 392,
+    "seconds": 1321.479910850525
+   },
+   {
+    "epoch": 1,
+    "mean_loss": 0.2511088735520629,
+    "examples": 53,
+    "seconds": 1494.7634370326996
+   },
+   {
+    "stopped": "max_train_seconds"
+   }
+  ],
+  "load_s": 6.831921100616455,
+  "train_s": 1494.7669987678528,
+  "eval_s": 87.54538464546204,
+  "base_eval_s": null,
+  "total_s": 1590.432421207428,
+  "errors": 0,
+  "n_lora_params": 13500416
+ },
+ "confirm": {
+  "n": 761,
+  "pos": 39,
+  "kanana": {
+   "auc": 0.9074863271539172,
+   "kept_at_recall95": 0.6287712322555893
+  },
+  "kanana_lora": {
+   "auc": 0.9204133816322183,
+   "kept_at_recall95": 0.7590701405601479
+  }
+ },
+ "gold": {
+  "n": 690,
+  "pos": 36,
+  "kanana": {
+   "auc": 0.8556744818212708,
+   "kept_at_recall95": 0.8116942819695221
+  },
+  "kanana_lora": {
+   "auc": 0.8995497791369351,
+   "kept_at_recall95": 0.7931610555762045
+  }
+ },
+ "cost": {
+  "container_seconds": 1590.432421207428,
+  "usd_est": 1.104,
+  "price_assumed": "A100-80GB 2.50달러/시간(추정)"
+ }
+}

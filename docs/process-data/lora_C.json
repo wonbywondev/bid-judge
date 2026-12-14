@@ -1,0 +1,131 @@
+{
+ "what": "C 독소 줄: 발주기관이 고친 줄인가. 수정 사례를 반씩 나눈 2묶음, 각 묶음은 다른 반으로 학습",
+ "note": [
+  "묶음 0: 학습 사례 16(고친 줄 29, 고치지 않은 줄 표본 290, 양성 무게 3), 평가 사례 16(일감 259)",
+  "묶음 1: 학습 사례 16(고친 줄 32, 고치지 않은 줄 표본 320, 양성 무게 3), 평가 사례 16(일감 209)"
+ ],
+ "runs": [
+  {
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "n_train": 319,
+   "n_eval": 259,
+   "cfg": {
+    "r": 8,
+    "alpha": 16,
+    "lr": 0.0001,
+    "epochs": 2,
+    "accum": 4,
+    "seed": 20261214,
+    "max_train_seconds": 1500,
+    "max_train_tokens": 20480,
+    "base_runs": 0
+   },
+   "train_log": [
+    {
+     "epoch": 0,
+     "mean_loss": 0.6404106588596273,
+     "examples": 319,
+     "seconds": 231.03555274009705
+    },
+    {
+     "epoch": 1,
+     "mean_loss": 0.5879496390378016,
+     "examples": 319,
+     "seconds": 462.37043714523315
+    }
+   ],
+   "load_s": 6.143657207489014,
+   "train_s": 462.37306332588196,
+   "eval_s": 458.0673394203186,
+   "base_eval_s": null,
+   "total_s": 927.6928310394287,
+   "errors": 0,
+   "n_lora_params": 13500416
+  },
+  {
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "n_train": 352,
+   "n_eval": 209,
+   "cfg": {
+    "r": 8,
+    "alpha": 16,
+    "lr": 0.0001,
+    "epochs": 2,
+    "accum": 4,
+    "seed": 20261214,
+    "max_train_seconds": 1500,
+    "max_train_tokens": 20480,
+    "base_runs": 0
+   },
+   "train_log": [
+    {
+     "epoch": 0,
+     "mean_loss": 0.6095993701548484,
+     "examples": 352,
+     "seconds": 384.7178704738617
+    },
+    {
+     "epoch": 1,
+     "mean_loss": 0.39317137336810115,
+     "examples": 352,
+     "seconds": 763.6578872203827
+    }
+   ],
+   "load_s": 13.676289319992065,
+   "train_s": 763.6604478359222,
+   "eval_s": 461.389607667923,
+   "base_eval_s": null,
+   "total_s": 1241.7142946720123,
+   "errors": 0,
+   "n_lora_params": 13500416
+  }
+ ],
+ "rows": 8799,
+ "rows_scored": 8799,
+ "match_rate": 0.04316442904576295,
+ "gpt_decision": {
+  "before_gt_after": 0.6176470588235294,
+  "n_pairs": 17,
+  "top5": 0.6551724137931034,
+  "top10": 0.8448275862068966,
+  "recall_at_thr": 0.8275862068965517,
+  "flag_rate": 0.04316442904576295,
+  "n_quotes": 58,
+  "thr": 0.49043164429046554
+ },
+ "kanana": {
+  "before_gt_after": 0.5294117647058824,
+  "n_pairs": 17,
+  "top5": 0.27586206896551724,
+  "top10": 0.41379310344827586,
+  "recall_at_thr": 0.13793103448275862,
+  "flag_rate": 0.04316442904576295,
+  "n_quotes": 58,
+  "thr": 0.6363870313094777
+ },
+ "kanana_lora": {
+  "before_gt_after": 0.35294117647058826,
+  "n_pairs": 17,
+  "top5": 0.5,
+  "top10": 0.6206896551724138,
+  "recall_at_thr": 0.5344827586206896,
+  "flag_rate": 0.04316442904576295,
+  "n_quotes": 58,
+  "thr": 0.6816500791594483
+ },
+ "kanana_lora_thr0.5": {
+  "before_gt_after": 0.35294117647058826,
+  "n_pairs": 17,
+  "top5": 0.5,
+  "top10": 0.6206896551724138,
+  "recall_at_thr": 0.8620689655172413,
+  "flag_rate": 0.11173668254655696,
+  "n_quotes": 58,
+  "thr": 0.5
+ },
+ "cost": {
+  "container_seconds": 2169.407125711441,
+  "usd_est": 1.507,
+  "price_assumed": "A100-80GB 2.50달러/시간(추정)"
+ }
+}
