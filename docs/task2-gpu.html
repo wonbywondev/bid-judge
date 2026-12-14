@@ -29,6 +29,7 @@ a { color: #1d5fbf; }
   h1 { font-size: 26px; line-height: 1.35; margin: 0 0 8px; }
   h2 { font-size: 19px; margin: 34px 0 8px; padding-bottom: 5px; border-bottom: 1px solid #e3e6ea; }
   main table { display: block; overflow-x: auto; font-size: 13.5px; line-height: 1.55; margin: 12px 0; }
+  main table { word-break: keep-all; } main th, main td { min-width: 3.4em; }
   th, td { padding: 6px 9px; border-color: #d5d9de; }
   code { font-size: 13px; background: #f3f4f6; padding: 1px 4px; border-radius: 4px; }
   li { margin: 4px 0; }
@@ -37,6 +38,33 @@ a { color: #1d5fbf; }
   .card { border: 1px solid #dde1e6; border-radius: 10px; padding: 16px 18px; }
   .card h3 { margin: 0 0 4px; font-size: 17px; } .card .meta { color: #666; font-size: 13px; }
   @media (max-width: 640px) { main { padding: 26px 20px; margin: 0; border-radius: 0; } }
+  pre { background: #f3f4f6; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  pre code { background: none; padding: 0; }
+  .byline { color: #666; font-size: 14px; margin: 0 0 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0; }
+  .tile { border: 1px solid #dde1e6; border-radius: 10px; padding: 14px 16px; }
+  .tile b { display: block; font-size: 22px; line-height: 1.3; margin-bottom: 4px; }
+  .tile span { display: block; font-size: 13px; line-height: 1.5; color: #555; }
+  .toc { background: #f6f7f9; border-radius: 10px; padding: 12px 16px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .toc b { width: 100%; } .toc a { text-decoration: none; }
+  h2[id] { scroll-margin-top: 60px; }
+  .funnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0; }
+  .funnel div { background: #eef3fb; border-radius: 8px; padding: 10px 12px; }
+  .funnel div:nth-child(2) { background: #e2ebf8; } .funnel div:nth-child(3) { background: #d5e3f6; }
+  .funnel div:nth-child(4) { background: #c7daf3; }
+  .funnel b, .flow b { display: block; font-size: 17px; } .funnel span, .flow span { font-size: 13px; line-height: 1.5; color: #444; }
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 14px 0; counter-reset: st; }
+  .flow .step { border: 1px solid #c9d6ea; border-top: 4px solid #1d5fbf; border-radius: 8px; padding: 10px 12px; }
+  .flow .step b { font-size: 15px; }
+  .sample { border: 1px solid #c9d6ea; border-radius: 12px; padding: 18px 22px; margin: 16px 0; background: #fbfcfe; }
+  .sample.warn { border-color: #e6cf9c; background: #fffcf4; }
+  .shead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .shead b { display: block; font-size: 17px; } .shead span { font-size: 13px; color: #666; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+  .pill { display: inline-block; font-size: 12.5px; padding: 2px 10px; border-radius: 999px; background: #eceff3; color: #333 !important; }
+  .pill.ok { background: #e3f4e8; color: #1e6b37 !important; } .pill.no { background: #fbe7e7; color: #9b2c2c !important; }
+  .pill.mid { background: #fdf1d8; color: #87560c !important; }
+  .cap { font-weight: 700; margin: 16px 0 4px; font-size: 14.5px; }
 }
 </style></head><body><nav><a href="index.html">처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html" class=on>사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html">첫 유료 고객 10곳</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a><a href="task2-gpu.pdf">PDF</a></nav><main><h1>과제 2. 사내 GPU(RTX PRO 6000 Blackwell 96GB 1장)를 이렇게 쓰자</h1>
 <p>원성일 · 2026-12-14 · [실측]은 제가 직접 잰 값, [원문]은 출처를 열어 확인한 값, [추정]은 그 둘로 계산한 값, [가정]은 회사 사정을 몰라 둔 값입니다.</p>
