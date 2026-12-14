@@ -331,6 +331,7 @@ uv sync                                                      # 설치
 .venv/bin/bid-judge run R26BK01723365 --toxic-backend openai --decide
 .venv/bin/bid-judge export data/runs/<시각>                   # 모델을 다시 부르지 않고 검사·신호 다시 내기
 .venv/bin/bid-judge eval data/results/20261214               # 이 페이지의 표 다시 내기
+.venv/bin/bid-judge serve                                    # 시연 화면에서 직접 실행: http://127.0.0.1:8765/demo.html
 ```
 
 | 결과 파일 | 내용 |
