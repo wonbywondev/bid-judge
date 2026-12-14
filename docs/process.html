@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>입찰 공고 판정 도구: 엿새 동안 문제를 풀어 온 과정</title><style>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>입찰 공고 판정 도구: 목표, 과정, 결과와 앞으로 할 일</title><style>
 @page { size: A4; margin: 16mm 16mm 15mm 16mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #888; } }
 body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; color: #111; }
 table { border-collapse: collapse; width: 100%; }
@@ -114,10 +114,10 @@ a { color: #1d5fbf; }
   td:first-child, th:first-child { min-width: 5.2em; }
   tr { break-inside: avoid; }
 }
-</style></head><body><nav><a href="index.html">처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html">사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html">첫 유료 고객 10곳</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a><a href="process.pdf">PDF</a></nav><main><h1>입찰 공고 판정 도구: 엿새 동안 문제를 풀어 온 과정</h1>
+</style></head><body><nav><a href="index.html">처음</a><a href="report.html">결과 보고서</a><a href="task2-gpu.html">사내 GPU를 이렇게 쓰자</a><a href="task3-sales.html">첫 유료 고객 10곳</a><a class="r" href="https://github.com/wonbywondev/bid-judge">저장소</a><a href="process.pdf">PDF</a></nav><main><h1>입찰 공고 판정 도구: 목표, 과정, 결과와 앞으로 할 일</h1>
 <p class="byline">원성일 · 2026-12-14 · 일렉테리어 AI 프로블럼 솔버 과제 · 저장소 <a href="https://github.com/wonbywondev/bid-judge">github.com/wonbywondev/bid-judge</a> · <a href="#try">직접 써 보기</a></p>
 
-<p class="lead">공고번호 하나를 넣으면 나라장터 공고문과 규격서를 읽고, 참가자격, 특정 제조사·모델에 유리한 조항(독소조항) 후보, 소기업 참여 판정을 근거 원문과 함께 냅니다. 그리고 판정마다 그대로 써도 되는지, 사람이 다시 봐야 하는지를 함께 알려 줍니다. 이 페이지는 결과를 먼저 보이고, 엿새 동안 무엇을 묻고, 어떻게 재고, 무엇을 정하고 버렸는지를 순서대로 적습니다.</p>
+<p class="lead">공고번호 하나를 넣으면 나라장터 공고문과 규격서를 읽고, 참가자격, 특정 제조사·모델에 유리한 조항(독소조항) 후보, 소기업 참여 판정을 근거 원문과 함께 냅니다. 그리고 판정마다 그대로 써도 되는지, 사람이 다시 봐야 하는지를 함께 알려 줍니다. 이 페이지는 과제 요구 사항에 맞춰 목표를 어떻게 나눴는지, 엿새 동안 어떻게 풀었는지, 결과와 한계, 앞으로 할 일, Claude와 일한 방식을 차례로 적습니다.</p>
 
 <div class="hero">
 <p class="claim">공고 30건을 돌려 14건은 사람 없이 확정했고, 그중 13건이 맞았습니다.<br>틀린 판정 3건 가운데 2건은 사람에게 넘어갔습니다.<br><small>정답: AI 참고 답 11건, 직접 만든 정답 3건</small></p>
@@ -142,7 +142,132 @@ a { color: #1d5fbf; }
 <video controls preload="metadata" src="demo.mp4"></video>
 </details>
 
-<h2 id="map">엿새의 흐름: 단계마다 물은 것과 정한 것</h2>
+<div class="toc">
+<b>목차</b>
+<a href="#goal">1. 목표</a><a href="#split">2. 목표 나누기</a><a href="#flow">3. 과정</a><a href="#dm">4. 판정 모델</a><a href="#next">5. 한계와 앞으로 할 일</a><a href="#ai">6. Claude와 일한 방식</a><a href="#use">7. 사용법과 제출 문서</a>
+</div>
+
+<h2 id="goal">1. 목표: 공고를 대신 읽고, 그 판단을 얼마나 믿어도 되는지까지 냅니다</h2>
+
+<p>지원서에 적은 두 문장, "입찰 공고를 도구가 대신 읽고 판단하게 만들고 싶다"와 "AI 판단이 얼마나 믿을 만한지까지 함께 내는 판정 모델"을 직접 만들어 보는 과제였습니다. 그래서 총체적인 목표를 이렇게 잡았습니다.</p>
+<p class="claim">사람이 공고 문서를 열지 않아도 판정과 근거 원문을 받고,<br>틀릴 만한 판정만 사람에게 넘겨, 회사가 사람의 시간을 꼭 봐야 할 공고에만 쓰게 한다.</p>
+
+<ul>
+<li><strong>회사가 비워 둔 자리부터 채웁니다.</strong> 과제를 왜 내셨는지 알려고 G2B Masters의 공개 저장소를 찾아 코드를 읽기만 했습니다. 독소조항 판정 API는 아직 비어 있었고(501), 참가자격 판정과 판정 신뢰도는 없었습니다. 그래서 ②③④를 회사의 빈자리로 보고, 결과를 처음부터 회사 형식(<code>documentSignals.legalAssessment</code>, <code>bidBlockingClauses</code>)으로 냅니다.</li>
+<li><strong>맞히는 것만큼, 틀린 판정이 그대로 쓰이지 않게 막는 것을 목표에 넣었습니다.</strong> 항목마다 잰 정확도를 신뢰도로 붙이고, 재검토 신호와 자동 사용 여부(<code>gate</code>)를 함께 냅니다.</li>
+<li><strong>첫날 제가 지킬 원칙을 정했습니다.</strong> 결과에 끌려가지 않기 위해서입니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>원칙</th>
+<th>왜</th>
+<th>어떻게 지켰나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정답은 도구 결과를 보기 전에 만든다</td>
+<td>결과를 본 뒤 만든 정답은 도구 쪽으로 기웁니다</td>
+<td>정답을 만들 공고는 정해진 난수로 뽑았습니다(사전규격 수정 사례 3건은 제가 나중에 더함). 정답 입력 화면은 도구 결과 폴더를 읽지 않고, 만든 정답은 해시로 고정했습니다</td>
+</tr>
+<tr>
+<td>근거 인용은 원문에 글자 그대로 있어야 한다</td>
+<td>LLM은 그럴듯한 문장을 지어내거나 표 칸을 이어 붙입니다</td>
+<td>모든 인용을 코드로 원문과 대조합니다. 하나라도 없으면 <code>gate</code>가 BLOCKED가 되어 자동으로 쓰지 않습니다</td>
+</tr>
+<tr>
+<td>시간과 비용은 잰 값만 쓴다</td>
+<td>추정이 섞이면 회사가 운영비를 잘못 잡습니다</td>
+<td>실제로 낸 돈(<code>usd_paid</code>)과 공개 가격으로 셈한 추정(<code>usd_est</code>)을 나눠 적습니다</td>
+</tr>
+<tr>
+<td>"입찰 불가" 자동 제외는 좁게 켠다</td>
+<td>잘못 제외하면 회사가 입찰 기회를 잃습니다</td>
+<td>LLM과 규칙이 모두 불가이고, 재검토 신호가 없고, 인용이 모두 원문에 있을 때만 켭니다</td>
+</tr>
+<tr>
+<td>수집은 공식 경로로 한다</td>
+<td>민간 입찰 사이트는 약관이 자동 수집을 금지합니다</td>
+<td>공공데이터포털 나라장터 API와 나라장터 첨부 주소만 씁니다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="split">2. 목표 나누기: 과제 요구 사항마다 세부 목표, 잰 방법, 결과</h2>
+
+<table>
+<thead>
+<tr>
+<th>과제 요구 사항</th>
+<th>세부 목표</th>
+<th>어떻게 쟀나</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>과제 1 ① 참가자격</td>
+<td>9개 항목(규모 제한, 직접생산확인, 지역, 실적, 인증, 확약서 등)을 원문 인용과 함께</td>
+<td>정답 항목과 비교, 인용을 원문과 글자 단위로 대조</td>
+<td>항목 0.83~0.98(정답에 따라), 인용 580/602가 원문 그대로</td>
+</tr>
+<tr>
+<td>과제 1 ② 독소조항</td>
+<td>12유형 후보와 원문, 이유. 위법이라고 단정하지 않음</td>
+<td>발주기관이 실제로 고친 문장 58개(도구와 독립)</td>
+<td>51/58(0.88)을 후보에 넣음. 다만 고친 뒤 문서에서도 같은 자리의 0.77을 짚음</td>
+</tr>
+<tr>
+<td>과제 1 ③ 소기업 판정</td>
+<td>가능·조건부·불가·사람 확인과 그 조건. 규칙 판정을 나란히</td>
+<td>정답 판정과 비교</td>
+<td>30건 가운데 LLM 판정 27건, 규칙 판정만 23건이 정답과 같음</td>
+</tr>
+<tr>
+<td>과제 1 ④ 신뢰도·재검토</td>
+<td>항목별 잰 정확도, 재검토 신호 다섯 가지, <code>gate</code></td>
+<td>확정했지만 틀린 판정을 신호가 잡았는지</td>
+<td>사람 없이 확정한 14건 가운데 13건이 맞음. 틀린 판정 3건 가운데 2건을 사람에게 넘김</td>
+</tr>
+<tr>
+<td>과제 1 정답 10건과 틀린 사례</td>
+<td>도구 결과를 보기 전에 직접 정답을 만들고, 틀린 원인을 나눔</td>
+<td>처음 정답, AI 검토 반영 정답을 따로</td>
+<td>항목 0.83(처음), 0.98(검토 반영). 틀린 원인 네 가지(3단계 8)</td>
+</tr>
+<tr>
+<td>과제 1 시간과 비용</td>
+<td>단계마다 잰 시간과 토큰, 실제로 낸 돈과 추정을 나눔</td>
+<td>실행 기록</td>
+<td>건당 중앙 43초, 약 0.13달러(공개 가격 추정)</td>
+</tr>
+<tr>
+<td>과제 1 제출물</td>
+<td>저장소, 시연 영상, 결과 보고서(A4 3장)</td>
+<td></td>
+<td>아래 7절의 제출 문서</td>
+</tr>
+<tr>
+<td>과제 2 사내 GPU</td>
+<td>남은 자리에 올릴 모델과 메모리, 속도, 정확도 확인법</td>
+<td>판정 모델 kanana와 Qwen3.5-4B를 GPU에서 직접 돌림</td>
+<td>kanana 9.6GB, 공고 1건 중앙 7.1초, 항목 0.84(4절)</td>
+</tr>
+<tr>
+<td>과제 3 판매 계획</td>
+<td>첫 유료 고객 10곳</td>
+<td>시장 조사(경쟁 서비스, 고객 수)</td>
+<td>독소조항 탐지를 앞세움(과제 3 문서)</td>
+</tr>
+<tr>
+<td>우리가 더한 목표</td>
+<td>근거는 바깥에(법령, 실사례), AI에 넣는 글은 아끼기, 싸고 일관된 판정 모델 쓰기</td>
+<td>단계마다 미리 정한 기준</td>
+<td>3절의 3·5·10단계, 4절</td>
+</tr>
+</tbody>
+</table>
+<h2 id="flow">3. 과정: 엿새 동안 10단계로 풀었습니다</h2>
 
 <table>
 <thead>
@@ -155,10 +280,10 @@ a { color: #1d5fbf; }
 </thead>
 <tbody>
 <tr>
-<td><a href="#p1">1. 출발</a></td>
+<td><a href="#goal">1. 출발</a></td>
 <td>12/9</td>
 <td>회사는 왜 이 과제를 냈고, 무엇이 비어 있나</td>
-<td>독소조항·판정·신뢰도(②③④)를 회사 데이터 형식으로 채운다. 지킬 원칙 다섯 가지</td>
+<td>독소조항·판정·신뢰도(②③④)를 회사 데이터 형식으로 채운다. 지킬 원칙 다섯 가지(1절)</td>
 </tr>
 <tr>
 <td><a href="#p2">2. 데이터</a></td>
@@ -212,81 +337,11 @@ a { color: #1d5fbf; }
 <td><a href="#p10">10. 학습</a></td>
 <td>12/14</td>
 <td>판정 모델을 학습시키면 나아지나</td>
-<td>지금 데이터로는 여지가 작음. 먼저 사람 정답을 쌓음</td>
+<td>{{LORA_MAP}}</td>
 </tr>
 </tbody>
 </table>
-<h2 id="p1">1단계. 출발: 회사가 비워 둔 자리를 채우는 것으로 목표를 잡았습니다 (12/9)</h2>
-
-<p>지원서에 적은 두 문장, "입찰 공고를 도구가 대신 읽고 판단하게 만들고 싶다"와 "AI 판단이 얼마나 믿을 만한지까지 함께 내는 판정 모델"을 직접 만들어 보는 과제였습니다.</p>
-<table>
-<thead>
-<tr>
-<th>과제</th>
-<th>회사가 요청한 것</th>
-<th>낸 것</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1. 판정 도구</td>
-<td>IT 장비 공고 20건 이상에서 ① 참가자격, ② 독소조항과 그 원문, ③ 소기업 참여 판정과 근거, ④ 신뢰도와 재검토 기준을 자동으로 낸다. 10건 이상은 직접 정답을 만들어 정확도와 틀린 사례를 분석하고, 건당 시간과 비용을 기록한다</td>
-<td>동작하는 도구(코드 저장소), 공고 30건 결과, 직접 만든 정답 10건 비교, 결과 보고서(A4 3장), 시연 영상</td>
-</tr>
-<tr>
-<td>2. 자체 GPU 서버</td>
-<td>RTX PRO 6000 Blackwell(96GB) 1장에서 돌릴 오픈 모델과 양자화, 메모리, 속도, 외부 API 대비 정확도 확인법. 가능하면 작은 오픈 모델로 직접 돌린 결과</td>
-<td>문서(A4 2장). 판정 모델 kanana와 Qwen3.5-4B를 실제 GPU에서 돌려 잰 결과</td>
-</tr>
-<tr>
-<td>3. 판매 계획</td>
-<td>첫 유료 고객 10곳을 얻는 계획(타깃, 채널, 가격, 첫 2주)</td>
-<td>문서(A4 1장)</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>회사를 먼저 조사했습니다.</strong> 과제를 왜 내셨는지 알려고 G2B Masters의 공개 저장소를 찾아 코드를 읽기만 했습니다. 독소조항 판정 API는 아직 비어 있었고(501), 참가자격 판정과 판정 신뢰도는 없었습니다. 그래서 ②③④를 회사의 빈자리로 보고, 결과를 처음부터 회사 형식(<code>documentSignals.legalAssessment</code>, <code>bidBlockingClauses</code>)으로 내기로 했습니다.</li>
-<li><strong>맞히는 것만큼, 틀린 판정이 그대로 쓰이지 않게 막는 것을 목표에 넣었습니다.</strong> 항목마다 잰 정확도를 신뢰도로 붙이고, 재검토 신호와 자동 사용 여부(<code>gate</code>)를 함께 냅니다.</li>
-<li><strong>첫날 제가 지킬 원칙을 정했습니다.</strong> 결과에 끌려가지 않기 위해서입니다.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>원칙</th>
-<th>왜</th>
-<th>어떻게 지켰나</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>정답은 도구 결과를 보기 전에 만든다</td>
-<td>결과를 본 뒤 만든 정답은 도구 쪽으로 기웁니다</td>
-<td>정답을 만들 공고는 정해진 난수로 뽑았습니다(사전규격 수정 사례 3건은 제가 나중에 더함). 정답 입력 화면은 도구 결과 폴더를 읽지 않고, 만든 정답은 해시로 고정했습니다</td>
-</tr>
-<tr>
-<td>근거 인용은 원문에 글자 그대로 있어야 한다</td>
-<td>LLM은 그럴듯한 문장을 지어내거나 표 칸을 이어 붙입니다</td>
-<td>모든 인용을 코드로 원문과 대조합니다. 하나라도 없으면 <code>gate</code>가 BLOCKED가 되어 자동으로 쓰지 않습니다</td>
-</tr>
-<tr>
-<td>시간과 비용은 잰 값만 쓴다</td>
-<td>추정이 섞이면 회사가 운영비를 잘못 잡습니다</td>
-<td>실제로 낸 돈(<code>usd_paid</code>)과 공개 가격으로 셈한 추정(<code>usd_est</code>)을 나눠 적습니다</td>
-</tr>
-<tr>
-<td>"입찰 불가" 자동 제외는 좁게 켠다</td>
-<td>잘못 제외하면 회사가 입찰 기회를 잃습니다</td>
-<td>LLM과 규칙이 모두 불가이고, 재검토 신호가 없고, 인용이 모두 원문에 있을 때만 켭니다</td>
-</tr>
-<tr>
-<td>수집은 공식 경로로 한다</td>
-<td>민간 입찰 사이트는 약관이 자동 수집을 금지합니다</td>
-<td>공공데이터포털 나라장터 API와 나라장터 첨부 주소만 씁니다</td>
-</tr>
-</tbody>
-</table>
-<h2 id="p2">2단계. 데이터: 석 달 치 공고 34,123건에서 실제 IT 장비 공고를 골랐습니다 (12/10)</h2>
+<h3 id="p2">2단계. 데이터: 석 달 치 공고 34,123건에서 실제 IT 장비 공고를 골랐습니다 (12/10)</h3>
 
 <div class="funnel">
 <div><b>34,123건</b><span>2026년 9~11월 나라장터 물품 공고(공식 API)</span></div>
@@ -333,7 +388,7 @@ a { color: #1d5fbf; }
 </tbody>
 </table>
 <p>공고 원본 파일은 저장소에 넣지 않았습니다. 30건의 실행 결과는 공고 문서 전문을 빼고 연락처를 가린 사본으로 넣었습니다(<code>data/results/20261214</code>).</p>
-<h2 id="p3">3단계. 근거: 판정 규칙은 법령 조문에서, 독소조항은 실제로 문제가 된 사례에서 가져왔습니다 (12/10~11)</h2>
+<h3 id="p3">3단계. 근거: 판정 규칙은 법령 조문에서, 독소조항은 실제로 문제가 된 사례에서 가져왔습니다 (12/10~11)</h3>
 
 <p>AI가 그럴듯하게 지어낸 기준으로 판정하면, 맞는지 틀리는지를 아무도 확인할 수 없습니다. 그래서 규칙, 유형, 채점 기준을 모두 바깥의 근거에 묶었습니다. 독소조항은 AI가 공고에서 직접 뽑게 하지 말고 실제로 문제가 된 사례부터 모으자는 것은 제가 정한 방향입니다(12/11).</p>
 <div class="basis">
@@ -387,7 +442,7 @@ a { color: #1d5fbf; }
 </tbody>
 </table>
 <p>규칙마다 근거 조문을 옆에 적어 두었습니다(<code>src/bid_judge/rules/</code>). 조문은 법령 검색 도구로 국가법령정보센터 원문을 직접 확인했습니다. 사전규격 의견 API는 제가 공공데이터포털에서 활용신청했고, 그 덕분에 발주기관이 고친 공고 51건을 모아 바깥 정답을 만들 수 있었습니다.</p>
-<h2 id="p4">4단계. 원문 읽기: 표 안의 글까지 빠짐없이 읽게 했습니다 (12/10~12)</h2>
+<h3 id="p4">4단계. 원문 읽기: 표 안의 글까지 빠짐없이 읽게 했습니다 (12/10~12)</h3>
 
 <p>참가자격과 규격은 대개 표 안에 있습니다. 표를 놓치면 항목이 통째로 비게 됩니다.</p>
 <table>
@@ -417,7 +472,7 @@ a { color: #1d5fbf; }
 </tbody>
 </table>
 <p>이 단계에서 Claude Code가 기관 서식 5건(모두 94% 이상)만 보고 "기관 서식은 코드가 믿을 만하다"고 적은 일이 있었습니다. 제가 아직 확실하지 않다고 짚어 12건을 더 재자, 5건이 78% 이하(한 건 10%)로 결론이 뒤집혔습니다. 그 뒤로는 통과 건수로 말할 수 있는 범위를 함께 적습니다.</p>
-<h2 id="p5">5단계. 넣을 글 고르기: 원문 전부를 넣지 않아도 정확도가 그대로였습니다 (12/12)</h2>
+<h3 id="p5">5단계. 넣을 글 고르기: 원문 전부를 넣지 않아도 정확도가 그대로였습니다 (12/12)</h3>
 
 <p>이날 저는 만들려는 것을 다시 정리했습니다. RAG 챗봇이 아니라, 공고문을 넣으면 자동으로 세 질문에 정확한 답과 근거를 내는 판정기입니다. 그렇다면 판정 AI에게 줄 원문을 잘 고르는 것이 비용과 정확도를 함께 정합니다.</p>
 <table>
@@ -451,7 +506,7 @@ a { color: #1d5fbf; }
 </tbody>
 </table>
 <p>독소 구역은 규격서 전체와, 제안요청서·과업지시서 가운데 제목에 장비·규격·사양·조건 같은 낱말이 든 절입니다. 근거 덩어리만 골라 넣으면 고르는 단계에서 놓친 문장을 다시 찾을 길이 없어서, 독소조항은 구역을 통째로 넣습니다.</p>
-<h2 id="p6">6단계. 판정 맡기기: 같은 공고를 두 번씩 돌려 모델과 판정 방식을 골랐습니다 (12/12~13)</h2>
+<h3 id="p6">6단계. 판정 맡기기: 같은 공고를 두 번씩 돌려 모델과 판정 방식을 골랐습니다 (12/12~13)</h3>
 
 <table>
 <thead>
@@ -496,7 +551,7 @@ a { color: #1d5fbf; }
 </tbody>
 </table>
 <p>판정 기준이 갈리는 곳은 제가 정했습니다. 업종 등록 요구는 처리 기간을 확인하기 전까지 사람 확인으로 두고, 기타 자격은 특별한 자격만 셉니다. 날짜와 금액은 나라장터 API 값을 정본으로 삼습니다. 회사마다 다른 보유 자격을 판정에 넣는 장치는 과제에 필요하지 않아 확장으로 남기고, 판정 대상을 '일반 소기업'으로 정했습니다.</p>
-<h2 id="p7">7단계. 거르기: 틀릴 만한 판정은 사람에게 넘기고, 자동 제외는 좁게 켭니다 (12/13~14)</h2>
+<h3 id="p7">7단계. 거르기: 틀릴 만한 판정은 사람에게 넘기고, 자동 제외는 좁게 켭니다 (12/13~14)</h3>
 
 <div class="fig"><svg class="flow-svg" viewBox="0 0 750 214" role="img" aria-label="도구 흐름: 받기, 읽기, 판정, 검사, 결과" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker></defs><text x="49" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">받기</text><text x="179" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">읽기</text><text x="379" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">판정</text><text x="550" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">검사</text><text x="697" y="11" font-size="11" font-weight="700" fill="#8a94a0" text-anchor="middle">결과</text><path d="M98,104.0 C110.0,104.0 110.0,104.0 121,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M236,104.0 C270.0,104.0 270.0,49.0 303,49.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><rect x="242.0" y="67.5" width="56.0" height="16" rx="4" fill="#fff"/><text x="270.0" y="79.5" font-size="10" fill="#5f6b77" text-anchor="middle">근거 부분</text><path d="M236,104.0 C270.0,104.0 270.0,159.0 303,159.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><rect x="242.0" y="122.5" width="56.0" height="16" rx="4" fill="#fff"/><text x="270.0" y="134.5" font-size="10" fill="#5f6b77" text-anchor="middle">독소 구역</text><path d="M379.0,76 L379.0,82" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M454,49.0 C469.0,49.0 469.0,104.0 483,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M454,104.0 C469.0,104.0 469.0,104.0 483,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M454,159.0 C469.0,159.0 469.0,104.0 483,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><path d="M616,104.0 C630.0,104.0 630.0,104.0 643,104.0" fill="none" stroke="#9aa5b1" stroke-width="1.4" marker-end="url(#ah)"/><rect x="0" y="77.0" width="98" height="54" rx="9" fill="#f3f4f6" stroke="#d0d5db" stroke-width="1"/><text x="49.0" y="94.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">공고번호</text><text x="49.0" y="109.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">나라장터 API로</text><text x="49.0" y="124.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">공고 값·첨부 받기</text><rect x="122" y="77.0" width="114" height="54" rx="9" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/><text x="179.0" y="94.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">글자 뽑기</text><text x="179.0" y="109.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">HWP·HWPX·PDF</text><text x="179.0" y="124.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">표는 행마다 머리글</text><rect x="304" y="22" width="150" height="54" rx="9" fill="#fff" stroke="#8a94a0" stroke-width="1.3"/><text x="379.0" y="39.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">① 참가자격 9개 항목</text><text x="379.0" y="54.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">③ 판정과 원문 인용</text><text x="379.0" y="69.1" font-size="11" font-weight="400" fill="#5f6b77" text-anchor="middle">AI · Claude Sonnet 5.5</text><rect x="304" y="83" width="150" height="42" rx="9" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/><text x="379.0" y="101.6" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">③ 규칙 판정</text><text x="379.0" y="116.9" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">법령 조문을 옮긴 규칙</text><rect x="304" y="132" width="150" height="54" rx="9" fill="#fff" stroke="#8a94a0" stroke-width="1.3"/><text x="379.0" y="149.3" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">② 독소 후보 12유형</text><text x="379.0" y="164.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">원문 인용과 이유</text><text x="379.0" y="179.1" font-size="11" font-weight="400" fill="#5f6b77" text-anchor="middle">AI · gpt-6.1-sol</text><rect x="484" y="36" width="132" height="136" rx="9" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/><text x="550.0" y="72.6" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">④ 다시 검사</text><text x="550.0" y="87.8" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">인용을 원문과 대조</text><text x="550.0" y="102.3" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">LLM·규칙 판정 비교</text><text x="550.0" y="116.9" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">판정 모델 확률</text><text x="550.0" y="131.4" font-size="11" font-weight="400" fill="#5f6b77" text-anchor="middle">AI · gpt-decision</text><text x="550.0" y="145.9" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">재검토 신호 5가지</text><rect x="644" y="62" width="106" height="84" rx="9" fill="#f3f4f6" stroke="#d0d5db" stroke-width="1"/><text x="697.0" y="79.8" font-size="13.5" font-weight="700" fill="#15191e" text-anchor="middle">company.json</text><text x="697.0" y="95.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">gate</text><text x="697.0" y="109.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">OK·PROVISIONAL</text><text x="697.0" y="124.1" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">·BLOCKED</text><text x="697.0" y="138.6" font-size="11" font-weight="400" fill="#3d4650" text-anchor="middle">자동 제외 여부</text><rect x="488" y="195" width="14" height="12" rx="3" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.4"/><text x="507" y="205" font-size="11" fill="#3d4650">코드가 하는 일</text><rect x="600" y="195" width="14" height="12" rx="3" fill="#fff" stroke="#8a94a0" stroke-width="1.3"/><text x="619" y="205" font-size="11" fill="#3d4650">AI(LLM)가 하는 일</text></svg></div>
 
@@ -517,7 +572,7 @@ a { color: #1d5fbf; }
 <li>판정 모델이 인증 항목에서 낸 가장 높은 확률이 0.34(기준 0.5)라 재검토 신호가 켜졌습니다. 그래서 <code>gate</code>가 PROVISIONAL이 되어 자동 제외를 켜지 않았습니다. 이 판정을 그대로 썼다면 입찰 기회를 지웠을 것입니다.</li>
 </ul>
 </div>
-<h2 id="p8">8단계. 정답과 채점: 항목은 0.83~0.98 맞았고, 독립된 정답일수록 낮게 나왔습니다 (12/14)</h2>
+<h3 id="p8">8단계. 정답과 채점: 항목은 0.83~0.98 맞았고, 독립된 정답일수록 낮게 나왔습니다 (12/14)</h3>
 
 <p>정답을 만들려면 원문을 바로 열어 보며 넣는 화면이 필요하다고 보고, 도구 결과를 읽지 않는 정답 입력 화면을 만들어 정답 10건을 직접 넣었습니다. 그 뒤 다른 AI가 정답을 검토해, 확실한 지적만 반영한 '검토 반영' 정답을 따로 만들었습니다.</p>
 <div class="bars">
@@ -570,7 +625,7 @@ a { color: #1d5fbf; }
 </tbody>
 </table>
 <p>결과를 본 뒤 고친 규칙이 둘 있습니다(확약서 T5, 재검토 신호 하나). 같은 30건으로 다시 잰 숫자이므로, 새 공고에서 다시 재기 전까지는 낙관적인 값입니다.</p>
-<h2 id="p9">9단계. 사내 GPU: 남은 자리에는 판정 모델이 들어갑니다 (12/14)</h2>
+<h3 id="p9">9단계. 사내 GPU: 남은 자리에는 판정 모델이 들어갑니다 (12/14)</h3>
 
 <p>처음에는 96GB를 도구가 다 쓴다고 보고 과제 2를 썼습니다. 저는 그 전제가 맞지 않다고 보았습니다. 회사 LLM과 다른 기능이 이미 GPU의 상당 부분을 쓰고 있을 것이므로, 남은 자리에 무엇을 올릴지로 다시 썼습니다.</p>
 <ul>
@@ -578,52 +633,213 @@ a { color: #1d5fbf; }
 <li><strong>작은 생성형 모델로는 글 쓰는 몫을 대신하기 어렵습니다.</strong> Qwen3.5-4B는 항목 0.885, 원문 그대로인 인용 69%, 공고당 69.7초였습니다.</li>
 <li><strong>kanana가 자신 있는 항목만 맡기면 사람이 다시 볼 항목이 줄어듭니다.</strong> 확률 0.9 이상 항목(35~44%)을 kanana 값으로 바꿔도 전체 항목 정확도는 LLM만 쓸 때와 ±0.01 안이었습니다.</li>
 </ul>
-<h2 id="p10">10단계. 학습: 판정 모델을 학습시키면 나아지는지 제출 당일에 다시 쟀습니다 (12/14)</h2>
+<h3 id="p10">10단계. 학습: 판정 모델을 학습시키면 나아지는지 제출 당일에 쟀습니다 (12/14)</h3>
 
-<p>과제 2에서 "남는 GPU 시간에 판정 모델을 학습시키자"고 제안했지만, 학습 효과를 잰 근거는 약했습니다. 그래서 제출 전에 판정 모델을 써 본 세 곳 모두에서 다시 재 보기로 했습니다. 판정 모델 자체를 다시 학습하지는 않았고, 저장해 둔 판정 모델의 확률과 임베딩 위에 작은 분류기(로지스틱 회귀)를 학습했습니다. 학습과 평가에는 서로 다른 공고(사례)를 썼고, 모델 호출이 없어 비용은 0이었습니다.</p>
+<p>과제 2에서 "남는 GPU 시간에 판정 모델을 학습시키자"고 제안했지만, 그 효과를 잰 근거는 약했습니다. 그래서 제출 전에 판정 모델을 쓴 세 곳(넣을 글 고르기, 참가자격 항목, 독소 문장)에서 두 가지 방법으로 다시 쟀습니다.</p>
+<ul>
+<li><strong>방법 1. 모델은 그대로 두고, 모델이 낸 확률 위에 작은 분류기(로지스틱 회귀)를 학습했습니다.</strong> gpt-decision은 OpenAI가 운영하는 모델이라 우리가 학습시킬 수 없습니다. 그래서 이 방법에서는 gpt-decision과 kanana가 이미 낸 확률을 분류기의 입력 값으로만 씁니다. 모델을 다시 부르지 않아 비용은 0이었습니다.</li>
+<li><strong>방법 2. kanana 모델 자체를 LoRA로 학습했습니다.</strong> LoRA는 모델 전체를 다시 학습하지 않고, 모델에 덧붙인 작은 가중치만 학습하는 방법입니다. 한 모델에 여러 종류의 질문을 섞지 않고 단계마다 모델을 따로 학습했습니다(Modal GPU).</li>
+</ul>
+<p>두 방법 모두 학습과 평가에 서로 다른 공고(사례)를 썼습니다.</p>
+<p class="cap">방법 1. 모델 출력 위 분류기(모델은 그대로)</p>
+
 <table>
 <thead>
 <tr>
 <th>쓴 곳</th>
 <th>판정 모델 그대로</th>
-<th>가볍게 학습한 뒤</th>
+<th>출력 위 분류기</th>
 <th>지금 도구</th>
-<th>학습 곡선</th>
+<th>학습량을 늘리면</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>참가자격 근거 덩어리 고르기</td>
 <td>kanana: 근거 95%를 담으려면 글 63~81%를 남김</td>
-<td>판정 모델 확률과 코드 표시를 묶어 학습: 글 43~48%</td>
+<td>두 모델의 확률과 코드 표시를 입력으로: 글 43~48%</td>
 <td>코드 선별: 글 43~58%(근거 97~100%)</td>
 <td>학습 공고 4건 뒤로 평평</td>
 </tr>
 <tr>
-<td>참가자격 항목(직접 만든 정답 10건)</td>
-<td>kanana 0.837</td>
-<td>두 모델 확률을 묶어 학습 0.907, kanana만 학습 0.872</td>
-<td>LLM 0.93~0.99</td>
-<td>10건 뒤로 평평</td>
+<td>참가자격 항목(직접 만든 정답 10건, 86항목)</td>
+<td>kanana 0.84, gpt-decision 0.86</td>
+<td>kanana 확률만 입력 0.87, 두 모델 확률 입력 0.91</td>
+<td>LLM(Claude) 0.98</td>
+<td>학습 사례 10건 뒤로 평평</td>
 </tr>
 <tr>
-<td>독소 줄(발주기관이 고친 문장 58개)</td>
+<td>독소 문장(발주기관이 고친 문장 58개)</td>
 <td>gpt-decision 0.83</td>
-<td>0.83~0.91(설정에 따라 다름)</td>
+<td>0.83~0.91(분류기 설정에 따라 다름)</td>
 <td>LLM 0.88</td>
-<td>15건 뒤로 평평</td>
+<td>학습 사례 15건 뒤로 평평</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>덩어리 고르기는 모든 방식을 같은 덩어리 크기(800자 안팎)에서 잰 값이라 5단계의 숫자와 다릅니다.</li>
-<li>학습하면 판정 모델 혼자 쓸 때보다는 나아지지만, 세 곳 모두 지금 도구의 방식을 넘지 못하거나 비슷한 수준에 그쳤습니다. 독소 줄에서는 고치기 전과 고친 뒤 문장을 가르는 힘이 0.47~0.59로, 기준 0.7에 여전히 못 미쳤습니다.</li>
-<li>그래서 지금 데이터로 가볍게 학습해서 나아질 여지는 작습니다. 남은 가능성은 모델 자체를 학습하는 것이고, 그 효과를 가리려면 학습에 쓰지 않은 사람 정답이 50~100건 먼저 필요합니다. 과제 2의 첫 투자를 GPU 시간이 아니라 정답을 쌓는 장치로 둔 까닭입니다.</li>
-<li>자세한 표와 한계는 <a href="judge-model.html">판정 모델 부록</a>에 적었습니다.</li>
+<li>분류기를 붙이면 판정 모델을 그대로 쓸 때보다는 나아졌지만, 세 곳 모두 지금 도구의 방식을 넘지 못하거나 비슷한 수준에 그쳤습니다. 학습 사례를 늘려도 곧 평평해졌습니다. 독소 문장에서는 고치기 전과 고친 뒤 문장을 가르는 힘이 0.47~0.59로, 미리 정한 기준 0.7에 못 미쳤습니다.</li>
 </ul>
-<h2 id="ai">AI와 일한 방식: 결정은 제가, 실행과 검증은 Claude Code가 맡고, 모든 결정을 기록했습니다</h2>
+<p class="cap">방법 2. kanana LoRA 학습(단계마다 모델 따로)</p>
 
-<p>이 과제는 처음부터 끝까지 Claude Code(Claude Opus 5.5)와 함께 했습니다. Claude Code가 조사, 코드, 실험, 채점, 문서 초안을 맡았고, 저는 방향과 기준을 정하고 결과를 검토했습니다. 엿새 동안의 결정과 지적, 실행과 실수를 모두 작업 로그에 남겼고, 실수마다 다음에 지킬 교훈을 적었습니다. 위 단계마다 적은 "제가 정한 것"도 그 기록에서 뽑았습니다.</p>
+<p>{{LORA}}</p>
+<ul>
+<li>자세한 표와 한계는 <a href="judge-model.html">판정 모델 부록</a>에 적었습니다. 학습 코드와 결과 파일은 <code>docs/process-data/</code>에 있습니다.</li>
+</ul>
+<h2 id="dm">4. 판정 모델: LLM보다 덜 맞히지만, 같은 글에는 늘 같은 답을 빠르고 싸게 냅니다</h2>
+
+<p>판정 모델(decision model)은 글을 쓰지 않고, 미리 정한 선택지마다 확률만 내는 모델입니다. 이 과제에서는 두 가지를 썼습니다. 하나는 OpenAI의 gpt-decision이고, 다른 하나는 카카오가 공개한 3B 모델 kanana-2-v-decide입니다. 사내 GPU에 올릴 수 있는 것은 kanana입니다. 정확도만 보면 LLM보다 낮지만, 회사가 매일 많은 공고를 같은 기준으로 처리하려면 판정 모델의 세 가지 장점이 중요하다고 봤습니다.</p>
+<p class="cap">같은 정답(직접 만든 정답 10건, 검토 반영, 86항목)과 같은 30건 실행에서 잰 값</p>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>LLM: Claude Sonnet 5.5(①③)</th>
+<th>gpt-decision</th>
+<th>kanana(3B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>항목 정확도</td>
+<td>0.98(두 번 돌려 0.977, 0.988)</td>
+<td>0.86</td>
+<td>0.84</td>
+</tr>
+<tr>
+<td>같은 글을 두 번 넣으면</td>
+<td>항목 2~3%의 값이 바뀜. 판정이 같은 비율 0.97(33건)</td>
+<td><strong>270항목 모두 같은 선택, 같은 확률</strong>(30건)</td>
+<td>{{KANANA_SAME}}</td>
+</tr>
+<tr>
+<td>공고 1건 시간(중앙값)</td>
+<td>18.1초</td>
+<td><strong>0.3초</strong></td>
+<td>7.1초(L4 GPU)</td>
+</tr>
+<tr>
+<td>공고 1건 비용(중앙값)</td>
+<td>0.037달러[추정, 구독으로 돌려 실제로 낸 돈 0]</td>
+<td><strong>0.0007달러</strong>[추정: 잰 토큰 × 공개 가격]</td>
+<td>API 비용 없음. GPU 메모리 9.6GB</td>
+</tr>
+<tr>
+<td>근거 원문 인용</td>
+<td>냄(인용 580/602가 원문 그대로)</td>
+<td>내지 않음</td>
+<td>내지 않음</td>
+</tr>
+<tr>
+<td>확률 0.9 이상인 항목</td>
+<td>해당 없음</td>
+<td>79%, 그중 0.93이 맞음</td>
+<td>35%, 모두 맞음</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>일관성: 같은 글이면 같은 답이 나옵니다.</strong> 최종 실행 30건이 gpt-decision에 넣은 것과 같은 글로 두 번 더 부르자, 270개 항목의 선택과 확률이 소수 둘째 자리까지 모두 같았습니다. Claude는 같은 공고를 두 번 돌리면 항목의 2~3%가 바뀌었습니다. 같은 공고가 오늘은 자동 처리되고 내일은 사람에게 넘어가는 일이 판정 모델 쪽에서는 생기지 않습니다. 다만 넣는 글이 조금 달라지면 확률도 바뀝니다. 같은 날 오전 실험과 최종 실행은 넣은 글이 1~9% 달랐고, 이때는 270항목 가운데 266개의 선택이 같았습니다.</li>
+<li><strong>속도: 공고 1건에 0.3초입니다.</strong> Claude가 ①③을 쓰는 데 18.1초가 걸리는 것과 비교하면 약 60배 빠릅니다.</li>
+<li><strong>비용: 공고 1건에 0.0007달러입니다[추정].</strong> Claude ①③ 호출의 약 50분의 1입니다. kanana를 사내 GPU에 올리면 API 비용이 없고, 공고 문서도 회사 밖으로 나가지 않습니다.</li>
+</ul>
+<p class="cap">지금 쓰는 곳과, 이 장점으로 더 할 수 있는 일</p>
+
+<table>
+<thead>
+<tr>
+<th>쓰임</th>
+<th>상태</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>④ 재검토 신호: 판정 모델이 판정 항목에서 낸 가장 높은 확률이 0.5 미만이면 사람에게 넘김</td>
+<td>도구에 들어 있음</td>
+<td>도구가 확정했지만 틀린 판정을 잡은 신호는 이것과 LLM 확신도였습니다. 7단계의 메모리 공고에서 잘못된 자동 제외를 막았습니다</td>
+</tr>
+<tr>
+<td>사람이 다시 볼 항목 줄이기: kanana 확률 0.9 이상 항목은 사람 확인 목록에서 뺌</td>
+<td>제안(정답으로 잼)</td>
+<td>그런 항목이 35~44%이고, 그중 0.94~1.00이 맞았습니다. 그 항목을 kanana 값으로 바꿔도 전체 정확도는 LLM만 쓸 때와 ±0.01 안이었습니다</td>
+</tr>
+<tr>
+<td>공고 목록 1차 거르기: 매일 올라오는 공고를 모두 판정 모델에 넣고, 관심 공고만 LLM으로</td>
+<td>제안(아직 재지 않음)</td>
+<td>석 달 치 IT 장비 후보 1,538건을 gpt-decision으로 보면 약 1~2달러, Claude ①③으로 보면 약 57달러입니다[추정: 건당 비용 × 1,538건]</td>
+</tr>
+<tr>
+<td>사내 GPU에서 gpt-decision 대신 kanana</td>
+<td>과제 2에서 제안</td>
+<td>가장 긴 공고에서도 9.6GB라, 회사 LLM이 쓰고 남은 자리에 들어갑니다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>판정 모델만으로 LLM을 대신하지는 못합니다.</strong> 항목 정확도가 0.84~0.86으로 LLM보다 0.12~0.14 낮고, 근거 원문을 인용하지 않습니다. 근거 인용은 이 도구의 첫 원칙이라, 항목 값과 인용은 LLM이 냅니다.</li>
+<li><strong>지금은 LLM 호출 수를 줄이지 못합니다.</strong> 판정 모델이 자신 있는 공고는 LLM을 건너뛰는 계단식 구성을 생각했지만, gpt-decision이 9개 항목을 모두 0.9 이상으로 낸 공고는 정답 10건 가운데 없었고, 실험 공고 33건 가운데 5건이었습니다. 그래서 판정 모델은 지금 LLM을 대신하는 자리가 아니라, 사람이 볼 곳을 고르는 자리와 많은 공고를 먼저 거르는 자리에 둡니다.</li>
+<li><strong>학습으로 정확도 차이를 줄일 수 있는지</strong>는 10단계에서 쟀습니다.</li>
+</ul>
+<h2 id="next">5. 결과와 한계, 앞으로 할 일</h2>
+
+<p class="cap">회사가 얻는 것</p>
+
+<ul>
+<li><strong>G2B Masters의 빈자리를 바로 채웁니다.</strong> 결과가 회사 항목 이름으로 나오고, 인용마다 문서 이름, 위치(<code>offset</code>), 길이가 붙습니다. 아직 비어 있는 독소조항 API(<code>/api/legal/review-clauses</code>, 지금 501) 자리에 ② 결과를 돌려줄 수 있습니다.</li>
+<li><strong>판정마다 근거가 있어 고객에게 설명할 수 있습니다.</strong> "왜 불가인가"에 법령 조문과 원문 인용으로 답합니다.</li>
+<li><strong>독소조항을 근거와 함께 짚습니다.</strong> 조사한 범위에서는 물품 규격서의 독소조항을 짚어 주는 민간 서비스를 찾지 못했습니다. 과제 3은 이 기능을 앞세웁니다.</li>
+<li><strong>운영비가 작고, 사내 GPU로 옮길 수 있습니다.</strong> 공고 1건에 약 0.13달러라 석 달 치 IT 장비 공고 1,538건을 모두 돌려도 약 194달러입니다[추정: 건당 0.126달러 × 1,538건]. 모델 호출을 한 곳에 모아 두어 OpenAI 호환 서버(LM Studio, vLLM)로 바꿔 끼울 수 있습니다.</li>
+</ul>
+<p class="cap">한계와 앞으로 할 일</p>
+
+<table>
+<thead>
+<tr>
+<th>한계</th>
+<th>앞으로 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>정답이 적습니다.</strong> 직접 만든 정답 10건과 바깥 정답(발주기관이 고친 문장) 32건이라, 이 페이지의 숫자는 경향입니다</td>
+<td>첫 고객 회사의 실제 공고로 정답을 늘립니다. 고객이 고친 항목과 확인한 독소 후보를 매주 정답으로 저장합니다(과제 3의 첫 2주)</td>
+</tr>
+<tr>
+<td><strong>같은 공고를 보고 정한 것이 있습니다.</strong> 자동 제외 규칙과 확약서 규칙은 30건을 보고 고쳤고, 재검토 신호는 틀린 판정 3건을 보고 골랐습니다</td>
+<td>새 공고 묶음으로 다시 재고, 그 결과로 자동 제외를 계속 켤지 정합니다</td>
+</tr>
+<tr>
+<td><strong>제조사 확약서 항목이 가장 약합니다.</strong> 정확도 0.73이고, 틀린 항목 12개 가운데 8개입니다</td>
+<td>서식 별첨까지 함께 읽게 합니다. 그 전까지는 신뢰도 '낮음'을 붙여 사람이 보게 합니다</td>
+</tr>
+<tr>
+<td><strong>독소조항이 있는지는 공고 단위로 단정하지 못합니다.</strong> 이미 고친 뒤의 문서에서도 같은 자리의 0.77을 후보로 냅니다</td>
+<td>후보로만 냅니다. 고쳐진 문장과 남은 문장을 가리는 판정을 더합니다(10단계에서 지금 데이터로는 학습해도 어렵다는 것을 확인)</td>
+</tr>
+<tr>
+<td><strong>판정 모델은 LLM보다 0.12~0.14 덜 맞힙니다.</strong> 지금 데이터로는 학습해도 차이가 크게 줄지 않았습니다</td>
+<td>정답이 50~100건 쌓이면 단계마다 다시 학습합니다. 그 전에는 일관성과 속도, 비용이 중요한 자리(재검토 신호, 공고 목록 1차 거르기)에 씁니다</td>
+</tr>
+<tr>
+<td><strong>①③은 지금 Claude Code 구독으로 돌립니다.</strong></td>
+<td>Anthropic API나 사내 LLM 백엔드로 바꿉니다. 그때 비용은 공개 가격으로 약 0.13달러/건입니다[추정]</td>
+</tr>
+<tr>
+<td><strong>사내 GPU에서는 돌려 보지 않았습니다.</strong></td>
+<td>회사 LM Studio 서버로 같은 정답을 돌려 차이를 재고(과제 2), kanana를 판정 모델 자리에 붙입니다</td>
+</tr>
+<tr>
+<td><strong>계약 위험 조항은 아직 판정하지 않습니다.</strong></td>
+<td>회사 체크리스트 A~H와 14범주를 같은 <code>legalAssessment</code> 형식으로 붙입니다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai">6. Claude와 일한 방식: 결정은 제가, 실행과 검증은 Claude Code가 맡고, 모든 결정을 기록했습니다</h2>
+
+<p>이 과제는 처음부터 끝까지 Claude Code(Claude Opus 5.5)와 함께 했습니다. Claude Code가 조사, 코드, 실험, 채점, 문서 초안을 맡았고, 저는 방향과 기준을 정하고 결과를 검토했습니다. 엿새 동안의 결정과 지적, 실행과 실수를 모두 작업 로그에 남겼고, 실수마다 다음에 지킬 교훈을 적었습니다. 이 페이지에 적은 "제가 정한 것"도 그 기록에서 뽑았습니다.</p>
 <p class="cap">작업 로그 308건(결과 보고서를 쓸 때 기준): 누가 무엇을 했나</p>
 
 <div class="stack">
@@ -632,13 +848,72 @@ a { color: #1d5fbf; }
 <p class="note">Claude Code의 나머지는 깨달음 12건, 실수 기록 10건, 제가 맡긴 결정 7건입니다. 제 나머지 2건은 실행 1건과 좋았던 발상 기록 1건이고, 그 밖에 자동으로 적힌 기록이 1건 있습니다.</p>
 </div>
 
+<p><strong>일한 방식</strong></p>
 <ul>
-<li><strong>원칙을 먼저 정하고 코드로 지키게 했습니다.</strong> 인용 검사와 정답 화면 분리는 코드로 만들었습니다.</li>
-<li><strong>갈리는 결정은 제가 정했습니다.</strong> Claude Code는 선택지마다 근거 문서와 실패하는 모습을 함께 냈고, 제가 고른 42건은 제가 한 말 그대로 기록했습니다.</li>
-<li><strong>실험은 기준과 비용 상한을 먼저 정했습니다.</strong> 미리 정한 기준에 못 미친 방법은 넣지 않았고, 결과를 본 뒤 고친 규칙이나 고른 값은 그렇다고 밝혔습니다.</li>
-<li><strong>여러 AI에게 나눠 맡기고, 결과는 원문과 대조했습니다.</strong> 하위 에이전트들이 조사 네 갈래, 독소조항 실사례, AI 참고 답 30건, 직접 만든 정답 검토(지적 97개), 제출 당일 학습 실험을 동시에 맡았습니다. 사례 조사에서 나온 인용 947개는 스크립트로 원문과 대조했고, 90%가 원문 그대로였습니다.</li>
+<li><strong>원칙을 먼저 정하고 코드로 지키게 했습니다.</strong> 첫날 제가 지킬 원칙을 정했고(정답은 결과보다 먼저, 인용은 원문 그대로, 시간과 비용은 잰 값만, 회사 코드는 읽기만), 그 가운데 인용 검사와 정답 화면 분리는 코드로 만들었습니다.</li>
+<li><strong>갈리는 결정은 제가 정했습니다.</strong> Claude Code는 선택지마다 근거 문서와 실패하는 모습을 함께 냈고, 제가 고른 42건은 제가 한 말 그대로 기록했습니다. 해석이 갈리는 판정 기준은 AI가 정하지 않고 '사람 확인'으로 보냈습니다.</li>
+<li><strong>실험은 기준과 비용 상한을 먼저 정했습니다.</strong> 미리 정한 기준에 못 미친 방법(공고끼리 드묾 비교, kanana로 항목 정하기)은 넣지 않았고, 결과를 본 뒤 고친 규칙이나 고른 값은 그렇다고 밝혔습니다. 비용은 실험마다 제가 정한 상한에 닿기 전에 코드가 멈췄습니다.</li>
+<li><strong>여러 AI에게 나눠 맡기고, 결과는 원문과 대조했습니다.</strong> 하위 에이전트들이 조사 네 갈래, 독소조항 실사례, AI 참고 답 30건, 직접 만든 정답 검토(지적 97개), 제출 당일 학습 실험을 동시에 맡았습니다. 사례 조사에서 나온 인용 947개는 스크립트로 원문과 대조했고, 90%가 원문 그대로였습니다. 나머지는 원인(PDF 글자 섞임, 요약에 친 따옴표)을 확인했습니다.</li>
 <li><strong>만든 쪽이 아닌 눈으로 검토했습니다.</strong> 정답 검토는 정답을 만들지 않은 AI가, 판정 모델 실험의 정답은 방법을 모르는 AI가 실행 전에 만들었습니다.</li>
 </ul>
+<p class="cap">제가 바로잡은 것</p>
+
+<table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>제 지적</th>
+<th>바뀐 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12/10</td>
+<td>어떤 문서를 기준으로 말하는지 링크를 주고, 고르지 않은 선택지도 왜 아닌지 따져 달라</td>
+<td>규칙을 물을 때 근거 문서와 버린 안을 함께 냄</td>
+</tr>
+<tr>
+<td>12/11</td>
+<td>독소조항은 AI가 공고에서 직접 뽑지 말고, 실제로 문제가 된 사례부터 모으자. 모든 작업은 실제 사례와 근거에 기반한다</td>
+<td>실사례 114건과 사전규격 수정 사례 51건을 모아 유형과 정답의 근거로 씀</td>
+</tr>
+<tr>
+<td>12/12</td>
+<td>만들려는 것은 RAG 챗봇이 아니라, 공고문을 넣으면 자동으로 세 질문에 정확한 답과 근거를 내는 판정기다</td>
+<td>범위를 ①~④로 좁히고, 비용과 시간을 함께 잼</td>
+</tr>
+<tr>
+<td>12/12</td>
+<td>회사 상황을 판정에 넣는 장치는 과제에 필요 없으니 확장으로 남기자</td>
+<td>판정 대상을 '일반 소기업'으로 정함</td>
+</tr>
+<tr>
+<td>12/14</td>
+<td>정답을 만들려면 원문을 바로 열어 보며 넣는 화면이 필요하다</td>
+<td>도구 결과를 읽지 않는 정답 입력 화면</td>
+</tr>
+<tr>
+<td>12/14</td>
+<td>96GB를 도구가 다 쓴다는 전제는 맞지 않는다</td>
+<td>과제 2를 '남은 자리에 판정 모델, 남는 시간은 학습'으로 다시 씀</td>
+</tr>
+<tr>
+<td>12/14</td>
+<td>판정 모델을 학습시켰을 때 나아질 여지를 충분히 봤나. 제출 전에 빠르게 재 보자</td>
+<td>판정 모델을 쓴 세 곳에서 다시 잼(10단계)</td>
+</tr>
+<tr>
+<td>12/14</td>
+<td>gpt-decision은 학습이 안 되는데 표가 왜 학습한 것처럼 적혔나. kanana를 단계마다 따로 LoRA로 학습해 보자</td>
+<td>표의 줄 이름을 "모델 출력 위 분류기(모델은 그대로)"로 고치고, kanana LoRA를 단계마다 따로 잼</td>
+</tr>
+<tr>
+<td>12/14</td>
+<td>판정 모델은 덜 맞히지만 일관성, 속도, 비용으로 내세울 점이 있다</td>
+<td>같은 글로 두 번 더 불러 일관성을 재고, 판정 모델 절을 따로 씀(4절)</td>
+</tr>
+</tbody>
+</table>
 <p class="cap">Claude Code가 틀렸던 것과 잡은 방법</p>
 
 <table>
@@ -650,8 +925,8 @@ a { color: #1d5fbf; }
 </thead>
 <tbody>
 <tr>
-<td>제목 구조 실험에서 기관 서식 5건만 보고 "기관 서식은 코드가 믿을 만하다"고 적음</td>
-<td>제가 짚어 12건을 더 재자 결론이 뒤집힘(4단계). 그 뒤로 통과 건수로 말할 수 있는 범위를 함께 적음</td>
+<td>제목 구조 실험에서 기관 서식 5건(모두 94% 이상)만 보고 "기관 서식은 코드가 믿을 만하다"고 적음</td>
+<td>제가 아직 확실하지 않다고 짚어 12건을 더 재자, 5건이 78% 이하(한 건 10%)로 결론이 뒤집힘. 그 뒤로 통과 건수로 말할 수 있는 범위를 함께 적음</td>
 </tr>
 <tr>
 <td>업체 이름을 가리는 규칙을 실제 데이터로 읽어 보기 전에 원본에 덮어써, '정보통신', '하자' 같은 내용 낱말까지 지움(2,343자리)</td>
@@ -660,6 +935,10 @@ a { color: #1d5fbf; }
 <tr>
 <td>조사를 맡긴 하위 에이전트에게 "따옴표는 출처 글자에만 쓴다"를 알리지 않아, 원문에 없는 따옴표 글 54개가 생김</td>
 <td>하나씩 출처인지 요약인지 가리고, 브리프에 규칙을 넣고, 인용을 기계로 원문과 대조함</td>
+</tr>
+<tr>
+<td>제출 당일 학습 실험 표에서 줄 이름을 "두 모델 학습"처럼 줄여 써, 판정 모델 자체를 학습한 것처럼 읽히게 함. 실제로는 모델 출력 위에 작은 분류기만 학습함</td>
+<td>제가 짚어 줄 이름을 고치고, 모델 자체를 학습하는 실험(LoRA)을 따로 함</td>
 </tr>
 </tbody>
 </table>
@@ -689,58 +968,26 @@ a { color: #1d5fbf; }
 <tr>
 <td>④</td>
 <td>gpt-decision(판정 모델)</td>
-<td>항목마다 선택지 확률. 재검토 신호로만 씀</td>
-<td>답을 쓰지 않고 확률만 내서 빠르고 쌈</td>
+<td>항목마다 선택지 확률. 재검토 신호로 씀</td>
+<td>같은 글에 같은 답, 공고 1건 0.3초, 0.0007달러(4절)</td>
 </tr>
 <tr>
 <td>실험</td>
 <td>kanana-2-v-decide-3b, Qwen3.5-4B</td>
-<td>사내 GPU 후보 시험(Modal L4·A10 GPU)</td>
-<td>과제 2</td>
+<td>사내 GPU 후보 시험과 LoRA 학습(Modal GPU)</td>
+<td>과제 2, 10단계</td>
 </tr>
 </tbody>
 </table>
-<h2 id="next">한계와 앞으로 할 일</h2>
-
-<table>
-<thead>
-<tr>
-<th>한계</th>
-<th>앞으로 할 일</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>정답이 적습니다.</strong> 직접 만든 정답 10건과 바깥 정답(발주기관이 고친 문장) 32건이라, 이 페이지의 숫자는 경향입니다</td>
-<td>첫 고객 회사의 실제 공고로 정답을 늘립니다. 고객이 고친 항목과 확인한 독소 후보를 매주 정답으로 저장합니다(과제 3의 첫 2주)</td>
-</tr>
-<tr>
-<td><strong>같은 공고를 보고 정한 것이 있습니다.</strong> 자동 제외 규칙과 확약서 규칙은 30건을 보고 고쳤고, 재검토 신호는 틀린 판정 3건을 보고 골랐습니다</td>
-<td>새 공고 묶음으로 다시 재고, 그 결과로 자동 제외를 계속 켤지 정합니다</td>
-</tr>
-<tr>
-<td><strong>제조사 확약서 항목이 가장 약합니다.</strong> 정확도 0.73이고, 틀린 항목 12개 가운데 8개입니다</td>
-<td>서식 별첨까지 함께 읽게 합니다. 그 전까지는 신뢰도 '낮음'을 붙여 사람이 보게 합니다</td>
-</tr>
-<tr>
-<td><strong>독소조항이 있는지는 공고 단위로 단정하지 못합니다.</strong> 이미 고친 뒤의 문서에서도 같은 자리의 0.77을 후보로 냅니다</td>
-<td>후보로만 냅니다. 고쳐진 문장과 남은 문장을 가리는 판정을 더합니다(10단계에서 판정 모델 학습으로는 아직 어렵다는 것을 확인)</td>
-</tr>
-<tr>
-<td><strong>①③은 지금 Claude Code 구독으로 돌립니다.</strong></td>
-<td>Anthropic API나 사내 LLM 백엔드로 바꿉니다. 그때 비용은 공개 가격으로 약 0.13달러/건입니다[추정]</td>
-</tr>
-<tr>
-<td><strong>사내 GPU에서는 돌려 보지 않았습니다.</strong></td>
-<td>회사 LM Studio 서버로 같은 정답을 돌려 차이를 재고(과제 2), kanana를 판정 모델 자리에 붙입니다</td>
-</tr>
-<tr>
-<td><strong>계약 위험 조항은 아직 판정하지 않습니다.</strong></td>
-<td>회사 체크리스트 A~H와 14범주를 같은 <code>legalAssessment</code> 형식으로 붙입니다</td>
-</tr>
-</tbody>
-</table>
-<h2 id="use">사용법과 제출 문서</h2>
+<p><strong>제가 직접 판단하고 고친 것</strong></p>
+<ul>
+<li>정답 10건을 직접 만들었고, 독소조항이 확인된 사전규격 수정 사례 3건을 정답에 넣자고 정했습니다.</li>
+<li>판정 규칙을 정했습니다. 업종 등록 요구는 처리 기간을 확인하기 전까지 사람 확인으로 두고, 기타 자격은 특별한 자격만 셉니다. 날짜와 금액은 나라장터 API 값을 정본으로 삼습니다.</li>
+<li>발주기관이 고친 사전규격을 바깥 정답으로 쓰자고 정했고, 공공데이터포털 활용신청을 직접 했습니다.</li>
+<li>판정 모델이 숫자만 낸다는 한계를 짚어 판정마다 원문 근거를 내게 했고, 독소조항이 몰리는 절을 통째로 AI에 넣어 보자고 제안했습니다.</li>
+<li>공고 제목 구조를 나누는 규칙을 실제 공고를 보며 정했습니다. 계약 위험 조항은 다음 단계로 미뤘고, 실험마다 비용 상한을 정했습니다.</li>
+</ul>
+<h2 id="use">7. 사용법과 제출 문서</h2>
 
 <p>준비물은 Python 3.12와 uv, <code>.env</code>의 <code>DATA_GO_KR_KEY</code>(공공데이터포털 나라장터 입찰공고정보서비스 키)와 <code>OPENAI_API_KEY</code>, 로그인된 <code>claude</code> 명령입니다.</p>
 <pre><code>uv sync                                                      # 설치
