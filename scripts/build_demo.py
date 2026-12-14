@@ -274,7 +274,7 @@ function detailHTML(n, withExcerpt) {
     <div class="sub">${esc(n.kind)} · ${esc(n.method || '')} · 추정가격 ${won(n.price)} · 공고 ${esc(n.posted)} · 참가 등록 마감 ${esc(n.deadline || '-')}</div></div>
   <div class="x-card"><h2>③ 소기업 참여 판정</h2>
     <div class="x-row"><span class="x-big" style="color:${n.final === '불가' ? 'var(--red)' : 'var(--ink)'}">${esc(n.final)}</span>
-    <span>AI 판정(Claude) <b>${esc(n.llm.label)}</b>, 확신 ${n.llm.conf ?? '-'} · 규칙 판정(코드) <b>${esc(n.code.label)}</b>${n.code.why.length ? ' (' + esc(n.code.why.join(', ')) + ')' : ''}</span></div>
+    <span>AI 판정(${(n.stages.judge_qual && !n.stages.judge_qual.model.startsWith('claude')) ? 'OpenAI' : 'Claude'}) <b>${esc(n.llm.label)}</b>, 확신 ${n.llm.conf ?? '-'} · 규칙 판정(코드) <b>${esc(n.code.label)}</b>${n.code.why.length ? ' (' + esc(n.code.why.join(', ')) + ')' : ''}</span></div>
     <h3>AI가 쓴 이유</h3><div>${esc(n.llm.reason)}</div>
     <h3>조건과 근거</h3>${n.conds.map(c => `<div style="margin:8px 0"><span class="x-pill ${KIND[c.kind] || ''}">${esc(c.kind)}</span> ${esc(c.what)}${quotes(c.quotes)}</div>`).join('') || '<div class="x-empty">조건 없음</div>'}</div>
   <div class="x-card"><h2>① 참가자격 9개 항목</h2><div class="x-scroll"><table class="x-tbl fields"><thead><tr><th>항목</th><th>값</th><th>신뢰도(잰 정확도)</th><th>판정 모델</th><th>설명과 인용</th></tr></thead><tbody>
