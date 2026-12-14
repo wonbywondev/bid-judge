@@ -151,7 +151,7 @@ pre.x-json { background: #1e2127; color: #e6e6e6; border-radius: 8px; padding: 1
 <input id="rno" name="notice" value="R26BK01723365" autocomplete="off" spellcheck="false" inputmode="latin" maxlength="24">
 <input id="rpw" type="password" placeholder="암호" autocomplete="off" hidden style="width:7em">
 <button type="submit" class="x-btn primary" id="rgo" disabled>실행</button></form>
-<p class="x-note">샘플 공고번호가 들어 있습니다. 다른 IT 장비 공고번호를 넣어도 됩니다. 한 건에 1분쯤 걸리고, OpenAI 추정 비용 상한은 0.3달러입니다.</p>
+<p class="x-note">샘플 공고번호가 들어 있습니다. 다른 IT 장비 공고번호를 넣어도 됩니다. 한 건에 1~2분 걸리고, OpenAI 추정 비용 상한은 <span id="rcap">0.3</span>달러입니다.</p>
 <p class="x-note" id="rmsg" role="status" style="color:var(--red)"></p>
 <div id="rlive" hidden class="x-note">이 페이지는 <code>bid-judge serve</code>로 띄운 서버에서 열렸습니다. '실행'을 누르면 이 서버가 공고를 받아 실제로 판정합니다.</div>
 <div id="rstatic" hidden class="x-static">
@@ -781,6 +781,7 @@ fetch('/api/health').then(r => r.ok ? r.json() : null).catch(() => null).then(h 
   rbtn.disabled = !server;
   if (server && h.busy) rmsg.textContent = '다른 실행이 진행 중입니다.';
   if (server && h.needs_password) document.getElementById('rpw').hidden = false;
+  if (server && h.max_usd) document.getElementById('rcap').textContent = h.max_usd;
   if (server && h.backend === 'openai') document.getElementById('rlive').insertAdjacentHTML('beforeend',
     ' 이 서버는 ①③도 OpenAI(gpt-6.1-sol)로 돌립니다. 보고서의 숫자는 ①③을 Claude Sonnet 5.5로 잰 값이라, 결과가 조금 다를 수 있습니다.');
   if (server && h.left_today != null) document.getElementById('rlive').insertAdjacentHTML('beforeend', ` 오늘 남은 실행: ${h.left_today}건.`);
