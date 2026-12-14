@@ -356,47 +356,101 @@
    "규모제한": {
     "value": "중소기업자",
     "measured_accuracy": 0.95,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "소기업·소상공인",
+     "probability": 1.0,
+     "probability_of_value": 0.0,
+     "agrees": false
+    }
    },
    "직접생산확인": {
     "value": "요구",
     "measured_accuracy": 0.98,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "요구",
+     "probability": 0.98,
+     "probability_of_value": 0.98,
+     "agrees": true
+    }
    },
    "제조공급": {
     "value": "언급 없음",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "언급 없음",
+     "probability": 0.81,
+     "probability_of_value": 0.81,
+     "agrees": true
+    }
    },
    "지역": {
     "value": "없음",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "없음",
+     "probability": 1.0,
+     "probability_of_value": 1.0,
+     "agrees": true
+    }
    },
    "실적": {
     "value": "없음",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "없음",
+     "probability": 1.0,
+     "probability_of_value": 1.0,
+     "agrees": true
+    }
    },
    "인증": {
     "value": "없음",
     "measured_accuracy": 0.92,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "둘 다",
+     "probability": 0.56,
+     "probability_of_value": 0.02,
+     "agrees": false
+    }
    },
    "기타자격": {
     "value": "있음",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "있음",
+     "probability": 0.99,
+     "probability_of_value": 0.99,
+     "agrees": true
+    }
    },
    "공동수급": {
     "value": "불허",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "불허",
+     "probability": 0.99,
+     "probability_of_value": 0.99,
+     "agrees": true
+    }
    },
    "확약서": {
     "value": "입찰 때",
     "measured_accuracy": 0.73,
-    "label": "낮음"
+    "label": "낮음",
+    "judge_model": {
+     "choice": "입찰 때",
+     "probability": 0.97,
+     "probability_of_value": 0.97,
+     "agrees": true
+    }
    }
   }
  },

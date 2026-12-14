@@ -9,7 +9,7 @@
 1. **참가자격 9개 항목**: 규모 제한, 직접생산확인, 제조·공급, 지역, 실적, 인증, 기타 자격, 공동수급, 제조사 확약서. 항목마다 원문 인용이 붙습니다.
 2. **특정 제조사·모델에 유리한 조항(독소조항) 후보**: 12유형(T1~T12)으로 나누고, 원문 문장과 이유를 붙입니다.
 3. **소기업 참여 판정**: 가능, 조건부, 불가, 사람 확인 가운데 하나와 근거 조건입니다. LLM 판정과 규칙 판정을 나란히 냅니다.
-4. **신뢰도와 재검토**: 항목마다 잰 정확도, 재검토 신호, 회사 형식의 `gate`(OK, PROVISIONAL, BLOCKED)입니다.
+4. **신뢰도와 재검토**: 항목마다 잰 정확도와 판정 모델의 확률(그 공고에서 판정 모델이 고른 값, LLM이 낸 값에 준 확률, 둘이 같은지), 재검토 신호, 회사 형식의 `gate`(OK, PROVISIONAL, BLOCKED)입니다.
 
 결과는 G2B Masters의 `documentSignals.legalAssessment`, `bidBlockingClauses` 형식으로도 나옵니다(`company.json`). 예시는 [`docs/examples/`](docs/examples/)에 있습니다. `R26BK01723365.company.json`은 `bidBlockingClauses.excluded`가 켜진 공고이고, `R26BK01730719.company.json`은 독소 후보가 많은 공고입니다.
 
@@ -55,7 +55,7 @@
 | 구조와 단위 | `structure.py`, `units.py` | 제목 구조를 세우고, 표 행에는 머리글을 붙여 판정 단위를 만듭니다 |
 | 고르기 | `select.py` | 참가자격 근거가 있을 만한 덩어리, 독소조항이 몰리는 구역(규격서 전체와 제안요청서의 장비·규격·조건 절) |
 | 판정 | `judge.py`, `rules/` | ① 항목 채우기와 ③ 판정(LLM), 규칙 판정(코드), ② 독소 후보(LLM과 확약서 규칙), 인용 검사 |
-| 신뢰도 | `confidence.py` | 항목마다 잰 정확도와 재검토 신호 다섯 가지 |
+| 신뢰도 | `confidence.py` | 항목마다 잰 정확도와 판정 모델 확률(`judge_model`), 재검토 신호 다섯 가지 |
 | 회사 형식 | `company.py` | `company.json`과 `gate` |
 | 모델 | `llm.py` | Claude, OpenAI, OpenAI 호환 로컬 서버를 같은 방식으로 부릅니다 |
 

@@ -290,47 +290,101 @@
    "규모제한": {
     "value": "중소기업자",
     "measured_accuracy": 0.95,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "중소기업자",
+     "probability": 1.0,
+     "probability_of_value": 1.0,
+     "agrees": true
+    }
    },
    "직접생산확인": {
     "value": "요구",
     "measured_accuracy": 0.98,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "요구",
+     "probability": 1.0,
+     "probability_of_value": 1.0,
+     "agrees": true
+    }
    },
    "제조공급": {
     "value": "언급 없음",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "공급 포함",
+     "probability": 0.97,
+     "probability_of_value": 0.03,
+     "agrees": false
+    }
    },
    "지역": {
     "value": "없음",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "없음",
+     "probability": 1.0,
+     "probability_of_value": 1.0,
+     "agrees": true
+    }
    },
    "실적": {
     "value": "없음",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "없음",
+     "probability": 1.0,
+     "probability_of_value": 1.0,
+     "agrees": true
+    }
    },
    "인증": {
     "value": "없음",
     "measured_accuracy": 0.92,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "업체 인증",
+     "probability": 0.5,
+     "probability_of_value": 0.19,
+     "agrees": false
+    }
    },
    "기타자격": {
     "value": "없음",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "있음",
+     "probability": 1.0,
+     "probability_of_value": 0.0,
+     "agrees": false
+    }
    },
    "공동수급": {
     "value": "불허",
     "measured_accuracy": 1.0,
-    "label": "높음"
+    "label": "높음",
+    "judge_model": {
+     "choice": "불허",
+     "probability": 1.0,
+     "probability_of_value": 1.0,
+     "agrees": true
+    }
    },
    "확약서": {
     "value": "입찰 때",
     "measured_accuracy": 0.73,
-    "label": "낮음"
+    "label": "낮음",
+    "judge_model": {
+     "choice": "없음",
+     "probability": 0.47,
+     "probability_of_value": 0.43,
+     "agrees": false
+    }
    }
   }
  },

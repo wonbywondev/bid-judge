@@ -16,9 +16,19 @@ FIELD_ACCURACY = {"규모제한": 0.95, "직접생산확인": 0.98, "제조공�
                   "기타자격": 1.0, "공동수급": 1.0, "확약서": 0.73}
 
 
-def field_confidence(qualifications):
-    return {f: {"value": v["value"], "measured_accuracy": FIELD_ACCURACY.get(f),
-                "label": "높음" if FIELD_ACCURACY.get(f, 0) >= 0.9 else "낮음"} for f, v in qualifications.items()}
+def field_confidence(qualifications, decided=None):
+    # 항목마다 판정 모델이 고른 값과, LLM이 낸 값에 판정 모델이 준 확률을 함께 낸다. 칸 정확도는 항목 종류의 평균이라
+    # 이 공고의 이 값이 얼마나 미더운지는 판정 모델 확률로만 알 수 있다(2026-12-14 성일 "각 출력 항목마다 확신도")
+    out = {}
+    for f, v in qualifications.items():
+        c = {"value": v["value"], "measured_accuracy": FIELD_ACCURACY.get(f),
+             "label": "높음" if FIELD_ACCURACY.get(f, 0) >= 0.9 else "낮음"}
+        d = (decided or {}).get(f)
+        if d and "probabilities" in d:
+            c["judge_model"] = {"choice": d["choice"], "probability": d["probabilities"].get(d["choice"]),
+                                "probability_of_value": d["probabilities"].get(v["value"]), "agrees": d["choice"] == v["value"]}
+        out[f] = c
+    return out
 
 
 def signals(answer, code, quote_checks, decided=None):

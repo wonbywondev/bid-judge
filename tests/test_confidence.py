@@ -56,3 +56,14 @@ def test_human_check_condition_is_moot_when_both_say_impossible():
     assert "규칙이 사람 확인을 냄" not in names(C.signals(a, code(), []))
     a["verdict"]["label"] = "조건부"
     assert "규칙이 사람 확인을 냄" in names(C.signals(a, code("조건부"), []))
+
+
+def test_field_confidence_carries_judge_model_probability_for_each_item():
+    quals = {"규모제한": {"value": "중소기업자", "quotes": []}, "지역": {"value": "없음", "quotes": []}}
+    decided = {"규모제한": {"choice": "소기업·소상공인", "probabilities": {"중소기업자": 0.0, "소기업·소상공인": 1.0}},
+               "지역": {"choice": "없음", "probabilities": {"없음": 0.97, "있음": 0.03}}}
+    fc = C.field_confidence(quals, decided)
+    assert fc["규모제한"]["judge_model"] == {"choice": "소기업·소상공인", "probability": 1.0,
+                                         "probability_of_value": 0.0, "agrees": False}
+    assert fc["지역"]["judge_model"] == {"choice": "없음", "probability": 0.97, "probability_of_value": 0.97, "agrees": True}
+    assert "judge_model" not in C.field_confidence(quals)["지역"]

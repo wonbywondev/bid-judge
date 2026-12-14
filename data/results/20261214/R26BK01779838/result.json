@@ -463,47 +463,101 @@
   "규모제한": {
    "value": "중소기업자",
    "measured_accuracy": 0.95,
-   "label": "높음"
+   "label": "높음",
+   "judge_model": {
+    "choice": "중소기업자",
+    "probability": 0.92,
+    "probability_of_value": 0.92,
+    "agrees": true
+   }
   },
   "직접생산확인": {
    "value": "요구",
    "measured_accuracy": 0.98,
-   "label": "높음"
+   "label": "높음",
+   "judge_model": {
+    "choice": "요구",
+    "probability": 1.0,
+    "probability_of_value": 1.0,
+    "agrees": true
+   }
   },
   "제조공급": {
    "value": "제조만",
    "measured_accuracy": 1.0,
-   "label": "높음"
+   "label": "높음",
+   "judge_model": {
+    "choice": "제조만",
+    "probability": 0.99,
+    "probability_of_value": 0.99,
+    "agrees": true
+   }
   },
   "지역": {
    "value": "있음",
    "measured_accuracy": 1.0,
-   "label": "높음"
+   "label": "높음",
+   "judge_model": {
+    "choice": "있음",
+    "probability": 1.0,
+    "probability_of_value": 1.0,
+    "agrees": true
+   }
   },
   "실적": {
    "value": "없음",
    "measured_accuracy": 1.0,
-   "label": "높음"
+   "label": "높음",
+   "judge_model": {
+    "choice": "없음",
+    "probability": 1.0,
+    "probability_of_value": 1.0,
+    "agrees": true
+   }
   },
   "인증": {
    "value": "없음",
    "measured_accuracy": 0.92,
-   "label": "높음"
+   "label": "높음",
+   "judge_model": {
+    "choice": "둘 다",
+    "probability": 0.6,
+    "probability_of_value": 0.02,
+    "agrees": false
+   }
   },
   "기타자격": {
    "value": "있음",
    "measured_accuracy": 1.0,
-   "label": "높음"
+   "label": "높음",
+   "judge_model": {
+    "choice": "있음",
+    "probability": 0.99,
+    "probability_of_value": 0.99,
+    "agrees": true
+   }
   },
   "공동수급": {
    "value": "불허",
    "measured_accuracy": 1.0,
-   "label": "높음"
+   "label": "높음",
+   "judge_model": {
+    "choice": "불허",
+    "probability": 1.0,
+    "probability_of_value": 1.0,
+    "agrees": true
+   }
   },
   "확약서": {
    "value": "계약 때",
    "measured_accuracy": 0.73,
-   "label": "낮음"
+   "label": "낮음",
+   "judge_model": {
+    "choice": "없음",
+    "probability": 0.88,
+    "probability_of_value": 0.03,
+    "agrees": false
+   }
   }
  },
  "decided": {

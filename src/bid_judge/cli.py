@@ -82,7 +82,7 @@ def run_notice(no, backend, out_dir, toxic_backend=None, use_decide=False, on_st
         "qualifications": answer["qualifications"],
         "deadlines": answer["deadlines"],
         "verdict": {"final": answer["verdict"]["label"], "llm": answer["verdict"], "code": code},
-        "field_confidence": confidence.field_confidence(answer["qualifications"]),
+        "field_confidence": confidence.field_confidence(answer["qualifications"], decided),
         "decided": decided,
         "toxic": toxic["toxic"],
         "quote_check": quotes,
@@ -147,7 +147,7 @@ def cmd_export(a):
         sigs = confidence.signals(answer, r["verdict"]["code"], r["quote_check"], r.get("decided"))
         r["review"] = {"needed": bool(sigs), "signals": sigs}
         r["verdict"].setdefault("final", answer["verdict"]["label"])
-        r.setdefault("field_confidence", confidence.field_confidence(r["qualifications"]))
+        r["field_confidence"] = confidence.field_confidence(r["qualifications"], r.get("decided"))
         r["rechecked_at"] = dt.datetime.now().isoformat(timespec="seconds")
         report.dump(f, r)
         report.dump(f.with_name("company.json"), company.to_company(r, read))
