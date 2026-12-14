@@ -149,6 +149,7 @@ pre.x-json { background: #1e2127; color: #e6e6e6; border-radius: 8px; padding: 1
 <h2>공고 한 건 실행하기</h2>
 <form id="rform" class="x-run"><label for="rno" class="x-note">나라장터 공고번호</label>
 <input id="rno" name="notice" value="R26BK01723365" autocomplete="off" spellcheck="false" inputmode="latin" maxlength="24">
+<input id="rpw" type="password" placeholder="암호" autocomplete="off" hidden style="width:7em">
 <button type="submit" class="x-btn primary" id="rgo" disabled>실행</button></form>
 <p class="x-note">샘플 공고번호가 들어 있습니다. 다른 IT 장비 공고번호를 넣어도 됩니다. 한 건에 1분쯤 걸리고, OpenAI 추정 비용 상한은 0.3달러입니다.</p>
 <p class="x-note" id="rmsg" role="status" style="color:var(--red)"></p>
@@ -755,7 +756,7 @@ function showRun(j) {
     const oa = Object.values(n.stages).filter(s => !s.model.startsWith('claude')).reduce((a, s) => a + s.usd, 0);
     const cl = Object.values(n.stages).filter(s => s.model.startsWith('claude')).reduce((a, s) => a + s.usd, 0);
     head.innerHTML = `<b>${esc(j.notice)}</b> 끝 · 이번 실행 <b>${j.elapsed.toFixed(1)}초</b>(판정 ${n.sec}초) · 인용 <b>${n.quotes.found}/${n.quotes.n}개</b>가 원문에 있음 · gate <b>${esc(n.gate)}</b><br>
-      비용(추정): OpenAI 몫 <b>${oa.toFixed(3)}달러</b>, Claude 몫 ${cl.toFixed(3)}달러는 구독으로 돌려 실제로 낸 돈 0 · 결과 폴더 <span class="x-loc">${esc(j.out)}</span>`;
+      비용(추정): OpenAI 몫 <b>${oa.toFixed(3)}달러</b>${cl > 0 ? `, Claude 몫 ${cl.toFixed(3)}달러는 구독으로 돌려 실제로 낸 돈 0` : ''} · 결과 폴더 <span class="x-loc">${esc(j.out)}</span>`;
     document.getElementById('rdetail').innerHTML = detailHTML(n, false);
   }
   if (j.status !== 'running') { clearInterval(poll); poll = null; rbtn.disabled = false; }
@@ -766,7 +767,7 @@ async function runIt(ev) {
   if (!/^[A-Z0-9]{6,24}$/.test(no)) { rmsg.textContent = '공고번호는 영문 대문자와 숫자 6~24자입니다(예: R26BK01723365).'; return; }
   rmsg.textContent = ''; rbtn.disabled = true; document.getElementById('rdetail').innerHTML = '';
   document.getElementById('rprog').hidden = false;
-  const r = await fetch('/api/run', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({notice: no})});
+  const r = await fetch('/api/run', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({notice: no, password: document.getElementById('rpw').value})});
   const j = await r.json();
   if (!r.ok) { rmsg.textContent = j.error; rbtn.disabled = false; return; }
   const tick = async () => { const s = await (await fetch('/api/run/' + j.id)).json(); showRun(s); };
@@ -779,6 +780,10 @@ fetch('/api/health').then(r => r.ok ? r.json() : null).catch(() => null).then(h 
   document.getElementById(server ? 'rlive' : 'rstatic').hidden = false;
   rbtn.disabled = !server;
   if (server && h.busy) rmsg.textContent = '다른 실행이 진행 중입니다.';
+  if (server && h.needs_password) document.getElementById('rpw').hidden = false;
+  if (server && h.backend === 'openai') document.getElementById('rlive').insertAdjacentHTML('beforeend',
+    ' 이 서버는 ①③도 OpenAI(gpt-6.1-sol)로 돌립니다. 보고서의 숫자는 ①③을 Claude Sonnet 5.5로 잰 값이라, 결과가 조금 다를 수 있습니다.');
+  if (server && h.left_today != null) document.getElementById('rlive').insertAdjacentHTML('beforeend', ` 오늘 남은 실행: ${h.left_today}건.`);
 });
 </script>
 </body></html>

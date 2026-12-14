@@ -48,7 +48,8 @@ def post(url, body):
 
 def test_health(base):
     h = json.load(urllib.request.urlopen(base + "/api/health"))
-    assert h == {"ok": True, "sample": "R26BK01723365", "busy": False, "max_usd": serve.MAX_USD}
+    assert h == {"ok": True, "sample": "R26BK01723365", "busy": False, "max_usd": serve.MAX_USD,
+                 "backend": "claude", "needs_password": False, "left_today": None}
     assert not any("key" in k.lower() for k in h)
 
 
@@ -62,3 +63,42 @@ def test_unknown_run_is_404(base):
     with pytest.raises(urllib.error.HTTPError) as e:
         urllib.request.urlopen(base + "/api/run/nope")
     assert e.value.code == 404
+
+
+def _post(url, body):
+    req = urllib.request.Request(url + "/api/run", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())
+
+
+def _start(runner, password=None):
+    srv = serve.make_server("127.0.0.1", 0, runner, password)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+
+
+def test_password_required():
+    srv, url = _start(NoRun(), password="pw-123")
+    try:
+        with urllib.request.urlopen(url + "/api/health") as r:
+            h = json.loads(r.read())
+        assert h["needs_password"] is True and "pw-123" not in json.dumps(h)
+        assert _post(url, {"notice": "R26BK01723365"})[0] == 401
+        assert _post(url, {"notice": "R26BK01723365", "password": "wrong"})[0] == 401
+    finally:
+        srv.shutdown(); srv.server_close()
+
+
+def test_daily_limit_and_backend():
+    runner = serve.Runner("openai", daily_limit=0)
+    assert runner.max_usd == serve.MAX_USD_ALL_OPENAI
+    srv, url = _start(runner)
+    try:
+        code, body = _post(url, {"notice": "R26BK01723365"})
+        assert code == 429 and "오늘" in body["error"]
+    finally:
+        srv.shutdown(); srv.server_close()

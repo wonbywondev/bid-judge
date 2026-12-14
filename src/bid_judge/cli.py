@@ -190,7 +190,7 @@ def cmd_collect(a):
 
 def cmd_serve(a):
     from .serve import serve
-    return serve(a.host, a.port)
+    return serve(a.host, a.port, a.backend, a.password_env, a.daily_limit)
 
 
 def main(argv=None):
@@ -220,6 +220,9 @@ def main(argv=None):
     s = sub.add_parser("serve", help="docs/를 보여 주고 시연 페이지의 '실행하기'에 공고 한 건 판정을 연다")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--backend", choices=["claude", "openai"], default="claude", help="①③ 모델. 공개 서버는 openai")
+    s.add_argument("--password-env", help="실행 암호를 담은 환경 변수 이름(.env도 봄). 주면 암호 없는 실행을 거절한다")
+    s.add_argument("--daily-limit", type=int, help="하루(한국 시각)에 받을 실행 수")
     a = ap.parse_args(argv)
     return {"run": cmd_run, "collect": cmd_collect, "export": cmd_export, "eval": cmd_eval, "serve": cmd_serve}[a.cmd](a)
 
