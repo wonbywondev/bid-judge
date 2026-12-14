@@ -2,12 +2,12 @@
 
 공고번호를 넣으면 공고문과 규격서를 내려받아 읽고 네 가지를 냅니다.
 
-1. **참가자격 9칸**: 규모 제한, 직접생산확인, 제조·공급, 지역, 실적, 인증, 기타 자격, 공동수급, 제조사 확약서. 칸마다 원문 인용이 붙습니다.
+1. **참가자격 9개 항목**: 규모 제한, 직접생산확인, 제조·공급, 지역, 실적, 인증, 기타 자격, 공동수급, 제조사 확약서. 항목마다 원문 인용이 붙습니다.
 2. **특정 제조사·모델에 유리한 조항(독소조항) 후보**: 12유형(T1~T12)으로 나누고, 원문 문장과 이유를 붙입니다.
 3. **소기업 참여 판정**: 가능, 조건부, 불가, 사람 확인 가운데 하나와 근거 조건입니다. LLM 판정과 규칙 판정을 나란히 냅니다.
-4. **신뢰도와 재검토**: 칸마다 잰 정확도, 재검토 신호, 회사 형식의 `gate`(OK, PROVISIONAL, BLOCKED)입니다.
+4. **신뢰도와 재검토**: 항목마다 잰 정확도, 재검토 신호, 회사 형식의 `gate`(OK, PROVISIONAL, BLOCKED)입니다.
 
-결과는 G2B Masters의 `documentSignals.legalAssessment`, `bidBlockingClauses` 칸 모양으로도 나옵니다(`company.json`). 예시는 [`docs/examples/`](docs/examples/)에 있습니다. `R26BK01723365.company.json`은 `bidBlockingClauses.excluded`가 켜진 공고이고, `R26BK01730719.company.json`은 독소 후보가 많은 공고입니다.
+결과는 G2B Masters의 `documentSignals.legalAssessment`, `bidBlockingClauses` 형식으로도 나옵니다(`company.json`). 예시는 [`docs/examples/`](docs/examples/)에 있습니다. `R26BK01723365.company.json`은 `bidBlockingClauses.excluded`가 켜진 공고이고, `R26BK01730719.company.json`은 독소 후보가 많은 공고입니다.
 
 결과와 한계는 [결과 보고서](docs/report.md)에, 회차 표와 다시 재는 방법은 [평가 문서](docs/eval.md)에 있습니다.
 
@@ -36,8 +36,8 @@
 
 | 파일 | 내용 |
 |---|---|
-| `<공고번호>/result.json` | 칸 값과 인용, LLM 판정과 규칙 판정, 조건, 독소 후보, 재검토 신호, 인용 검사, 단계별 걸린 초와 토큰 |
-| `<공고번호>/company.json` | 회사 칸 이름으로 바꾼 결과. 인용마다 `documentName`, `offset`, `length`, `quoteExact`(글자 그대로), `quoteCompat`(회사 `hasQuoteEvidence` 방식) |
+| `<공고번호>/result.json` | 항목 값과 인용, LLM 판정과 규칙 판정, 조건, 독소 후보, 재검토 신호, 인용 검사, 단계별 걸린 초와 토큰 |
+| `<공고번호>/company.json` | 회사 항목 이름으로 바꾼 결과. 인용마다 `documentName`, `offset`, `length`, `quoteExact`(글자 그대로), `quoteCompat`(회사 `hasQuoteEvidence` 방식) |
 | `<공고번호>/read.md` | 인용 검사에 쓴 읽기 글(원문 순서 그대로) |
 | `<공고번호>/units.json` | 판정 단위(표는 행 하나가 단위 하나) |
 | `run.json`, `summary.md` | 실행 기록과 요약. 달러는 실제로 낸 돈(`usd_paid`)과 공개 가격으로 셈한 추정(`usd_est`)을 나눠 적습니다 |
@@ -50,26 +50,26 @@
 | 글자 뽑기 | `docs.py`, `tables.py` | HWP·HWPX·PDF에서 글과 표를 뽑습니다. 읽지 못한 문서는 결과의 `unit_errors`에 남깁니다 |
 | 구조와 단위 | `structure.py`, `units.py` | 제목 구조를 세우고, 표 행에는 머리글을 붙여 판정 단위를 만듭니다 |
 | 고르기 | `select.py` | 참가자격 근거가 있을 만한 덩어리, 독소조항이 몰리는 구역(규격서 전체와 제안요청서의 장비·규격·조건 절) |
-| 판정 | `judge.py`, `rules/` | ① 칸 채우기와 ③ 판정(LLM), 규칙 판정(코드), ② 독소 후보(LLM과 확약서 규칙), 인용 검사 |
-| 신뢰도 | `confidence.py` | 칸마다 잰 정확도와 재검토 신호 다섯 가지 |
-| 회사 칸 | `company.py` | `company.json`과 `gate` |
+| 판정 | `judge.py`, `rules/` | ① 항목 채우기와 ③ 판정(LLM), 규칙 판정(코드), ② 독소 후보(LLM과 확약서 규칙), 인용 검사 |
+| 신뢰도 | `confidence.py` | 항목마다 잰 정확도와 재검토 신호 다섯 가지 |
+| 회사 형식 | `company.py` | `company.json`과 `gate` |
 | 모델 | `llm.py` | Claude, OpenAI, OpenAI 호환 로컬 서버를 같은 방식으로 부릅니다 |
 
 판정 규칙과 독소 유형의 근거(법령, 감사·판결 사례)는 `src/bid_judge/rules/`에 있습니다.
 
 ## 지킨 원칙
 
-- **정답은 도구 결과를 보기 전에 만든다.** 성일 정답 10건은 도구 결과보다 먼저 만들고 해시로 고정했습니다(`data/gold-snapshots/`). 정답 입력 화면은 도구 결과 폴더를 읽지 않습니다.
+- **정답은 도구 결과를 보기 전에 만든다.** 직접 만든 정답 10건은 도구 결과보다 먼저 만들고 해시로 고정했습니다(`data/gold-snapshots/`). 정답 입력 화면은 도구 결과 폴더를 읽지 않습니다.
 - **근거 인용은 원문에 글자 그대로 있어야 한다.** 모든 인용을 코드로 원문과 대조하고(`judge.check_quotes`), 하나라도 없으면 `gate`를 BLOCKED로 둡니다.
 - **시간과 비용은 잰 값만 쓴다.** 추정은 추정이라고 적습니다(`usd_est`).
 
 ## 데이터
 
 - `data/notices.csv`: 고른 60건 목록과 고른 방법(`data/README.md`). 첨부 원본(`data/raw/`)은 저장소에 넣지 않았습니다.
-- `data/gold/`, `data/gold-reviewed/`, `data/gold-snapshots/`: 성일 정답 10건(처음 정답, 검토 반영판, 고정 사본).
+- `data/gold/`, `data/gold-reviewed/`, `data/gold-snapshots/`: 직접 만든 정답 10건(처음 정답, 검토 반영 정답, 고정 사본).
 - `data/reference-ai/`: 다른 AI 에이전트가 같은 판정 기준서로 만든 참고 답 30건(개발과 회귀 확인용, 독립된 정답이 아님).
 - `data/results/20261214/`: 보고서 30건의 실행 결과 사본입니다. 공고 문서 전문은 넣지 않았고(읽기 글 `read.md`는 빼고, 판정 단위는 인용이 걸친 것만 남김), 전화번호와 메일 주소는 가렸습니다. `bid-judge eval data/results/20261214`가 보고서와 같은 숫자를 냅니다. 읽기 글이 없어 `export`는 이 사본으로 돌릴 수 없습니다. 사본은 `scripts/publish_runs.py`로 만듭니다.
-- `data/sets.json`: 평가 묶음(개발용, 확인용, 추가, 성일 정답)과 묶음마다 쓸 정답 폴더.
+- `data/sets.json`: 평가 묶음(개발용, 확인용, 추가, 직접 만든 정답)과 묶음마다 쓸 정답 폴더.
 - `data/external/prespec_pairs.jsonl`: 사전규격 의견을 받아 발주기관이 규격을 고친 공고 51건(고치기 전 규격서와 고친 본공고). 독소조항의 바깥 정답입니다.
 
 ## 문서

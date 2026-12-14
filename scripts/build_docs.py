@@ -269,7 +269,7 @@ def fig_flow():
     nodes = [
         dict(id="A", x=0, y=cy - bh / 2, w=98, h=bh, kind="io", title="공고번호", sub=["나라장터 API로", "공고 값·첨부 받기"]),
         dict(id="B", x=122, y=cy - bh / 2, w=114, h=bh, kind="code", title="글자 뽑기", sub=["HWP·HWPX·PDF", "표는 행마다 머리글"]),
-        dict(id="C", x=304, y=22, w=150, h=bh, kind="ai", title="① 참가자격 9칸", sub=["③ 판정과 원문 인용", "AI · Claude Sonnet 5.5"]),
+        dict(id="C", x=304, y=22, w=150, h=bh, kind="ai", title="① 참가자격 9개 항목", sub=["③ 판정과 원문 인용", "AI · Claude Sonnet 5.5"]),
         dict(id="E", x=304, y=cy - 21, w=150, h=42, kind="code", title="③ 규칙 판정", sub=["법령 조문을 옮긴 규칙"]),
         dict(id="D", x=304, y=132, w=150, h=bh, kind="ai", title="② 독소 후보 12유형", sub=["원문 인용과 이유", "AI · gpt-6.1-sol"]),
         dict(id="F", x=484, y=36, w=132, h=136, kind="code", title="④ 다시 검사",
@@ -335,7 +335,7 @@ def figures():
     return {"{{fig_gate}}": fig_gate(rows), "{{fig_time}}": fig_time(rows), "{{fig_flow}}": fig_flow(),
             "{{fig_gpu}}": fig_gpu(),
             "{{fig_task2_steps}}": fig_steps([
-                ("지금, GPU 없이", "정답 쌓기", ["고객이 고친 칸·확인한 후보 저장", "고친 규격 짝을 매주 수집"]),
+                ("지금, GPU 없이", "정답 쌓기", ["고객이 고친 항목·확인한 후보 저장", "고친 규격 짝을 매주 수집"]),
                 ("1~2주", "kanana 일부 학습", ["약관 확인 뒤 LLM 라벨 1,500건", "학습에 안 쓴 사람 정답 50건으로 비교"]),
                 ("오르면", "자체 판정 모델", ["독소 줄도 학습", "Apache-2.0 바탕으로 옮김"])],
                 "학습 진행 순서"),
