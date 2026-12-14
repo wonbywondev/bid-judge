@@ -1,6 +1,6 @@
 # 입찰 공고 판정 도구: 과제 제출
 
-<p class="byline">원성일 · 2026-12-14 · 일렉테리어 AI 프로블럼 솔버 과제 · 저장소 <a href="https://github.com/wonbywondev/bid-judge">github.com/wonbywondev/bid-judge</a> · <a href="demo.html">시연 페이지에서 직접 써 보기</a></p>
+<p class="byline">원성일 · 2026-12-14 · 일렉테리어 AI 프로블럼 솔버 과제 · 저장소 <a href="https://github.com/wonbywondev/bid-judge">github.com/wonbywondev/bid-judge</a> · <a href="#try">직접 써 보기</a></p>
 
 <p class="lead">공고번호 하나를 넣으면 나라장터 공고문과 규격서를 읽고, 참가자격, 특정 제조사·모델에 유리한 조항(독소조항) 후보, 소기업 참여 판정을 근거 원문과 함께 냅니다. 그리고 판정마다 그대로 써도 되는지, 사람이 다시 봐야 하는지를 함께 알려 줍니다. 판정 규칙은 법령 조문에서, 독소조항 유형은 실제로 문제가 된 사례에서 가져왔습니다.</p>
 
@@ -16,9 +16,20 @@
 <div class="tile"><b>43초 · 0.13달러</b><span>공고 1건 처리 시간(중앙값)과 비용(공개 가격 기준)</span></div>
 </div>
 
+<h2 id="try">직접 써 보기: 샘플 공고번호를 넣어 두었습니다</h2>
+
+<p>아래가 시연 화면입니다. 입력 칸에 샘플 공고번호(R26BK01723365)가 들어 있어 '실행'만 누르면 공고를 받아 ①~④를 내고, 단계마다 걸린 시간을 보입니다. 실행에는 나라장터 API 키와 모델 키가 필요해서, 저장소를 받아 <code>bid-judge serve</code>로 띄운 화면에서 돕니다(14절 사용법). 키가 없는 공개 페이지에서는 같은 공고를 실제로 돌린 기록을 '따라 보기'로, 공고 30건의 결과를 '직접 보기'로 볼 수 있습니다.</p>
+
+<iframe class="demo-frame screen-only" src="demo.html" title="시연 화면" loading="lazy"></iframe>
+<p class="figcap screen-only"><a href="demo.html" target="_blank">시연 화면을 새 창에서 크게 보기</a></p>
+
+<details class="video screen-only"><summary>시연 영상(1분 56초): 같은 공고 한 건을 돌리는 모습</summary>
+<video controls preload="metadata" src="demo.mp4"></video>
+</details>
+
 <div class="toc">
 <b>목차</b>
-<a href="#s1">1. 과제</a><a href="#s2">2. 목표</a><a href="#s3">3. 근거</a><a href="#s4">4. 관건</a><a href="#s5">5. 데이터</a><a href="#s6">6. 도구가 하는 일</a><a href="#s7">7. 결과물 샘플</a><a href="#s8">8. 결과</a><a href="#s9">9. 실험</a><a href="#s10">10. AI와 일한 방식</a><a href="#s11">11. 진행 과정</a><a href="#s12">12. 기대 효과</a><a href="#s13">13. 한계와 앞으로 할 일</a><a href="#s14">14. 사용법</a><a href="#s15">15. 제출 문서</a>
+<a href="#try">직접 써 보기</a><a href="#s1">1. 과제</a><a href="#s2">2. 목표</a><a href="#s3">3. 근거</a><a href="#s4">4. 관건</a><a href="#s5">5. 데이터</a><a href="#s6">6. 도구가 하는 일</a><a href="#s7">7. 결과물 샘플</a><a href="#s8">8. 결과</a><a href="#s9">9. 실험</a><a href="#s10">10. AI와 일한 방식</a><a href="#s11">11. 진행 과정</a><a href="#s12">12. 기대 효과</a><a href="#s13">13. 한계와 앞으로 할 일</a><a href="#s14">14. 사용법</a><a href="#s15">15. 제출 문서</a>
 </div>
 
 <h2 id="s1">1. 과제: 공고를 대신 읽고, 그 판단을 얼마나 믿어도 되는지까지 내는 도구</h2>
