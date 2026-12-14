@@ -63,6 +63,12 @@ a { color: #1d5fbf; }
   .tile { border: 1px solid #dde1e6; border-radius: 10px; padding: 14px 16px; }
   .tile b { display: block; font-size: 22px; line-height: 1.3; margin-bottom: 4px; }
   .tile span { display: block; font-size: 13px; line-height: 1.5; color: #555; }
+  details.days { margin: 10px 0 0; } details.days summary { cursor: pointer; color: #444; font-size: 14px; }
+  @media (min-width: 1380px) {
+    .toc { position: fixed; top: 64px; left: calc(50% - 676px); width: 180px; box-sizing: border-box; max-height: calc(100% - 90px);
+           overflow-y: auto; flex-direction: column; flex-wrap: nowrap; gap: 4px; font-size: 13px; line-height: 1.45; padding: 12px 14px; }
+    .toc a.on { font-weight: 700; color: #1d5fbf; }
+  }
   .demo-frame { width: 100%; height: 900px; border: 1px solid #dde1e6; border-radius: 10px; display: block; margin: 14px 0 4px; }
   details.video { margin: 12px 0 22px; } details.video summary { cursor: pointer; font-weight: 600; }
   details.video video { width: 100%; border-radius: 8px; margin-top: 8px; background: #000; }
@@ -146,11 +152,22 @@ def nav(current):
     return "<nav>" + "".join(items) + "</nav>"
 
 
+# 첫 화면은 길어서, 넓은 화면에서는 목차를 옆에 고정하고 지금 읽는 절을 굵게 보인다
+SPY = """<script>(() => {
+  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const on = () => { let cur = secs[0];
+    for (const h of secs) if (h.getBoundingClientRect().top < 120) cur = h;
+    links.forEach(a => a.classList.toggle('on', cur && a.getAttribute('href') === '#' + cur.id)); };
+  addEventListener('scroll', on, {passive: true}); on();
+})();</script>"""
+
+
 def page(title, body, current):
     return (f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{H.escape(title)}</title>'
             f"<style>{CSS}</style></head><body>{nav(current)}<main>{body}</main>"
-            f'<div class="foot">원성일 · 일렉테리어 AI 프로블럼 솔버 과제 · 2026-12-14</div></body></html>')
+            f'<div class="foot">원성일 · 일렉테리어 AI 프로블럼 솔버 과제 · 2026-12-14</div>{SPY if current == "index" else ""}</body></html>')
 
 
 def build(src):
